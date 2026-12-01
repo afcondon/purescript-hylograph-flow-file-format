@@ -53,7 +53,7 @@ type Subject = { path :: String, text :: String, file :: FlowFile }
 
 main :: Effect Unit
 main = do
-  subjects <- for [ "subjects/energy-2024.flow", "subjects/two-cars.flow", "subjects/journal-2014-02.flow", "subjects/reinsurance-event.flow" ] \path -> do
+  subjects <- for [ "subjects/energy-2024.flow", "subjects/two-cars.flow", "subjects/journal-2026-03.flow", "subjects/reinsurance-event.flow" ] \path -> do
     text <- readText path
     case Text.parse text of
       Left e -> throw (path <> ": line " <> show e.line <> ", column " <> show e.column <> ": " <> e.message)
@@ -111,7 +111,7 @@ converted = do
   same "subjects/two-cars.flow" cars
   case journal of
     Left e -> fail e
-    Right j -> same "subjects/journal-2014-02.flow" j
+    Right j -> same "subjects/journal-2026-03.flow" j
   where
   same path file = do
     text <- readText path
@@ -195,7 +195,7 @@ carsOracle s = do
 
 journalOracle :: Subject -> Effect Unit
 journalOracle s = do
-  csv <- readText "sources/bcexample-2014-02.balance.csv"
+  csv <- readText "sources/household-2026-03.balance.csv"
   let
     f = unFlowFile s.file
     rows = Array.drop 1 (Array.filter (_ /= "") (String.split (String.Pattern "\n") csv))

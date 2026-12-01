@@ -15,6 +15,7 @@ Built 2026-12-01 by an agent, on the MBP. Kept current after each step
 | `src/Hylograph/Flow/File/Law.purs` | the law check: `check`, `throughCut`, `verdictOf`, `invariance`, `cutsOf`, `problems`, `withTallies` |
 | `converters/` | package `hylograph-flow-file-subjects`: converters and oracles (`converters/test/Test/Subjects.purs`) |
 | `subjects/*.flow` | the four quantity subjects |
+| `LICENSE` | MIT, as the hylograph libraries (no spago publish block to mark) |
 | `sources/` | what the converters read: two JSON dumps (`scripts/dump-sources.mjs`, from sverdrup-unfold's and sverdrup-cars' compiled output), the journal month, hledger's report on it |
 
 `make test` (core: round trip, JSON, Flow, invariance; ~10 s), `make check`
@@ -43,7 +44,7 @@ and the largest double. The test fails if any kind is missing.
 
     subjects/energy-2024.flow: 16845 characters, 43 items, 17 steps, 86 wires, 2 groupings; printed back byte for byte, through JSON and Flow to the same value, well made
     subjects/two-cars.flow: 63121 characters, 210 items, 32 steps, 420 wires, 2 groupings; (likewise)
-    subjects/journal-2014-02.flow: 33083 characters, 90 items, 58 steps, 180 wires, 2 groupings; (likewise)
+    subjects/journal-2026-03.flow: 21968 characters, 62 items, 54 steps, 124 wires, 2 groupings; (likewise)
     subjects/reinsurance-event.flow: 7331 characters, 19 items, 15 steps, 38 wires, 2 groupings; (likewise)
     subjects/energy-2024.flow: what its converter makes now from sources/   (likewise cars, journal)
 
@@ -54,14 +55,14 @@ so an edit to one figure changes one line (checked under 3).
 
     energy: all 43 ribbons and the 11 source and end boxes as the transcription has them, to the printed digit
     cars: all 420 of the model's wires, each within half a gram (or watt-hour) of the model; intake 114580.874 kg (model 114580.8733...) and 73385.454 kg (model 73385.4544...); recovered, lost, not known, waste rock and carbon dioxide each to the model's totals
-    journal: all 29 lines of `hledger balance` (hledger 1.52, run on the same month) equal the file's accounts, to the smallest step of each commodity; none extra
+    journal: all 23 lines of `hledger balance` (hledger 1.52, run on the same month) equal the file's accounts, to the smallest step of each commodity; none extra
     reinsurance: all 19 pots, the 8 clamps' reads and writes, and the 6 parties' shares as flow-engines/clamps works them, cent for cent
 
 - Cars: every wire against the model's exact load (to 0.0005 kg or kWh),
   and the model's own `Cars.Flow.totals` against the sources' supplies and
   sinks' keeps.
 - Journal: hledger was run, not imitated: `nix run nixpkgs#hledger --`
-  (1.52, binary cache) on `sources/bcexample-2014-02.journal`; its CSV is
+  (1.52, binary cache) on `sources/household-2026-03.journal`; its CSV is
   committed (`make oracle` reruns it) and the test reads it. Mutation
   check: one hledger figure changed by a cent fails the test.
 - Reinsurance: the test runs `Clamps.Programme.work illustration
@@ -73,17 +74,17 @@ so an edit to one figure changes one line (checked under 3).
 
     energy-2024: passes `law conserves energy within 0.05 quads`; 60 balances; worst 0.02 at Electricity Generation; supplied 94.61, kept 94.61, residual 0
     two-cars: passes `law conserves mass within 0.029 kg`; 242 balances; worst 0.003 kg at electric: scrap; supplied 187966.328, kept 187966.327
-    journal-2014-02: passes `law conserves USD, IRAUSD, RGAGX, VACHR, VBMPX exactly`; 740 balances; worst 0
+    journal-2026-03: passes `law conserves USD, EUR, IDXA exactly`; 348 balances; worst 0
     reinsurance-event: passes `law conserves money exactly`; 34 balances; worst 0; supplied 1000.00, kept 1000.00
 
     energy-2024: 55 figures each changed by more than the tolerance; each fails exactly where it is, and changes one line of the printed file
     two-cars: 227 figures ... (2 of a quantity the law does not conserve, failing nowhere)
-    journal-2014-02: 135 figures ...
+    journal-2026-03: 91 figures ...
     reinsurance-event: 26 figures ...
 
     energy-2024: totals the same under 6 cuts of "by fuel kind" (every cut); 8 of "by sector" (every cut)
     two-cars: 2225 cuts of "by car, then by kind of stage" (of 157,505: a selection); 1056 of "by kind of stage, both cars together" (every cut)
-    journal-2014-02: 2784 cuts of "by account" (of 391,968: a selection); 16 of "by week" (every cut)
+    journal-2026-03: 3860 cuts of "by account" (every cut); 32 of "by week" (every cut)
     reinsurance-event: 64 cuts of "by party" (every cut); 12 of "by contract" (every cut)
 
 Every figure is perturbed, by the tolerance plus the worst residual
@@ -92,10 +93,10 @@ from the check: a step's own supply or keep fails that step; what an item
 holds fails the steps at the ends of its wires; a figure of a quantity the
 law does not conserve (the electric car's kWh) fails nowhere.
 
-Every cut is read where a grouping has at most 4,096; past that the
-selection is: all open, each group shut alone, each outermost group open
+Every cut is read where a grouping has at most 4,096 (all but the cars'
+"by car" grouping); past that the selection is: all open, each group shut alone, each outermost group open
 with the rest shut, all shut, and random cuts from a fixed seed up to
-4,096. All 157,505 and 391,968 would take over an hour (~8 ms a collapse).
+4,096. All 157,505 would take about twenty minutes (~8 ms a collapse).
 Why it holds for every cut: `collapse` keeps each element's payload in
 exactly one place, and a wire inside a closed group adds to one element's
 inflow what it adds to another's outflow. Also on 300 well-made random
@@ -137,16 +138,19 @@ flows with random partitions: 40,325 cuts, none changing a total.
 9. **Cars and energy read from compiled output** by `scripts/dump-sources.mjs`:
    both repos depend on `hylograph-flow-render`, which this package must
    not. The dumps record each repo's commit and any stale module (none).
-10. **The journal**: hledger's `bcexample.journal` (Beancount's generated
-    example in hledger's `examples/`, GPL-3.0; pinned by commit and sha256
-    in the month file's header), February 2014, 29 transactions. Accounts
-    and transactions are steps, postings items. Each commodity is its own
-    quantity; **a priced posting counts in its own commodity**, and its
-    transaction is an exchange that keeps the dollars and supplies the
-    units. At cost (`-B`) it is not exact: 4.505 VBMPX @ 106.55 is
-    480.00775, paid with 480.01; RGAGX over the month is 2160.04614 at cost,
-    which hledger shows as 2160.05 while the postings rounded one by one
-    make 2160.04.
+10. **The journal** is invented for this repository (MIT; it replaced
+    hledger's GPL-3.0 `bcexample.journal` on Andrew's word, which was
+    invented data too): `sources/household-2026-03.journal`, one person's
+    March 2026, 30 transactions in EUR, USD and index fund units (IDXA): a
+    salary, an invoice paid in dollars, rent, groceries, utilities, a card
+    paid off, savings moved, dollars changed into euros (`@@`), and fund
+    units bought at a price (`@`). Accounts and transactions are steps,
+    postings items; each commodity is its own quantity; **a priced posting
+    counts in its own commodity**, and its transaction is an exchange that
+    keeps the euros and supplies the units. At cost (`-B`) it is not exact:
+    3.215 IDXA @ 93.41 is 300.31315, paid with 300.31; over the month the
+    fund at cost is 400.99539, which hledger shows as 401.00 while the
+    payments make 400.99. So the oracle is `hledger balance` by commodity.
 11. **The reinsurance file is written by hand** (as the spec says) and held
     to clamps run in the test, an oracle independent of any converter.
     Ports `taken` and `left`. Currency `units`: the survey names none.
@@ -168,7 +172,7 @@ About the specification:
 - "Conserves money exactly" is not true of a journal at cost; it is
   commodity by commodity (call 10).
 - "Every cut" by brute force is unaffordable for a large grouping (the
-  journal's account tree: 391,968).
+  cars by car: 157,505).
 
 About `hylograph-flow` (ranked): nothing missing that forced a workaround.
 

@@ -1,0 +1,131 @@
+; One month (March 2026) of a plain-text accounting journal, in hledger's
+; format. Invented for this repository: the household, its employer, its
+; client, its bank and its fund are made up, and so is every figure. MIT,
+; as the rest of the repository.
+;
+; One person, paid a salary in euros and the odd invoice in dollars; rent,
+; groceries, utilities, a card paid off, savings moved, dollars changed into
+; euros, and units of an index fund bought at a price (which hledger
+; balances at cost only to the cent).
+
+2026-03-01 * Lantern Housing | Rent for March
+    expenses:home:rent                     1150.00 EUR
+    assets:bank:current                   -1150.00 EUR
+
+2026-03-02 * Corner Market | Groceries
+    expenses:food:groceries                  64.38 EUR
+    liabilities:card                        -64.38 EUR
+
+2026-03-03 * Bank | Monthly account fee
+    expenses:bank:fees                        4.50 EUR
+    assets:bank:current                      -4.50 EUR
+
+2026-03-04 * Gridline Power | Electricity, February
+    expenses:home:utilities:electricity      58.20 EUR
+    assets:bank:current                     -58.20 EUR
+
+2026-03-05 * Rail ticket office | Monthly train pass
+    expenses:transport:train                 89.00 EUR
+    liabilities:card                        -89.00 EUR
+
+2026-03-06 * Cash machine | Cash
+    assets:cash                              80.00 EUR
+    assets:bank:current                     -80.00 EUR
+
+2026-03-07 * Weekend market | Vegetables and bread
+    expenses:food:groceries                  23.60 EUR
+    assets:cash                             -23.60 EUR
+
+2026-03-08 * Northfield Studio | Invoice 2026-07, design work, paid in dollars
+    assets:bank:dollars                     600.00 USD
+    income:freelance                       -600.00 USD
+
+2026-03-09 * Corner Market | Groceries
+    expenses:food:groceries                  71.12 EUR
+    liabilities:card                        -71.12 EUR
+
+2026-03-10 * Clearwater | Water, quarter
+    expenses:home:utilities:water            41.75 EUR
+    assets:bank:current                     -41.75 EUR
+
+2026-03-10 * Bank | Fee for receiving a payment in dollars
+    expenses:bank:transfer-fees               1.50 USD
+    assets:bank:dollars                      -1.50 USD
+
+2026-03-11 * Fibre Co-op | Internet, March
+    expenses:home:utilities:internet         35.00 EUR
+    assets:bank:current                     -35.00 EUR
+
+2026-03-12 * Noodle bar | Lunch with a friend
+    expenses:food:restaurants                27.40 EUR
+    liabilities:card                        -27.40 EUR
+
+2026-03-13 * Pharmacy | Cold remedies
+    expenses:health:pharmacy                 12.85 EUR
+    assets:cash                             -12.85 EUR
+
+2026-03-14 * Bank | Dollars changed into euros
+    assets:bank:current                     550.56 EUR
+    assets:bank:dollars                    -598.50 USD @@ 550.56 EUR
+
+2026-03-16 * Corner Market | Groceries
+    expenses:food:groceries                  58.91 EUR
+    liabilities:card                        -58.91 EUR
+
+2026-03-17 * Bookshop | Two paperbacks
+    expenses:leisure:books                   24.80 EUR
+    liabilities:card                        -24.80 EUR
+
+2026-03-18 * Riverside cinema | Film
+    expenses:leisure:outings                 11.50 EUR
+    assets:cash                             -11.50 EUR
+
+2026-03-20 * Bank | Card paid off
+    liabilities:card                        335.61 EUR
+    assets:bank:current                    -335.61 EUR
+
+2026-03-21 * Bakery | Birthday cake
+    expenses:food:groceries                  18.40 EUR
+    assets:cash                             -18.40 EUR
+
+2026-03-23 * Corner Market | Groceries
+    expenses:food:groceries                  66.07 EUR
+    liabilities:card                        -66.07 EUR
+
+2026-03-24 * Gridline Power | Refund of an overcharge
+    assets:bank:current                       9.30 EUR
+    expenses:home:utilities:electricity      -9.30 EUR
+
+2026-03-25 * Meridian Instruments | Salary for March
+    assets:bank:current                    2890.44 EUR
+    expenses:taxes:income                   812.30 EUR
+    expenses:taxes:social                   397.26 EUR
+    income:salary                         -4100.00 EUR
+
+2026-03-25 * Bank | To savings
+    assets:bank:savings                     500.00 EUR
+    assets:bank:current                    -500.00 EUR
+
+2026-03-26 * Bank | Index fund units, monthly plan
+    assets:investments:index-fund         3.215 IDXA @ 93.41 EUR
+    assets:bank:current                    -300.31 EUR
+
+2026-03-27 * Noodle bar | Dinner
+    expenses:food:restaurants                31.90 EUR
+    liabilities:card                        -31.90 EUR
+
+2026-03-28 * Hardware shop | Light bulbs and a hinge
+    expenses:home:repairs                    17.65 EUR
+    liabilities:card                        -17.65 EUR
+
+2026-03-30 * Bank | Index fund units, top-up
+    assets:investments:index-fund         1.072 IDXA @ 93.92 EUR
+    assets:bank:current                    -100.68 EUR
+
+2026-03-31 * Bank | Interest on savings
+    assets:bank:savings                       3.12 EUR
+    income:interest                          -3.12 EUR
+
+2026-03-31 * Corner Market | Groceries
+    expenses:food:groceries                  49.33 EUR
+    liabilities:card                        -49.33 EUR

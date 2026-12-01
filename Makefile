@@ -26,5 +26,5 @@ dump:
 
 # hledger's own report on the month, for the journal's oracle.
 oracle:
-	$(HLEDGER) -f sources/bcexample-2014-02.journal balance --flat --no-total --output-format csv > sources/bcexample-2014-02.balance.csv
-	$(HLEDGER) --version > sources/bcexample-2014-02.hledger-version.txt
+	$(HLEDGER) -f sources/household-2026-03.journal balance --flat --no-total --output-format csv > sources/household-2026-03.balance.csv
+	$(HLEDGER) --version > sources/household-2026-03.hledger-version.txt

@@ -1,0 +1,333 @@
+flow "One month of a plain-text journal (an invented household, March 2026)"
+law conserves USD, EUR, IDXA exactly
+
+note "Invented: the household, its employer, its client, its bank, its fund and every figure are made up. A salary in euros and an invoice in dollars; rent, groceries, utilities, a card paid off, savings moved, dollars changed into euros, and index fund units bought at a price."
+note "Accounts and transactions are steps; each posting is an item. A positive posting is written by its transaction and read by its account; a negative one, written by its account and read by its transaction. A posting holds its amount without its sign."
+note "Each commodity is a quantity conserved exactly. A posting priced in another commodity counts in its own: its transaction is an exchange, which keeps the commodity that went in and supplies the one that came out (its note gives the price and the cost it implies)."
+note "An account keeps what it gained over the month, or supplies what it lost: its line in `hledger balance`."
+
+source journal "sources/household-2026-03.journal: one month of a household's journal in hledger's format, invented for this repository (MIT)"
+
+quantity USD unit USD places 2
+quantity EUR unit EUR places 2
+quantity IDXA unit IDXA places 3
+
+item "#01 2026-03-01.1 expenses:home:rent" holds 1150.00 EUR
+item "#01 2026-03-01.2 assets:bank:current" holds 1150.00 EUR
+item "#02 2026-03-02.1 expenses:food:groceries" holds 64.38 EUR
+item "#02 2026-03-02.2 liabilities:card" holds 64.38 EUR
+item "#03 2026-03-03.1 expenses:bank:fees" holds 4.50 EUR
+item "#03 2026-03-03.2 assets:bank:current" holds 4.50 EUR
+item "#04 2026-03-04.1 expenses:home:utilities:electricity" holds 58.20 EUR
+item "#04 2026-03-04.2 assets:bank:current" holds 58.20 EUR
+item "#05 2026-03-05.1 expenses:transport:train" holds 89.00 EUR
+item "#05 2026-03-05.2 liabilities:card" holds 89.00 EUR
+item "#06 2026-03-06.1 assets:cash" holds 80.00 EUR
+item "#06 2026-03-06.2 assets:bank:current" holds 80.00 EUR
+item "#07 2026-03-07.1 expenses:food:groceries" holds 23.60 EUR
+item "#07 2026-03-07.2 assets:cash" holds 23.60 EUR
+item "#08 2026-03-08.1 assets:bank:dollars" holds 600.00 USD
+item "#08 2026-03-08.2 income:freelance" holds 600.00 USD
+item "#09 2026-03-09.1 expenses:food:groceries" holds 71.12 EUR
+item "#09 2026-03-09.2 liabilities:card" holds 71.12 EUR
+item "#10 2026-03-10.1 expenses:home:utilities:water" holds 41.75 EUR
+item "#10 2026-03-10.2 assets:bank:current" holds 41.75 EUR
+item "#11 2026-03-10.1 expenses:bank:transfer-fees" holds 1.50 USD
+item "#11 2026-03-10.2 assets:bank:dollars" holds 1.50 USD
+item "#12 2026-03-11.1 expenses:home:utilities:internet" holds 35.00 EUR
+item "#12 2026-03-11.2 assets:bank:current" holds 35.00 EUR
+item "#13 2026-03-12.1 expenses:food:restaurants" holds 27.40 EUR
+item "#13 2026-03-12.2 liabilities:card" holds 27.40 EUR
+item "#14 2026-03-13.1 expenses:health:pharmacy" holds 12.85 EUR
+item "#14 2026-03-13.2 assets:cash" holds 12.85 EUR
+item "#15 2026-03-14.1 assets:bank:current" holds 550.56 EUR
+item "#15 2026-03-14.2 assets:bank:dollars" holds 598.50 USD note "Priced at a total of 550.56 EUR"
+item "#16 2026-03-16.1 expenses:food:groceries" holds 58.91 EUR
+item "#16 2026-03-16.2 liabilities:card" holds 58.91 EUR
+item "#17 2026-03-17.1 expenses:leisure:books" holds 24.80 EUR
+item "#17 2026-03-17.2 liabilities:card" holds 24.80 EUR
+item "#18 2026-03-18.1 expenses:leisure:outings" holds 11.50 EUR
+item "#18 2026-03-18.2 assets:cash" holds 11.50 EUR
+item "#19 2026-03-20.1 liabilities:card" holds 335.61 EUR
+item "#19 2026-03-20.2 assets:bank:current" holds 335.61 EUR
+item "#20 2026-03-21.1 expenses:food:groceries" holds 18.40 EUR
+item "#20 2026-03-21.2 assets:cash" holds 18.40 EUR
+item "#21 2026-03-23.1 expenses:food:groceries" holds 66.07 EUR
+item "#21 2026-03-23.2 liabilities:card" holds 66.07 EUR
+item "#22 2026-03-24.1 assets:bank:current" holds 9.30 EUR
+item "#22 2026-03-24.2 expenses:home:utilities:electricity" holds 9.30 EUR
+item "#23 2026-03-25.1 assets:bank:current" holds 2890.44 EUR
+item "#23 2026-03-25.2 expenses:taxes:income" holds 812.30 EUR
+item "#23 2026-03-25.3 expenses:taxes:social" holds 397.26 EUR
+item "#23 2026-03-25.4 income:salary" holds 4100.00 EUR
+item "#24 2026-03-25.1 assets:bank:savings" holds 500.00 EUR
+item "#24 2026-03-25.2 assets:bank:current" holds 500.00 EUR
+item "#25 2026-03-26.1 assets:investments:index-fund" holds 3.215 IDXA note "Priced at 93.41 EUR each"
+item "#25 2026-03-26.2 assets:bank:current" holds 300.31 EUR
+item "#26 2026-03-27.1 expenses:food:restaurants" holds 31.90 EUR
+item "#26 2026-03-27.2 liabilities:card" holds 31.90 EUR
+item "#27 2026-03-28.1 expenses:home:repairs" holds 17.65 EUR
+item "#27 2026-03-28.2 liabilities:card" holds 17.65 EUR
+item "#28 2026-03-30.1 assets:investments:index-fund" holds 1.072 IDXA note "Priced at 93.92 EUR each"
+item "#28 2026-03-30.2 assets:bank:current" holds 100.68 EUR
+item "#29 2026-03-31.1 assets:bank:savings" holds 3.12 EUR
+item "#29 2026-03-31.2 income:interest" holds 3.12 EUR
+item "#30 2026-03-31.1 expenses:food:groceries" holds 49.33 EUR
+item "#30 2026-03-31.2 liabilities:card" holds 49.33 EUR
+
+step "#01 2026-03-01" named "Lantern Housing | Rent for March" note "Line 11 of the journal, 2026-03-01, cleared."
+step "#02 2026-03-02" named "Corner Market | Groceries" note "Line 15 of the journal, 2026-03-02, cleared."
+step "#03 2026-03-03" named "Bank | Monthly account fee" note "Line 19 of the journal, 2026-03-03, cleared."
+step "#04 2026-03-04" named "Gridline Power | Electricity, February" note "Line 23 of the journal, 2026-03-04, cleared."
+step "#05 2026-03-05" named "Rail ticket office | Monthly train pass" note "Line 27 of the journal, 2026-03-05, cleared."
+step "#06 2026-03-06" named "Cash machine | Cash" note "Line 31 of the journal, 2026-03-06, cleared."
+step "#07 2026-03-07" named "Weekend market | Vegetables and bread" note "Line 35 of the journal, 2026-03-07, cleared."
+step "#08 2026-03-08" named "Northfield Studio | Invoice 2026-07, design work, paid in dollars" note "Line 39 of the journal, 2026-03-08, cleared."
+step "#09 2026-03-09" named "Corner Market | Groceries" note "Line 43 of the journal, 2026-03-09, cleared."
+step "#10 2026-03-10" named "Clearwater | Water, quarter" note "Line 47 of the journal, 2026-03-10, cleared."
+step "#11 2026-03-10" named "Bank | Fee for receiving a payment in dollars" note "Line 51 of the journal, 2026-03-10, cleared."
+step "#12 2026-03-11" named "Fibre Co-op | Internet, March" note "Line 55 of the journal, 2026-03-11, cleared."
+step "#13 2026-03-12" named "Noodle bar | Lunch with a friend" note "Line 59 of the journal, 2026-03-12, cleared."
+step "#14 2026-03-13" named "Pharmacy | Cold remedies" note "Line 63 of the journal, 2026-03-13, cleared."
+step "#15 2026-03-14" named "Bank | Dollars changed into euros" supplies 550.56 EUR keeps 598.50 USD note "Line 67 of the journal, 2026-03-14, cleared. An exchange: -598.5 USD at 550.56 EUR in all."
+step "#16 2026-03-16" named "Corner Market | Groceries" note "Line 71 of the journal, 2026-03-16, cleared."
+step "#17 2026-03-17" named "Bookshop | Two paperbacks" note "Line 75 of the journal, 2026-03-17, cleared."
+step "#18 2026-03-18" named "Riverside cinema | Film" note "Line 79 of the journal, 2026-03-18, cleared."
+step "#19 2026-03-20" named "Bank | Card paid off" note "Line 83 of the journal, 2026-03-20, cleared."
+step "#20 2026-03-21" named "Bakery | Birthday cake" note "Line 87 of the journal, 2026-03-21, cleared."
+step "#21 2026-03-23" named "Corner Market | Groceries" note "Line 91 of the journal, 2026-03-23, cleared."
+step "#22 2026-03-24" named "Gridline Power | Refund of an overcharge" note "Line 95 of the journal, 2026-03-24, cleared."
+step "#23 2026-03-25" named "Meridian Instruments | Salary for March" note "Line 99 of the journal, 2026-03-25, cleared."
+step "#24 2026-03-25" named "Bank | To savings" note "Line 105 of the journal, 2026-03-25, cleared."
+step "#25 2026-03-26" named "Bank | Index fund units, monthly plan" supplies 3.215 IDXA keeps 300.31 EUR note "Line 109 of the journal, 2026-03-26, cleared. An exchange: 3.215 IDXA at 93.41 EUR each."
+step "#26 2026-03-27" named "Noodle bar | Dinner" note "Line 113 of the journal, 2026-03-27, cleared."
+step "#27 2026-03-28" named "Hardware shop | Light bulbs and a hinge" note "Line 117 of the journal, 2026-03-28, cleared."
+step "#28 2026-03-30" named "Bank | Index fund units, top-up" supplies 1.072 IDXA keeps 100.68 EUR note "Line 121 of the journal, 2026-03-30, cleared. An exchange: 1.072 IDXA at 93.92 EUR each."
+step "#29 2026-03-31" named "Bank | Interest on savings" note "Line 125 of the journal, 2026-03-31, cleared."
+step "#30 2026-03-31" named "Corner Market | Groceries" note "Line 129 of the journal, 2026-03-31, cleared."
+step "assets:bank:current" keeps 844.25 EUR
+step "assets:bank:dollars"
+step "assets:bank:savings" keeps 503.12 EUR
+step "assets:cash" keeps 13.65 EUR
+step "assets:investments:index-fund" keeps 4.287 IDXA
+step "expenses:bank:fees" keeps 4.50 EUR
+step "expenses:bank:transfer-fees" keeps 1.50 USD
+step "expenses:food:groceries" keeps 351.81 EUR
+step "expenses:food:restaurants" keeps 59.30 EUR
+step "expenses:health:pharmacy" keeps 12.85 EUR
+step "expenses:home:rent" keeps 1150.00 EUR
+step "expenses:home:repairs" keeps 17.65 EUR
+step "expenses:home:utilities:electricity" keeps 48.90 EUR
+step "expenses:home:utilities:internet" keeps 35.00 EUR
+step "expenses:home:utilities:water" keeps 41.75 EUR
+step "expenses:leisure:books" keeps 24.80 EUR
+step "expenses:leisure:outings" keeps 11.50 EUR
+step "expenses:taxes:income" keeps 812.30 EUR
+step "expenses:taxes:social" keeps 397.26 EUR
+step "expenses:transport:train" keeps 89.00 EUR
+step "income:freelance" supplies 600.00 USD
+step "income:interest" supplies 3.12 EUR
+step "income:salary" supplies 4100.00 EUR
+step "liabilities:card" supplies 164.95 EUR
+
+wire step "#01 2026-03-01" -> item "#01 2026-03-01.1 expenses:home:rent"
+wire item "#01 2026-03-01.1 expenses:home:rent" -> step "expenses:home:rent"
+wire step "assets:bank:current" -> item "#01 2026-03-01.2 assets:bank:current"
+wire item "#01 2026-03-01.2 assets:bank:current" -> step "#01 2026-03-01"
+wire step "#02 2026-03-02" -> item "#02 2026-03-02.1 expenses:food:groceries"
+wire item "#02 2026-03-02.1 expenses:food:groceries" -> step "expenses:food:groceries"
+wire step "liabilities:card" -> item "#02 2026-03-02.2 liabilities:card"
+wire item "#02 2026-03-02.2 liabilities:card" -> step "#02 2026-03-02"
+wire step "#03 2026-03-03" -> item "#03 2026-03-03.1 expenses:bank:fees"
+wire item "#03 2026-03-03.1 expenses:bank:fees" -> step "expenses:bank:fees"
+wire step "assets:bank:current" -> item "#03 2026-03-03.2 assets:bank:current"
+wire item "#03 2026-03-03.2 assets:bank:current" -> step "#03 2026-03-03"
+wire step "#04 2026-03-04" -> item "#04 2026-03-04.1 expenses:home:utilities:electricity"
+wire item "#04 2026-03-04.1 expenses:home:utilities:electricity" -> step "expenses:home:utilities:electricity"
+wire step "assets:bank:current" -> item "#04 2026-03-04.2 assets:bank:current"
+wire item "#04 2026-03-04.2 assets:bank:current" -> step "#04 2026-03-04"
+wire step "#05 2026-03-05" -> item "#05 2026-03-05.1 expenses:transport:train"
+wire item "#05 2026-03-05.1 expenses:transport:train" -> step "expenses:transport:train"
+wire step "liabilities:card" -> item "#05 2026-03-05.2 liabilities:card"
+wire item "#05 2026-03-05.2 liabilities:card" -> step "#05 2026-03-05"
+wire step "#06 2026-03-06" -> item "#06 2026-03-06.1 assets:cash"
+wire item "#06 2026-03-06.1 assets:cash" -> step "assets:cash"
+wire step "assets:bank:current" -> item "#06 2026-03-06.2 assets:bank:current"
+wire item "#06 2026-03-06.2 assets:bank:current" -> step "#06 2026-03-06"
+wire step "#07 2026-03-07" -> item "#07 2026-03-07.1 expenses:food:groceries"
+wire item "#07 2026-03-07.1 expenses:food:groceries" -> step "expenses:food:groceries"
+wire step "assets:cash" -> item "#07 2026-03-07.2 assets:cash"
+wire item "#07 2026-03-07.2 assets:cash" -> step "#07 2026-03-07"
+wire step "#08 2026-03-08" -> item "#08 2026-03-08.1 assets:bank:dollars"
+wire item "#08 2026-03-08.1 assets:bank:dollars" -> step "assets:bank:dollars"
+wire step "income:freelance" -> item "#08 2026-03-08.2 income:freelance"
+wire item "#08 2026-03-08.2 income:freelance" -> step "#08 2026-03-08"
+wire step "#09 2026-03-09" -> item "#09 2026-03-09.1 expenses:food:groceries"
+wire item "#09 2026-03-09.1 expenses:food:groceries" -> step "expenses:food:groceries"
+wire step "liabilities:card" -> item "#09 2026-03-09.2 liabilities:card"
+wire item "#09 2026-03-09.2 liabilities:card" -> step "#09 2026-03-09"
+wire step "#10 2026-03-10" -> item "#10 2026-03-10.1 expenses:home:utilities:water"
+wire item "#10 2026-03-10.1 expenses:home:utilities:water" -> step "expenses:home:utilities:water"
+wire step "assets:bank:current" -> item "#10 2026-03-10.2 assets:bank:current"
+wire item "#10 2026-03-10.2 assets:bank:current" -> step "#10 2026-03-10"
+wire step "#11 2026-03-10" -> item "#11 2026-03-10.1 expenses:bank:transfer-fees"
+wire item "#11 2026-03-10.1 expenses:bank:transfer-fees" -> step "expenses:bank:transfer-fees"
+wire step "assets:bank:dollars" -> item "#11 2026-03-10.2 assets:bank:dollars"
+wire item "#11 2026-03-10.2 assets:bank:dollars" -> step "#11 2026-03-10"
+wire step "#12 2026-03-11" -> item "#12 2026-03-11.1 expenses:home:utilities:internet"
+wire item "#12 2026-03-11.1 expenses:home:utilities:internet" -> step "expenses:home:utilities:internet"
+wire step "assets:bank:current" -> item "#12 2026-03-11.2 assets:bank:current"
+wire item "#12 2026-03-11.2 assets:bank:current" -> step "#12 2026-03-11"
+wire step "#13 2026-03-12" -> item "#13 2026-03-12.1 expenses:food:restaurants"
+wire item "#13 2026-03-12.1 expenses:food:restaurants" -> step "expenses:food:restaurants"
+wire step "liabilities:card" -> item "#13 2026-03-12.2 liabilities:card"
+wire item "#13 2026-03-12.2 liabilities:card" -> step "#13 2026-03-12"
+wire step "#14 2026-03-13" -> item "#14 2026-03-13.1 expenses:health:pharmacy"
+wire item "#14 2026-03-13.1 expenses:health:pharmacy" -> step "expenses:health:pharmacy"
+wire step "assets:cash" -> item "#14 2026-03-13.2 assets:cash"
+wire item "#14 2026-03-13.2 assets:cash" -> step "#14 2026-03-13"
+wire step "#15 2026-03-14" -> item "#15 2026-03-14.1 assets:bank:current"
+wire item "#15 2026-03-14.1 assets:bank:current" -> step "assets:bank:current"
+wire step "assets:bank:dollars" -> item "#15 2026-03-14.2 assets:bank:dollars"
+wire item "#15 2026-03-14.2 assets:bank:dollars" -> step "#15 2026-03-14"
+wire step "#16 2026-03-16" -> item "#16 2026-03-16.1 expenses:food:groceries"
+wire item "#16 2026-03-16.1 expenses:food:groceries" -> step "expenses:food:groceries"
+wire step "liabilities:card" -> item "#16 2026-03-16.2 liabilities:card"
+wire item "#16 2026-03-16.2 liabilities:card" -> step "#16 2026-03-16"
+wire step "#17 2026-03-17" -> item "#17 2026-03-17.1 expenses:leisure:books"
+wire item "#17 2026-03-17.1 expenses:leisure:books" -> step "expenses:leisure:books"
+wire step "liabilities:card" -> item "#17 2026-03-17.2 liabilities:card"
+wire item "#17 2026-03-17.2 liabilities:card" -> step "#17 2026-03-17"
+wire step "#18 2026-03-18" -> item "#18 2026-03-18.1 expenses:leisure:outings"
+wire item "#18 2026-03-18.1 expenses:leisure:outings" -> step "expenses:leisure:outings"
+wire step "assets:cash" -> item "#18 2026-03-18.2 assets:cash"
+wire item "#18 2026-03-18.2 assets:cash" -> step "#18 2026-03-18"
+wire step "#19 2026-03-20" -> item "#19 2026-03-20.1 liabilities:card"
+wire item "#19 2026-03-20.1 liabilities:card" -> step "liabilities:card"
+wire step "assets:bank:current" -> item "#19 2026-03-20.2 assets:bank:current"
+wire item "#19 2026-03-20.2 assets:bank:current" -> step "#19 2026-03-20"
+wire step "#20 2026-03-21" -> item "#20 2026-03-21.1 expenses:food:groceries"
+wire item "#20 2026-03-21.1 expenses:food:groceries" -> step "expenses:food:groceries"
+wire step "assets:cash" -> item "#20 2026-03-21.2 assets:cash"
+wire item "#20 2026-03-21.2 assets:cash" -> step "#20 2026-03-21"
+wire step "#21 2026-03-23" -> item "#21 2026-03-23.1 expenses:food:groceries"
+wire item "#21 2026-03-23.1 expenses:food:groceries" -> step "expenses:food:groceries"
+wire step "liabilities:card" -> item "#21 2026-03-23.2 liabilities:card"
+wire item "#21 2026-03-23.2 liabilities:card" -> step "#21 2026-03-23"
+wire step "#22 2026-03-24" -> item "#22 2026-03-24.1 assets:bank:current"
+wire item "#22 2026-03-24.1 assets:bank:current" -> step "assets:bank:current"
+wire step "expenses:home:utilities:electricity" -> item "#22 2026-03-24.2 expenses:home:utilities:electricity"
+wire item "#22 2026-03-24.2 expenses:home:utilities:electricity" -> step "#22 2026-03-24"
+wire step "#23 2026-03-25" -> item "#23 2026-03-25.1 assets:bank:current"
+wire item "#23 2026-03-25.1 assets:bank:current" -> step "assets:bank:current"
+wire step "#23 2026-03-25" -> item "#23 2026-03-25.2 expenses:taxes:income"
+wire item "#23 2026-03-25.2 expenses:taxes:income" -> step "expenses:taxes:income"
+wire step "#23 2026-03-25" -> item "#23 2026-03-25.3 expenses:taxes:social"
+wire item "#23 2026-03-25.3 expenses:taxes:social" -> step "expenses:taxes:social"
+wire step "income:salary" -> item "#23 2026-03-25.4 income:salary"
+wire item "#23 2026-03-25.4 income:salary" -> step "#23 2026-03-25"
+wire step "#24 2026-03-25" -> item "#24 2026-03-25.1 assets:bank:savings"
+wire item "#24 2026-03-25.1 assets:bank:savings" -> step "assets:bank:savings"
+wire step "assets:bank:current" -> item "#24 2026-03-25.2 assets:bank:current"
+wire item "#24 2026-03-25.2 assets:bank:current" -> step "#24 2026-03-25"
+wire step "#25 2026-03-26" -> item "#25 2026-03-26.1 assets:investments:index-fund"
+wire item "#25 2026-03-26.1 assets:investments:index-fund" -> step "assets:investments:index-fund"
+wire step "assets:bank:current" -> item "#25 2026-03-26.2 assets:bank:current"
+wire item "#25 2026-03-26.2 assets:bank:current" -> step "#25 2026-03-26"
+wire step "#26 2026-03-27" -> item "#26 2026-03-27.1 expenses:food:restaurants"
+wire item "#26 2026-03-27.1 expenses:food:restaurants" -> step "expenses:food:restaurants"
+wire step "liabilities:card" -> item "#26 2026-03-27.2 liabilities:card"
+wire item "#26 2026-03-27.2 liabilities:card" -> step "#26 2026-03-27"
+wire step "#27 2026-03-28" -> item "#27 2026-03-28.1 expenses:home:repairs"
+wire item "#27 2026-03-28.1 expenses:home:repairs" -> step "expenses:home:repairs"
+wire step "liabilities:card" -> item "#27 2026-03-28.2 liabilities:card"
+wire item "#27 2026-03-28.2 liabilities:card" -> step "#27 2026-03-28"
+wire step "#28 2026-03-30" -> item "#28 2026-03-30.1 assets:investments:index-fund"
+wire item "#28 2026-03-30.1 assets:investments:index-fund" -> step "assets:investments:index-fund"
+wire step "assets:bank:current" -> item "#28 2026-03-30.2 assets:bank:current"
+wire item "#28 2026-03-30.2 assets:bank:current" -> step "#28 2026-03-30"
+wire step "#29 2026-03-31" -> item "#29 2026-03-31.1 assets:bank:savings"
+wire item "#29 2026-03-31.1 assets:bank:savings" -> step "assets:bank:savings"
+wire step "income:interest" -> item "#29 2026-03-31.2 income:interest"
+wire item "#29 2026-03-31.2 income:interest" -> step "#29 2026-03-31"
+wire step "#30 2026-03-31" -> item "#30 2026-03-31.1 expenses:food:groceries"
+wire item "#30 2026-03-31.1 expenses:food:groceries" -> step "expenses:food:groceries"
+wire step "liabilities:card" -> item "#30 2026-03-31.2 liabilities:card"
+wire item "#30 2026-03-31.2 liabilities:card" -> step "#30 2026-03-31"
+
+grouping "by account"
+  group "assets"
+    group "assets:bank" named "bank"
+      step "assets:bank:current"
+      step "assets:bank:dollars"
+      step "assets:bank:savings"
+    group "assets:investments" named "investments"
+      step "assets:investments:index-fund"
+    step "assets:cash"
+  group "expenses"
+    group "expenses:bank" named "bank"
+      step "expenses:bank:fees"
+      step "expenses:bank:transfer-fees"
+    group "expenses:food" named "food"
+      step "expenses:food:groceries"
+      step "expenses:food:restaurants"
+    group "expenses:health" named "health"
+      step "expenses:health:pharmacy"
+    group "expenses:home" named "home"
+      group "expenses:home:utilities" named "utilities"
+        step "expenses:home:utilities:electricity"
+        step "expenses:home:utilities:internet"
+        step "expenses:home:utilities:water"
+      step "expenses:home:rent"
+      step "expenses:home:repairs"
+    group "expenses:leisure" named "leisure"
+      step "expenses:leisure:books"
+      step "expenses:leisure:outings"
+    group "expenses:taxes" named "taxes"
+      step "expenses:taxes:income"
+      step "expenses:taxes:social"
+    group "expenses:transport" named "transport"
+      step "expenses:transport:train"
+  group "income"
+    step "income:freelance"
+    step "income:interest"
+    step "income:salary"
+  group "liabilities"
+    step "liabilities:card"
+
+grouping "by week"
+  group "week 1" named "days 1 to 7"
+    step "#01 2026-03-01"
+    step "#02 2026-03-02"
+    step "#03 2026-03-03"
+    step "#04 2026-03-04"
+    step "#05 2026-03-05"
+    step "#06 2026-03-06"
+    step "#07 2026-03-07"
+  group "week 2" named "days 8 to 14"
+    step "#08 2026-03-08"
+    step "#09 2026-03-09"
+    step "#10 2026-03-10"
+    step "#11 2026-03-10"
+    step "#12 2026-03-11"
+    step "#13 2026-03-12"
+    step "#14 2026-03-13"
+    step "#15 2026-03-14"
+  group "week 3" named "days 15 to 21"
+    step "#16 2026-03-16"
+    step "#17 2026-03-17"
+    step "#18 2026-03-18"
+    step "#19 2026-03-20"
+    step "#20 2026-03-21"
+  group "week 4" named "days 22 to 28"
+    step "#21 2026-03-23"
+    step "#22 2026-03-24"
+    step "#23 2026-03-25"
+    step "#24 2026-03-25"
+    step "#25 2026-03-26"
+    step "#26 2026-03-27"
+    step "#27 2026-03-28"
+  group "week 5" named "days 29 to 35"
+    step "#28 2026-03-30"
+    step "#29 2026-03-31"
+    step "#30 2026-03-31"

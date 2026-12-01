@@ -12,14 +12,14 @@
 -- | balance`.
 -- |
 -- | EACH COMMODITY IS A QUANTITY, conserved exactly in its own smallest
--- | step (USD in cents, fund units in thousandths). A posting priced in
--- | another commodity (`4.505 VBMPX @ 106.55 USD`) counts in its own
--- | commodity: the transaction is an exchange, which keeps the dollars that
+-- | step (euros in cents, fund units in thousandths). A posting priced in
+-- | another commodity (`3.215 IDXA @ 93.41 EUR`) counts in its own
+-- | commodity: the transaction is an exchange, which keeps the euros that
 -- | went in and supplies the units that came out, and says so in its note
--- | with the cost the price implies. Counting at cost would not be exact:
--- | hledger balances such a transaction only to the dollar's two places
--- | (4.505 at 106.55 is 480.00775, paid with 480.01), so the residual
--- | would be a fraction of a cent, and summed over a month, a cent.
+-- | with the price. Counting at cost would not be exact: hledger balances
+-- | such a transaction only to the euro's two places (3.215 at 93.41 is
+-- | 300.31315, paid with 300.31), so the residual would be a fraction of a
+-- | cent, and summed over a month, a cent.
 -- |
 -- | THE SUBSET READ. Transactions (`DATE [*|!] DESCRIPTION`), postings
 -- | (`ACCOUNT  AMOUNT COMMODITY [@ PRICE COMMODITY | @@ TOTAL COMMODITY]`),

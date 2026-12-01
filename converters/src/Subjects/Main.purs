@@ -1,5 +1,5 @@
 -- | Writes the converted subjects: `subjects/energy-2024.flow`,
--- | `subjects/two-cars.flow` and `subjects/journal-2014-02.flow`, from what
+-- | `subjects/two-cars.flow` and `subjects/journal-2026-03.flow`, from what
 -- | is in `sources/`. (The reinsurance event, `subjects/reinsurance-event.flow`,
 -- | is written by hand.) Run from the package root: `make subjects`.
 module Subjects.Main (main) where
@@ -23,5 +23,5 @@ main = do
   journal <- Converted.journal
   case journal of
     Left e -> throw e
-    Right file -> writeText "subjects/journal-2014-02.flow" (print file)
-  log "wrote subjects/energy-2024.flow, subjects/two-cars.flow, subjects/journal-2014-02.flow"
+    Right file -> writeText "subjects/journal-2026-03.flow" (print file)
+  log "wrote subjects/energy-2024.flow, subjects/two-cars.flow, subjects/journal-2026-03.flow"
