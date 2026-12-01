@@ -1,0 +1,776 @@
+flow "Two cars, twenty years, as flows of mass (sverdrup-cars)"
+law conserves mass within 0.029 kg
+
+note "A petrol car and an electric car of the same size, each a flow of mass in kilograms in and kilograms out at every stage, from the sverdrup-cars model unchanged. View: Europe, twenty years (the default), charged from the grid (GridMix), everything behind the pump (BehindThePump): as sverdrup-unfold's Unfold.Cars."
+note "Every transfer is an item holding its load, rounded to the gram (or the watt-hour for electricity, which has no mass and is carried, not conserved). A source supplies the mass it puts out and where things end keep what they take in, from the model's exact numbers rounded once."
+note "The tolerance is the model's rounding: half a gram for each figure at a step, at the step with the most figures (57)."
+
+source model "sverdrup-cars, Cars.Flow.build and balance (commit 18a9de6d479bbda9c1da0718b877d9afe719abec); every figure the model uses is sourced in its SOURCES.md"
+
+quantity mass unit kg places 3 about "kilograms, of every substance"
+quantity electricity unit kWh places 3 about "kilowatt-hours of electricity, which has no mass"
+
+item "petrol: ground>mines:steel and iron (in ore)#0" named "steel and iron (in ore)" holds 859.845 kg
+item "petrol: ground>mines:rock and ore for the steel and iron#1" named "rock and ore for the steel and iron" holds 4896.759 kg
+item "petrol: mines>waste:rock and ore for the steel and iron#2" named "rock and ore for the steel and iron" holds 4896.759 kg
+item "petrol: mines>making:steel and iron#3" named "steel and iron" holds 859.845 kg
+item "petrol: making>scrap:steel and iron#4" named "steel and iron" holds 859.845 kg
+item "petrol: scrap>recovered:steel and iron#5" named "steel and iron" holds 730.868 kg
+item "petrol: scrap>lost:steel and iron#6" named "steel and iron" holds 128.977 kg
+item "petrol: ground>mines:aluminium (in ore)#7" named "aluminium (in ore)" holds 176.230 kg
+item "petrol: ground>mines:rock and ore for the aluminium#8" named "rock and ore for the aluminium" holds 1075.003 kg
+item "petrol: mines>waste:rock and ore for the aluminium#9" named "rock and ore for the aluminium" holds 1075.003 kg
+item "petrol: mines>making:aluminium#10" named "aluminium" holds 176.230 kg
+item "petrol: making>scrap:aluminium#11" named "aluminium" holds 176.230 kg
+item "petrol: scrap>recovered:aluminium#12" named "aluminium" holds 160.369 kg
+item "petrol: scrap>lost:aluminium#13" named "aluminium" holds 15.861 kg
+item "petrol: ground>mines:copper (in ore)#14" named "copper (in ore)" holds 34.320 kg
+item "petrol: ground>mines:rock and ore for the copper#15" named "rock and ore for the copper" holds 17468.938 kg
+item "petrol: mines>waste:rock and ore for the copper#16" named "rock and ore for the copper" holds 17468.938 kg
+item "petrol: mines>making:copper#17" named "copper" holds 34.320 kg
+item "petrol: making>scrap:copper#18" named "copper" holds 34.320 kg
+item "petrol: scrap>recovered:copper#19" named "copper" holds 27.456 kg
+item "petrol: scrap>lost:copper#20" named "copper" holds 6.864 kg
+item "petrol: suppliers>making:plastics#21" named "plastics" holds 209.650 kg
+item "petrol: making>scrap:plastics#22" named "plastics" holds 209.650 kg
+item "petrol: scrap>recovered:plastics#23" named "plastics" holds 194.974 kg
+item "petrol: scrap>lost:plastics#24" named "plastics" holds 14.675 kg
+item "petrol: suppliers>making:glass-fibre plastic#25" named "glass-fibre plastic" holds 12.798 kg
+item "petrol: making>scrap:glass-fibre plastic#26" named "glass-fibre plastic" holds 12.798 kg
+item "petrol: scrap>recovered:glass-fibre plastic#27" named "glass-fibre plastic" holds 1.280 kg
+item "petrol: scrap>lost:glass-fibre plastic#28" named "glass-fibre plastic" holds 11.518 kg
+item "petrol: suppliers>making:rubber#29" named "rubber" holds 50.028 kg
+item "petrol: making>scrap:rubber#30" named "rubber" holds 50.028 kg
+item "petrol: scrap>recovered:rubber#31" named "rubber" holds 42.523 kg
+item "petrol: scrap>lost:rubber#32" named "rubber" holds 7.504 kg
+item "petrol: suppliers>making:glass#33" named "glass" holds 32.492 kg
+item "petrol: making>scrap:glass#34" named "glass" holds 32.492 kg
+item "petrol: scrap>recovered:glass#35" named "glass" holds 19.495 kg
+item "petrol: scrap>lost:glass#36" named "glass" holds 12.997 kg
+item "petrol: suppliers>making:magnesium#37" named "magnesium" holds 0.353 kg
+item "petrol: making>scrap:magnesium#38" named "magnesium" holds 0.353 kg
+item "petrol: scrap>recovered:magnesium#39" named "magnesium" holds 0.353 kg
+item "petrol: suppliers>making:everything else#41" named "everything else" holds 6.279 kg
+item "petrol: making>scrap:everything else#42" named "everything else" holds 6.279 kg
+item "petrol: scrap>lost:everything else#44" named "everything else" holds 6.279 kg
+item "petrol: ground>mines:platinum-group metals (in ore)#45" named "platinum-group metals (in ore)" holds 0.006 kg
+item "petrol: ground>mines:rock and ore for the platinum-group metals#46" named "rock and ore for the platinum-group metals" holds 5264.999 kg
+item "petrol: mines>waste:rock and ore for the platinum-group metals#47" named "rock and ore for the platinum-group metals" holds 5264.999 kg
+item "petrol: mines>making:platinum-group metals#48" named "platinum-group metals" holds 0.006 kg
+item "petrol: making>scrap:platinum-group metals#49" named "platinum-group metals" holds 0.006 kg
+item "petrol: scrap>recovered:platinum-group metals#50" named "platinum-group metals" holds 0.006 kg
+item "petrol: scrap>lost:platinum-group metals#51" named "platinum-group metals" holds 0.000 kg
+item "petrol: ground>making:carbon in the fuels burned in making it (fuel not specified by the source)#52" named "carbon in the fuels burned in making it (fuel not specified by the source)" holds 1959.927 kg
+item "petrol: air>making:oxygen#53" named "oxygen" holds 5226.473 kg
+item "petrol: making>atmosphere:carbon dioxide (CO2-equivalent) from making the car#54" named "carbon dioxide (CO2-equivalent) from making the car" holds 7186.400 kg
+item "petrol: refinery>engine:petrol#55" named "petrol" holds 14243.310 kg
+item "petrol: air>engine:oxygen#56" named "oxygen" holds 48484.150 kg
+item "petrol: engine>atmosphere:carbon dioxide#57" named "carbon dioxide" holds 45005.352 kg
+item "petrol: engine>atmosphere:water vapour#58" named "water vapour" holds 17722.108 kg
+item "petrol: ground>oilfield:crude oil#59" named "crude oil" holds 17553.785 kg
+item "petrol: oilfield>tanker:crude oil#60" named "crude oil" holds 15801.181 kg
+item "petrol: tanker>refinery:crude oil#61" named "crude oil" holds 15664.867 kg
+item "petrol: air>oilfield:oxygen#62" named "oxygen" holds 5965.857 kg
+item "petrol: oilfield>atmosphere:carbon dioxide#63" named "carbon dioxide" holds 5537.799 kg
+item "petrol: oilfield>atmosphere:water vapour#64" named "water vapour" holds 2180.662 kg
+item "petrol: air>tanker:oxygen#65" named "oxygen" holds 464.011 kg
+item "petrol: tanker>atmosphere:carbon dioxide#66" named "carbon dioxide" holds 430.718 kg
+item "petrol: tanker>atmosphere:water vapour#67" named "water vapour" holds 169.607 kg
+item "petrol: air>refinery:oxygen#68" named "oxygen" holds 4838.973 kg
+item "petrol: refinery>atmosphere:carbon dioxide#69" named "carbon dioxide" holds 4491.770 kg
+item "petrol: refinery>atmosphere:water vapour#70" named "water vapour" holds 1768.759 kg
+item "electric: ground>mines:steel and iron (in ore)#0" named "steel and iron (in ore)" holds 712.170 kg
+item "electric: ground>mines:rock and ore for the steel and iron#1" named "rock and ore for the steel and iron" holds 4055.758 kg
+item "electric: mines>waste:rock and ore for the steel and iron#2" named "rock and ore for the steel and iron" holds 4055.758 kg
+item "electric: mines>making:steel and iron#3" named "steel and iron" holds 712.170 kg
+item "electric: making>scrap:steel and iron#4" named "steel and iron" holds 712.170 kg
+item "electric: scrap>recovered:steel and iron#5" named "steel and iron" holds 605.344 kg
+item "electric: scrap>lost:steel and iron#6" named "steel and iron" holds 106.825 kg
+item "electric: ground>mines:aluminium (in ore)#7" named "aluminium (in ore)" holds 94.290 kg
+item "electric: ground>mines:rock and ore for the aluminium#8" named "rock and ore for the aluminium" holds 575.168 kg
+item "electric: mines>waste:rock and ore for the aluminium#9" named "rock and ore for the aluminium" holds 575.168 kg
+item "electric: mines>making:aluminium#10" named "aluminium" holds 94.290 kg
+item "electric: making>scrap:aluminium#11" named "aluminium" holds 94.290 kg
+item "electric: scrap>recovered:aluminium#12" named "aluminium" holds 85.804 kg
+item "electric: scrap>lost:aluminium#13" named "aluminium" holds 8.486 kg
+item "electric: ground>mines:copper (in ore)#14" named "copper (in ore)" holds 18.540 kg
+item "electric: ground>mines:rock and ore for the copper#15" named "rock and ore for the copper" holds 9437.004 kg
+item "electric: mines>waste:rock and ore for the copper#16" named "rock and ore for the copper" holds 9437.004 kg
+item "electric: mines>making:copper#17" named "copper" holds 18.540 kg
+item "electric: making>scrap:copper#18" named "copper" holds 18.540 kg
+item "electric: scrap>recovered:copper#19" named "copper" holds 14.832 kg
+item "electric: scrap>lost:copper#20" named "copper" holds 3.708 kg
+item "electric: suppliers>making:plastics#21" named "plastics" holds 166.777 kg
+item "electric: making>scrap:plastics#22" named "plastics" holds 166.777 kg
+item "electric: scrap>recovered:plastics#23" named "plastics" holds 155.102 kg
+item "electric: scrap>lost:plastics#24" named "plastics" holds 11.674 kg
+item "electric: suppliers>making:glass-fibre plastic#25" named "glass-fibre plastic" holds 6.752 kg
+item "electric: making>scrap:glass-fibre plastic#26" named "glass-fibre plastic" holds 6.752 kg
+item "electric: scrap>recovered:glass-fibre plastic#27" named "glass-fibre plastic" holds 0.675 kg
+item "electric: scrap>lost:glass-fibre plastic#28" named "glass-fibre plastic" holds 6.077 kg
+item "electric: suppliers>making:rubber#29" named "rubber" holds 45.095 kg
+item "electric: making>scrap:rubber#30" named "rubber" holds 45.095 kg
+item "electric: scrap>recovered:rubber#31" named "rubber" holds 38.331 kg
+item "electric: scrap>lost:rubber#32" named "rubber" holds 6.764 kg
+item "electric: suppliers>making:glass#33" named "glass" holds 32.492 kg
+item "electric: making>scrap:glass#34" named "glass" holds 32.492 kg
+item "electric: scrap>recovered:glass#35" named "glass" holds 19.495 kg
+item "electric: scrap>lost:glass#36" named "glass" holds 12.997 kg
+item "electric: suppliers>making:magnesium#37" named "magnesium" holds 0.353 kg
+item "electric: making>scrap:magnesium#38" named "magnesium" holds 0.353 kg
+item "electric: scrap>recovered:magnesium#39" named "magnesium" holds 0.353 kg
+item "electric: suppliers>making:everything else#41" named "everything else" holds 6.277 kg
+item "electric: making>scrap:everything else#42" named "everything else" holds 6.277 kg
+item "electric: scrap>lost:everything else#44" named "everything else" holds 6.277 kg
+item "electric: ground>mines:drivetrain steel and iron (in ore)#45" named "drivetrain steel and iron (in ore)" holds 46.109 kg
+item "electric: ground>mines:rock and ore for the drivetrain steel and iron#46" named "rock and ore for the drivetrain steel and iron" holds 262.586 kg
+item "electric: mines>waste:rock and ore for the drivetrain steel and iron#47" named "rock and ore for the drivetrain steel and iron" holds 262.586 kg
+item "electric: mines>making:drivetrain steel and iron#48" named "drivetrain steel and iron" holds 46.109 kg
+item "electric: making>scrap:drivetrain steel and iron#49" named "drivetrain steel and iron" holds 46.109 kg
+item "electric: scrap>recovered:drivetrain steel and iron#50" named "drivetrain steel and iron" holds 39.192 kg
+item "electric: scrap>lost:drivetrain steel and iron#51" named "drivetrain steel and iron" holds 6.916 kg
+item "electric: ground>mines:drivetrain aluminium (in ore)#52" named "drivetrain aluminium (in ore)" holds 35.555 kg
+item "electric: ground>mines:rock and ore for the drivetrain aluminium#53" named "rock and ore for the drivetrain aluminium" holds 216.888 kg
+item "electric: mines>waste:rock and ore for the drivetrain aluminium#54" named "rock and ore for the drivetrain aluminium" holds 216.888 kg
+item "electric: mines>making:drivetrain aluminium#55" named "drivetrain aluminium" holds 35.555 kg
+item "electric: making>scrap:drivetrain aluminium#56" named "drivetrain aluminium" holds 35.555 kg
+item "electric: scrap>recovered:drivetrain aluminium#57" named "drivetrain aluminium" holds 32.355 kg
+item "electric: scrap>lost:drivetrain aluminium#58" named "drivetrain aluminium" holds 3.200 kg
+item "electric: ground>mines:drivetrain copper (in ore)#59" named "drivetrain copper (in ore)" holds 26.530 kg
+item "electric: ground>mines:rock and ore for the drivetrain copper#60" named "rock and ore for the drivetrain copper" holds 13503.561 kg
+item "electric: mines>waste:rock and ore for the drivetrain copper#61" named "rock and ore for the drivetrain copper" holds 13503.561 kg
+item "electric: mines>making:drivetrain copper#62" named "drivetrain copper" holds 26.530 kg
+item "electric: making>scrap:drivetrain copper#63" named "drivetrain copper" holds 26.530 kg
+item "electric: scrap>recovered:drivetrain copper#64" named "drivetrain copper" holds 21.224 kg
+item "electric: scrap>lost:drivetrain copper#65" named "drivetrain copper" holds 5.306 kg
+item "electric: suppliers>making:drivetrain plastics#66" named "drivetrain plastics" holds 19.107 kg
+item "electric: making>scrap:drivetrain plastics#67" named "drivetrain plastics" holds 19.107 kg
+item "electric: scrap>recovered:drivetrain plastics#68" named "drivetrain plastics" holds 17.769 kg
+item "electric: scrap>lost:drivetrain plastics#69" named "drivetrain plastics" holds 1.337 kg
+item "electric: suppliers>making:drivetrain rubber#70" named "drivetrain rubber" holds 1.185 kg
+item "electric: making>scrap:drivetrain rubber#71" named "drivetrain rubber" holds 1.185 kg
+item "electric: scrap>recovered:drivetrain rubber#72" named "drivetrain rubber" holds 1.008 kg
+item "electric: scrap>lost:drivetrain rubber#73" named "drivetrain rubber" holds 0.178 kg
+item "electric: suppliers>making:drivetrain everything else#74" named "drivetrain everything else" holds 4.227 kg
+item "electric: making>scrap:drivetrain everything else#75" named "drivetrain everything else" holds 4.227 kg
+item "electric: scrap>lost:drivetrain everything else#77" named "drivetrain everything else" holds 4.227 kg
+item "electric: ground>mines:battery lithium (in ore)#78" named "battery lithium (in ore)" holds 4.050 kg
+item "electric: ground>mines:rock and ore for the battery lithium#79" named "rock and ore for the battery lithium" holds 4120.200 kg
+item "electric: mines>waste:rock and ore for the battery lithium#80" named "rock and ore for the battery lithium" holds 4120.200 kg
+item "electric: mines>making:battery lithium#81" named "battery lithium" holds 4.050 kg
+item "electric: making>scrap:battery lithium#82" named "battery lithium" holds 4.050 kg
+item "electric: scrap>lost:battery lithium#84" named "battery lithium" holds 4.050 kg
+item "electric: ground>mines:battery nickel (in ore)#85" named "battery nickel (in ore)" holds 27.450 kg
+item "electric: ground>mines:rock and ore for the battery nickel#86" named "rock and ore for the battery nickel" holds 8676.209 kg
+item "electric: mines>waste:rock and ore for the battery nickel#87" named "rock and ore for the battery nickel" holds 8676.209 kg
+item "electric: mines>making:battery nickel#88" named "battery nickel" holds 27.450 kg
+item "electric: making>scrap:battery nickel#89" named "battery nickel" holds 27.450 kg
+item "electric: scrap>recovered:battery nickel#90" named "battery nickel" holds 26.077 kg
+item "electric: scrap>lost:battery nickel#91" named "battery nickel" holds 1.373 kg
+item "electric: ground>mines:battery manganese (in ore)#92" named "battery manganese (in ore)" holds 3.600 kg
+item "electric: ground>mines:rock and ore for the battery manganese#93" named "rock and ore for the battery manganese" holds 35.913 kg
+item "electric: mines>waste:rock and ore for the battery manganese#94" named "rock and ore for the battery manganese" holds 35.913 kg
+item "electric: mines>making:battery manganese#95" named "battery manganese" holds 3.600 kg
+item "electric: making>scrap:battery manganese#96" named "battery manganese" holds 3.600 kg
+item "electric: scrap>recovered:battery manganese#97" named "battery manganese" holds 3.420 kg
+item "electric: scrap>lost:battery manganese#98" named "battery manganese" holds 0.180 kg
+item "electric: ground>mines:battery cobalt (in ore)#99" named "battery cobalt (in ore)" holds 3.600 kg
+item "electric: ground>mines:rock and ore for the battery cobalt#100" named "rock and ore for the battery cobalt" holds 3088.800 kg
+item "electric: mines>waste:rock and ore for the battery cobalt#101" named "rock and ore for the battery cobalt" holds 3088.800 kg
+item "electric: mines>making:battery cobalt#102" named "battery cobalt" holds 3.600 kg
+item "electric: making>scrap:battery cobalt#103" named "battery cobalt" holds 3.600 kg
+item "electric: scrap>recovered:battery cobalt#104" named "battery cobalt" holds 3.384 kg
+item "electric: scrap>lost:battery cobalt#105" named "battery cobalt" holds 0.216 kg
+item "electric: ground>mines:battery graphite (in ore)#106" named "battery graphite (in ore)" holds 40.500 kg
+item "electric: ground>mines:rock and ore for the battery graphite#107" named "rock and ore for the battery graphite" holds 313.622 kg
+item "electric: mines>waste:rock and ore for the battery graphite#108" named "rock and ore for the battery graphite" holds 313.622 kg
+item "electric: mines>making:battery graphite#109" named "battery graphite" holds 40.500 kg
+item "electric: making>scrap:battery graphite#110" named "battery graphite" holds 40.500 kg
+item "electric: scrap>lost:battery graphite#112" named "battery graphite" holds 40.500 kg
+item "electric: suppliers>making:rest of the battery pack#113" named "rest of the battery pack" holds 156.470 kg
+item "electric: making>scrap:rest of the battery pack#114" named "rest of the battery pack" holds 156.470 kg
+item "electric: scrap>unknown:rest of the battery pack#115" named "rest of the battery pack" holds 156.470 kg
+item "electric: ground>making:carbon in the fuels burned in making it (fuel not specified by the source)#116" named "carbon in the fuels burned in making it (fuel not specified by the source)" holds 2294.359 kg
+item "electric: air>making:oxygen#117" named "oxygen" holds 6118.291 kg
+item "electric: making>atmosphere:carbon dioxide (CO2-equivalent) from making the car#118" named "carbon dioxide (CO2-equivalent) from making the car" holds 8412.650 kg
+item "electric: fuel-coal>station:coal#119" named "coal" holds 1705.780 kg
+item "electric: air>station:oxygen#120" named "oxygen" holds 3641.909 kg
+item "electric: station>atmosphere:carbon dioxide#121" named "carbon dioxide" holds 4163.264 kg
+item "electric: station>atmosphere:water vapour#122" named "water vapour" holds 690.841 kg
+item "electric: station>residue:ash and residue#123" named "ash and residue" holds 493.585 kg
+item "electric: ground>fuel-coal:coal (in the ground)#124" named "coal (in the ground)" holds 1832.816 kg
+item "electric: ground>fuel-coal:overburden and rejects#125" named "overburden and rejects" holds 3178.790 kg
+item "electric: fuel-coal>waste:overburden and rejects#126" named "overburden and rejects" holds 3178.790 kg
+item "electric: air>fuel-coal:oxygen#127" named "oxygen" holds 271.226 kg
+item "electric: fuel-coal>atmosphere:carbon dioxide#128" named "carbon dioxide" holds 310.054 kg
+item "electric: fuel-coal>atmosphere:water vapour#129" named "water vapour" holds 51.449 kg
+item "electric: fuel-coal>residue:ash and residue#130" named "ash and residue" holds 36.759 kg
+item "electric: fuel-gas>station:natural gas#131" named "natural gas" holds 1355.872 kg
+item "electric: air>station:oxygen#132" named "oxygen" holds 5536.296 kg
+item "electric: station>atmosphere:carbon dioxide#133" named "carbon dioxide" holds 3651.092 kg
+item "electric: station>atmosphere:water vapour#134" named "water vapour" holds 3241.076 kg
+item "electric: ground>fuel-gas:natural gas (in the ground)#135" named "natural gas (in the ground)" holds 1695.206 kg
+item "electric: air>fuel-gas:oxygen#136" named "oxygen" holds 1385.570 kg
+item "electric: fuel-gas>atmosphere:carbon dioxide#137" named "carbon dioxide" holds 913.760 kg
+item "electric: fuel-gas>atmosphere:water vapour#138" named "water vapour" holds 811.145 kg
+item "electric: fuel-oil>station:oil and other fossil fuels#139" named "oil and other fossil fuels" holds 384.686 kg
+item "electric: air>station:oxygen#140" named "oxygen" holds 1309.468 kg
+item "electric: station>atmosphere:carbon dioxide#141" named "carbon dioxide" holds 1215.512 kg
+item "electric: station>atmosphere:water vapour#142" named "water vapour" holds 478.642 kg
+item "electric: ground>fuel-oil:oil and other fossil fuels (in the ground)#143" named "oil and other fossil fuels (in the ground)" holds 384.686 kg
+item "electric: station>motor:electricity#147" named "electricity" holds 55620.000 kWh
+item "electric: motor>motion:motion and heat#148" named "motion and heat" holds 55620.000 kWh
+
+step "petrol: suppliers" named "Other materials, as supplied" supplies 311.599 kg note "Stage: where it comes from."
+step "petrol: making" named "Making the car" note "Stage: making the car."
+step "petrol: scrap" named "End of life" note "Stage: end of life."
+step "petrol: recovered" named "Recovered" keeps 1177.325 kg note "Stage: where it ends."
+step "petrol: lost" named "Lost" keeps 204.675 kg note "Stage: where it ends."
+step "petrol: ground" named "The ground" supplies 49289.812 kg note "Stage: where it comes from."
+step "petrol: mines" named "Mines" note "Stage: mining."
+step "petrol: waste" named "Waste rock and tailings" keeps 28705.698 kg note "Stage: where it ends."
+step "petrol: air" named "Oxygen from the air" supplies 64979.463 kg note "Stage: where it comes from."
+step "petrol: atmosphere" named "Released to the air" keeps 84493.175 kg note "Stage: where it ends."
+step "petrol: engine" named "The engine" note "Stage: driving."
+step "petrol: oilfield" named "Oil field" note "Stage: extracting fuel."
+step "petrol: tanker" named "Tanker" note "Stage: shipping."
+step "petrol: refinery" named "Refinery and delivery" note "Stage: refining."
+step "electric: suppliers" named "Other materials, as supplied" supplies 438.734 kg note "Stage: where it comes from."
+step "electric: making" named "Making the car" note "Stage: making the car."
+step "electric: scrap" named "End of life" note "Stage: end of life."
+step "electric: recovered" named "Recovered" keeps 1064.366 kg note "Stage: where it ends."
+step "electric: lost" named "Lost" keeps 230.291 kg note "Stage: where it ends."
+step "electric: unknown" named "Fate not known" keeps 156.470 kg note "Stage: where it ends."
+step "electric: ground" named "The ground" supplies 54683.959 kg note "Stage: where it comes from."
+step "electric: mines" named "Mines" note "Stage: mining."
+step "electric: waste" named "Waste rock and tailings" keeps 47464.499 kg note "Stage: where it ends."
+step "electric: air" named "Oxygen from the air" supplies 18262.761 kg note "Stage: where it comes from."
+step "electric: atmosphere" named "Released to the air" keeps 23939.484 kg note "Stage: where it ends."
+step "electric: station" named "Power stations (EU grid)" note "Stage: generating electricity."
+step "electric: motor" named "The motor" note "Stage: driving."
+step "electric: motion" named "Motion and heat (not to scale)" keeps 0.000 kg note "Stage: where it ends."
+step "electric: residue" named "Ash and residue" keeps 530.344 kg note "Stage: where it ends."
+step "electric: fuel-coal" named "Coal mine and transport" note "Stage: extracting fuel."
+step "electric: fuel-gas" named "Gas field and pipeline" note "Stage: extracting fuel."
+step "electric: fuel-oil" named "Oil supply" note "Stage: extracting fuel."
+
+wire step "petrol: ground" -> item "petrol: ground>mines:steel and iron (in ore)#0"
+wire item "petrol: ground>mines:steel and iron (in ore)#0" -> step "petrol: mines"
+wire step "petrol: ground" -> item "petrol: ground>mines:rock and ore for the steel and iron#1"
+wire item "petrol: ground>mines:rock and ore for the steel and iron#1" -> step "petrol: mines"
+wire step "petrol: mines" -> item "petrol: mines>waste:rock and ore for the steel and iron#2"
+wire item "petrol: mines>waste:rock and ore for the steel and iron#2" -> step "petrol: waste"
+wire step "petrol: mines" -> item "petrol: mines>making:steel and iron#3"
+wire item "petrol: mines>making:steel and iron#3" -> step "petrol: making"
+wire step "petrol: making" -> item "petrol: making>scrap:steel and iron#4"
+wire item "petrol: making>scrap:steel and iron#4" -> step "petrol: scrap"
+wire step "petrol: scrap" -> item "petrol: scrap>recovered:steel and iron#5"
+wire item "petrol: scrap>recovered:steel and iron#5" -> step "petrol: recovered"
+wire step "petrol: scrap" -> item "petrol: scrap>lost:steel and iron#6"
+wire item "petrol: scrap>lost:steel and iron#6" -> step "petrol: lost"
+wire step "petrol: ground" -> item "petrol: ground>mines:aluminium (in ore)#7"
+wire item "petrol: ground>mines:aluminium (in ore)#7" -> step "petrol: mines"
+wire step "petrol: ground" -> item "petrol: ground>mines:rock and ore for the aluminium#8"
+wire item "petrol: ground>mines:rock and ore for the aluminium#8" -> step "petrol: mines"
+wire step "petrol: mines" -> item "petrol: mines>waste:rock and ore for the aluminium#9"
+wire item "petrol: mines>waste:rock and ore for the aluminium#9" -> step "petrol: waste"
+wire step "petrol: mines" -> item "petrol: mines>making:aluminium#10"
+wire item "petrol: mines>making:aluminium#10" -> step "petrol: making"
+wire step "petrol: making" -> item "petrol: making>scrap:aluminium#11"
+wire item "petrol: making>scrap:aluminium#11" -> step "petrol: scrap"
+wire step "petrol: scrap" -> item "petrol: scrap>recovered:aluminium#12"
+wire item "petrol: scrap>recovered:aluminium#12" -> step "petrol: recovered"
+wire step "petrol: scrap" -> item "petrol: scrap>lost:aluminium#13"
+wire item "petrol: scrap>lost:aluminium#13" -> step "petrol: lost"
+wire step "petrol: ground" -> item "petrol: ground>mines:copper (in ore)#14"
+wire item "petrol: ground>mines:copper (in ore)#14" -> step "petrol: mines"
+wire step "petrol: ground" -> item "petrol: ground>mines:rock and ore for the copper#15"
+wire item "petrol: ground>mines:rock and ore for the copper#15" -> step "petrol: mines"
+wire step "petrol: mines" -> item "petrol: mines>waste:rock and ore for the copper#16"
+wire item "petrol: mines>waste:rock and ore for the copper#16" -> step "petrol: waste"
+wire step "petrol: mines" -> item "petrol: mines>making:copper#17"
+wire item "petrol: mines>making:copper#17" -> step "petrol: making"
+wire step "petrol: making" -> item "petrol: making>scrap:copper#18"
+wire item "petrol: making>scrap:copper#18" -> step "petrol: scrap"
+wire step "petrol: scrap" -> item "petrol: scrap>recovered:copper#19"
+wire item "petrol: scrap>recovered:copper#19" -> step "petrol: recovered"
+wire step "petrol: scrap" -> item "petrol: scrap>lost:copper#20"
+wire item "petrol: scrap>lost:copper#20" -> step "petrol: lost"
+wire step "petrol: suppliers" -> item "petrol: suppliers>making:plastics#21"
+wire item "petrol: suppliers>making:plastics#21" -> step "petrol: making"
+wire step "petrol: making" -> item "petrol: making>scrap:plastics#22"
+wire item "petrol: making>scrap:plastics#22" -> step "petrol: scrap"
+wire step "petrol: scrap" -> item "petrol: scrap>recovered:plastics#23"
+wire item "petrol: scrap>recovered:plastics#23" -> step "petrol: recovered"
+wire step "petrol: scrap" -> item "petrol: scrap>lost:plastics#24"
+wire item "petrol: scrap>lost:plastics#24" -> step "petrol: lost"
+wire step "petrol: suppliers" -> item "petrol: suppliers>making:glass-fibre plastic#25"
+wire item "petrol: suppliers>making:glass-fibre plastic#25" -> step "petrol: making"
+wire step "petrol: making" -> item "petrol: making>scrap:glass-fibre plastic#26"
+wire item "petrol: making>scrap:glass-fibre plastic#26" -> step "petrol: scrap"
+wire step "petrol: scrap" -> item "petrol: scrap>recovered:glass-fibre plastic#27"
+wire item "petrol: scrap>recovered:glass-fibre plastic#27" -> step "petrol: recovered"
+wire step "petrol: scrap" -> item "petrol: scrap>lost:glass-fibre plastic#28"
+wire item "petrol: scrap>lost:glass-fibre plastic#28" -> step "petrol: lost"
+wire step "petrol: suppliers" -> item "petrol: suppliers>making:rubber#29"
+wire item "petrol: suppliers>making:rubber#29" -> step "petrol: making"
+wire step "petrol: making" -> item "petrol: making>scrap:rubber#30"
+wire item "petrol: making>scrap:rubber#30" -> step "petrol: scrap"
+wire step "petrol: scrap" -> item "petrol: scrap>recovered:rubber#31"
+wire item "petrol: scrap>recovered:rubber#31" -> step "petrol: recovered"
+wire step "petrol: scrap" -> item "petrol: scrap>lost:rubber#32"
+wire item "petrol: scrap>lost:rubber#32" -> step "petrol: lost"
+wire step "petrol: suppliers" -> item "petrol: suppliers>making:glass#33"
+wire item "petrol: suppliers>making:glass#33" -> step "petrol: making"
+wire step "petrol: making" -> item "petrol: making>scrap:glass#34"
+wire item "petrol: making>scrap:glass#34" -> step "petrol: scrap"
+wire step "petrol: scrap" -> item "petrol: scrap>recovered:glass#35"
+wire item "petrol: scrap>recovered:glass#35" -> step "petrol: recovered"
+wire step "petrol: scrap" -> item "petrol: scrap>lost:glass#36"
+wire item "petrol: scrap>lost:glass#36" -> step "petrol: lost"
+wire step "petrol: suppliers" -> item "petrol: suppliers>making:magnesium#37"
+wire item "petrol: suppliers>making:magnesium#37" -> step "petrol: making"
+wire step "petrol: making" -> item "petrol: making>scrap:magnesium#38"
+wire item "petrol: making>scrap:magnesium#38" -> step "petrol: scrap"
+wire step "petrol: scrap" -> item "petrol: scrap>recovered:magnesium#39"
+wire item "petrol: scrap>recovered:magnesium#39" -> step "petrol: recovered"
+wire step "petrol: suppliers" -> item "petrol: suppliers>making:everything else#41"
+wire item "petrol: suppliers>making:everything else#41" -> step "petrol: making"
+wire step "petrol: making" -> item "petrol: making>scrap:everything else#42"
+wire item "petrol: making>scrap:everything else#42" -> step "petrol: scrap"
+wire step "petrol: scrap" -> item "petrol: scrap>lost:everything else#44"
+wire item "petrol: scrap>lost:everything else#44" -> step "petrol: lost"
+wire step "petrol: ground" -> item "petrol: ground>mines:platinum-group metals (in ore)#45"
+wire item "petrol: ground>mines:platinum-group metals (in ore)#45" -> step "petrol: mines"
+wire step "petrol: ground" -> item "petrol: ground>mines:rock and ore for the platinum-group metals#46"
+wire item "petrol: ground>mines:rock and ore for the platinum-group metals#46" -> step "petrol: mines"
+wire step "petrol: mines" -> item "petrol: mines>waste:rock and ore for the platinum-group metals#47"
+wire item "petrol: mines>waste:rock and ore for the platinum-group metals#47" -> step "petrol: waste"
+wire step "petrol: mines" -> item "petrol: mines>making:platinum-group metals#48"
+wire item "petrol: mines>making:platinum-group metals#48" -> step "petrol: making"
+wire step "petrol: making" -> item "petrol: making>scrap:platinum-group metals#49"
+wire item "petrol: making>scrap:platinum-group metals#49" -> step "petrol: scrap"
+wire step "petrol: scrap" -> item "petrol: scrap>recovered:platinum-group metals#50"
+wire item "petrol: scrap>recovered:platinum-group metals#50" -> step "petrol: recovered"
+wire step "petrol: scrap" -> item "petrol: scrap>lost:platinum-group metals#51"
+wire item "petrol: scrap>lost:platinum-group metals#51" -> step "petrol: lost"
+wire step "petrol: ground" -> item "petrol: ground>making:carbon in the fuels burned in making it (fuel not specified by the source)#52"
+wire item "petrol: ground>making:carbon in the fuels burned in making it (fuel not specified by the source)#52" -> step "petrol: making"
+wire step "petrol: air" -> item "petrol: air>making:oxygen#53"
+wire item "petrol: air>making:oxygen#53" -> step "petrol: making"
+wire step "petrol: making" -> item "petrol: making>atmosphere:carbon dioxide (CO2-equivalent) from making the car#54"
+wire item "petrol: making>atmosphere:carbon dioxide (CO2-equivalent) from making the car#54" -> step "petrol: atmosphere"
+wire step "petrol: refinery" -> item "petrol: refinery>engine:petrol#55"
+wire item "petrol: refinery>engine:petrol#55" -> step "petrol: engine"
+wire step "petrol: air" -> item "petrol: air>engine:oxygen#56"
+wire item "petrol: air>engine:oxygen#56" -> step "petrol: engine"
+wire step "petrol: engine" -> item "petrol: engine>atmosphere:carbon dioxide#57"
+wire item "petrol: engine>atmosphere:carbon dioxide#57" -> step "petrol: atmosphere"
+wire step "petrol: engine" -> item "petrol: engine>atmosphere:water vapour#58"
+wire item "petrol: engine>atmosphere:water vapour#58" -> step "petrol: atmosphere"
+wire step "petrol: ground" -> item "petrol: ground>oilfield:crude oil#59"
+wire item "petrol: ground>oilfield:crude oil#59" -> step "petrol: oilfield"
+wire step "petrol: oilfield" -> item "petrol: oilfield>tanker:crude oil#60"
+wire item "petrol: oilfield>tanker:crude oil#60" -> step "petrol: tanker"
+wire step "petrol: tanker" -> item "petrol: tanker>refinery:crude oil#61"
+wire item "petrol: tanker>refinery:crude oil#61" -> step "petrol: refinery"
+wire step "petrol: air" -> item "petrol: air>oilfield:oxygen#62"
+wire item "petrol: air>oilfield:oxygen#62" -> step "petrol: oilfield"
+wire step "petrol: oilfield" -> item "petrol: oilfield>atmosphere:carbon dioxide#63"
+wire item "petrol: oilfield>atmosphere:carbon dioxide#63" -> step "petrol: atmosphere"
+wire step "petrol: oilfield" -> item "petrol: oilfield>atmosphere:water vapour#64"
+wire item "petrol: oilfield>atmosphere:water vapour#64" -> step "petrol: atmosphere"
+wire step "petrol: air" -> item "petrol: air>tanker:oxygen#65"
+wire item "petrol: air>tanker:oxygen#65" -> step "petrol: tanker"
+wire step "petrol: tanker" -> item "petrol: tanker>atmosphere:carbon dioxide#66"
+wire item "petrol: tanker>atmosphere:carbon dioxide#66" -> step "petrol: atmosphere"
+wire step "petrol: tanker" -> item "petrol: tanker>atmosphere:water vapour#67"
+wire item "petrol: tanker>atmosphere:water vapour#67" -> step "petrol: atmosphere"
+wire step "petrol: air" -> item "petrol: air>refinery:oxygen#68"
+wire item "petrol: air>refinery:oxygen#68" -> step "petrol: refinery"
+wire step "petrol: refinery" -> item "petrol: refinery>atmosphere:carbon dioxide#69"
+wire item "petrol: refinery>atmosphere:carbon dioxide#69" -> step "petrol: atmosphere"
+wire step "petrol: refinery" -> item "petrol: refinery>atmosphere:water vapour#70"
+wire item "petrol: refinery>atmosphere:water vapour#70" -> step "petrol: atmosphere"
+wire step "electric: ground" -> item "electric: ground>mines:steel and iron (in ore)#0"
+wire item "electric: ground>mines:steel and iron (in ore)#0" -> step "electric: mines"
+wire step "electric: ground" -> item "electric: ground>mines:rock and ore for the steel and iron#1"
+wire item "electric: ground>mines:rock and ore for the steel and iron#1" -> step "electric: mines"
+wire step "electric: mines" -> item "electric: mines>waste:rock and ore for the steel and iron#2"
+wire item "electric: mines>waste:rock and ore for the steel and iron#2" -> step "electric: waste"
+wire step "electric: mines" -> item "electric: mines>making:steel and iron#3"
+wire item "electric: mines>making:steel and iron#3" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>scrap:steel and iron#4"
+wire item "electric: making>scrap:steel and iron#4" -> step "electric: scrap"
+wire step "electric: scrap" -> item "electric: scrap>recovered:steel and iron#5"
+wire item "electric: scrap>recovered:steel and iron#5" -> step "electric: recovered"
+wire step "electric: scrap" -> item "electric: scrap>lost:steel and iron#6"
+wire item "electric: scrap>lost:steel and iron#6" -> step "electric: lost"
+wire step "electric: ground" -> item "electric: ground>mines:aluminium (in ore)#7"
+wire item "electric: ground>mines:aluminium (in ore)#7" -> step "electric: mines"
+wire step "electric: ground" -> item "electric: ground>mines:rock and ore for the aluminium#8"
+wire item "electric: ground>mines:rock and ore for the aluminium#8" -> step "electric: mines"
+wire step "electric: mines" -> item "electric: mines>waste:rock and ore for the aluminium#9"
+wire item "electric: mines>waste:rock and ore for the aluminium#9" -> step "electric: waste"
+wire step "electric: mines" -> item "electric: mines>making:aluminium#10"
+wire item "electric: mines>making:aluminium#10" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>scrap:aluminium#11"
+wire item "electric: making>scrap:aluminium#11" -> step "electric: scrap"
+wire step "electric: scrap" -> item "electric: scrap>recovered:aluminium#12"
+wire item "electric: scrap>recovered:aluminium#12" -> step "electric: recovered"
+wire step "electric: scrap" -> item "electric: scrap>lost:aluminium#13"
+wire item "electric: scrap>lost:aluminium#13" -> step "electric: lost"
+wire step "electric: ground" -> item "electric: ground>mines:copper (in ore)#14"
+wire item "electric: ground>mines:copper (in ore)#14" -> step "electric: mines"
+wire step "electric: ground" -> item "electric: ground>mines:rock and ore for the copper#15"
+wire item "electric: ground>mines:rock and ore for the copper#15" -> step "electric: mines"
+wire step "electric: mines" -> item "electric: mines>waste:rock and ore for the copper#16"
+wire item "electric: mines>waste:rock and ore for the copper#16" -> step "electric: waste"
+wire step "electric: mines" -> item "electric: mines>making:copper#17"
+wire item "electric: mines>making:copper#17" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>scrap:copper#18"
+wire item "electric: making>scrap:copper#18" -> step "electric: scrap"
+wire step "electric: scrap" -> item "electric: scrap>recovered:copper#19"
+wire item "electric: scrap>recovered:copper#19" -> step "electric: recovered"
+wire step "electric: scrap" -> item "electric: scrap>lost:copper#20"
+wire item "electric: scrap>lost:copper#20" -> step "electric: lost"
+wire step "electric: suppliers" -> item "electric: suppliers>making:plastics#21"
+wire item "electric: suppliers>making:plastics#21" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>scrap:plastics#22"
+wire item "electric: making>scrap:plastics#22" -> step "electric: scrap"
+wire step "electric: scrap" -> item "electric: scrap>recovered:plastics#23"
+wire item "electric: scrap>recovered:plastics#23" -> step "electric: recovered"
+wire step "electric: scrap" -> item "electric: scrap>lost:plastics#24"
+wire item "electric: scrap>lost:plastics#24" -> step "electric: lost"
+wire step "electric: suppliers" -> item "electric: suppliers>making:glass-fibre plastic#25"
+wire item "electric: suppliers>making:glass-fibre plastic#25" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>scrap:glass-fibre plastic#26"
+wire item "electric: making>scrap:glass-fibre plastic#26" -> step "electric: scrap"
+wire step "electric: scrap" -> item "electric: scrap>recovered:glass-fibre plastic#27"
+wire item "electric: scrap>recovered:glass-fibre plastic#27" -> step "electric: recovered"
+wire step "electric: scrap" -> item "electric: scrap>lost:glass-fibre plastic#28"
+wire item "electric: scrap>lost:glass-fibre plastic#28" -> step "electric: lost"
+wire step "electric: suppliers" -> item "electric: suppliers>making:rubber#29"
+wire item "electric: suppliers>making:rubber#29" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>scrap:rubber#30"
+wire item "electric: making>scrap:rubber#30" -> step "electric: scrap"
+wire step "electric: scrap" -> item "electric: scrap>recovered:rubber#31"
+wire item "electric: scrap>recovered:rubber#31" -> step "electric: recovered"
+wire step "electric: scrap" -> item "electric: scrap>lost:rubber#32"
+wire item "electric: scrap>lost:rubber#32" -> step "electric: lost"
+wire step "electric: suppliers" -> item "electric: suppliers>making:glass#33"
+wire item "electric: suppliers>making:glass#33" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>scrap:glass#34"
+wire item "electric: making>scrap:glass#34" -> step "electric: scrap"
+wire step "electric: scrap" -> item "electric: scrap>recovered:glass#35"
+wire item "electric: scrap>recovered:glass#35" -> step "electric: recovered"
+wire step "electric: scrap" -> item "electric: scrap>lost:glass#36"
+wire item "electric: scrap>lost:glass#36" -> step "electric: lost"
+wire step "electric: suppliers" -> item "electric: suppliers>making:magnesium#37"
+wire item "electric: suppliers>making:magnesium#37" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>scrap:magnesium#38"
+wire item "electric: making>scrap:magnesium#38" -> step "electric: scrap"
+wire step "electric: scrap" -> item "electric: scrap>recovered:magnesium#39"
+wire item "electric: scrap>recovered:magnesium#39" -> step "electric: recovered"
+wire step "electric: suppliers" -> item "electric: suppliers>making:everything else#41"
+wire item "electric: suppliers>making:everything else#41" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>scrap:everything else#42"
+wire item "electric: making>scrap:everything else#42" -> step "electric: scrap"
+wire step "electric: scrap" -> item "electric: scrap>lost:everything else#44"
+wire item "electric: scrap>lost:everything else#44" -> step "electric: lost"
+wire step "electric: ground" -> item "electric: ground>mines:drivetrain steel and iron (in ore)#45"
+wire item "electric: ground>mines:drivetrain steel and iron (in ore)#45" -> step "electric: mines"
+wire step "electric: ground" -> item "electric: ground>mines:rock and ore for the drivetrain steel and iron#46"
+wire item "electric: ground>mines:rock and ore for the drivetrain steel and iron#46" -> step "electric: mines"
+wire step "electric: mines" -> item "electric: mines>waste:rock and ore for the drivetrain steel and iron#47"
+wire item "electric: mines>waste:rock and ore for the drivetrain steel and iron#47" -> step "electric: waste"
+wire step "electric: mines" -> item "electric: mines>making:drivetrain steel and iron#48"
+wire item "electric: mines>making:drivetrain steel and iron#48" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>scrap:drivetrain steel and iron#49"
+wire item "electric: making>scrap:drivetrain steel and iron#49" -> step "electric: scrap"
+wire step "electric: scrap" -> item "electric: scrap>recovered:drivetrain steel and iron#50"
+wire item "electric: scrap>recovered:drivetrain steel and iron#50" -> step "electric: recovered"
+wire step "electric: scrap" -> item "electric: scrap>lost:drivetrain steel and iron#51"
+wire item "electric: scrap>lost:drivetrain steel and iron#51" -> step "electric: lost"
+wire step "electric: ground" -> item "electric: ground>mines:drivetrain aluminium (in ore)#52"
+wire item "electric: ground>mines:drivetrain aluminium (in ore)#52" -> step "electric: mines"
+wire step "electric: ground" -> item "electric: ground>mines:rock and ore for the drivetrain aluminium#53"
+wire item "electric: ground>mines:rock and ore for the drivetrain aluminium#53" -> step "electric: mines"
+wire step "electric: mines" -> item "electric: mines>waste:rock and ore for the drivetrain aluminium#54"
+wire item "electric: mines>waste:rock and ore for the drivetrain aluminium#54" -> step "electric: waste"
+wire step "electric: mines" -> item "electric: mines>making:drivetrain aluminium#55"
+wire item "electric: mines>making:drivetrain aluminium#55" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>scrap:drivetrain aluminium#56"
+wire item "electric: making>scrap:drivetrain aluminium#56" -> step "electric: scrap"
+wire step "electric: scrap" -> item "electric: scrap>recovered:drivetrain aluminium#57"
+wire item "electric: scrap>recovered:drivetrain aluminium#57" -> step "electric: recovered"
+wire step "electric: scrap" -> item "electric: scrap>lost:drivetrain aluminium#58"
+wire item "electric: scrap>lost:drivetrain aluminium#58" -> step "electric: lost"
+wire step "electric: ground" -> item "electric: ground>mines:drivetrain copper (in ore)#59"
+wire item "electric: ground>mines:drivetrain copper (in ore)#59" -> step "electric: mines"
+wire step "electric: ground" -> item "electric: ground>mines:rock and ore for the drivetrain copper#60"
+wire item "electric: ground>mines:rock and ore for the drivetrain copper#60" -> step "electric: mines"
+wire step "electric: mines" -> item "electric: mines>waste:rock and ore for the drivetrain copper#61"
+wire item "electric: mines>waste:rock and ore for the drivetrain copper#61" -> step "electric: waste"
+wire step "electric: mines" -> item "electric: mines>making:drivetrain copper#62"
+wire item "electric: mines>making:drivetrain copper#62" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>scrap:drivetrain copper#63"
+wire item "electric: making>scrap:drivetrain copper#63" -> step "electric: scrap"
+wire step "electric: scrap" -> item "electric: scrap>recovered:drivetrain copper#64"
+wire item "electric: scrap>recovered:drivetrain copper#64" -> step "electric: recovered"
+wire step "electric: scrap" -> item "electric: scrap>lost:drivetrain copper#65"
+wire item "electric: scrap>lost:drivetrain copper#65" -> step "electric: lost"
+wire step "electric: suppliers" -> item "electric: suppliers>making:drivetrain plastics#66"
+wire item "electric: suppliers>making:drivetrain plastics#66" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>scrap:drivetrain plastics#67"
+wire item "electric: making>scrap:drivetrain plastics#67" -> step "electric: scrap"
+wire step "electric: scrap" -> item "electric: scrap>recovered:drivetrain plastics#68"
+wire item "electric: scrap>recovered:drivetrain plastics#68" -> step "electric: recovered"
+wire step "electric: scrap" -> item "electric: scrap>lost:drivetrain plastics#69"
+wire item "electric: scrap>lost:drivetrain plastics#69" -> step "electric: lost"
+wire step "electric: suppliers" -> item "electric: suppliers>making:drivetrain rubber#70"
+wire item "electric: suppliers>making:drivetrain rubber#70" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>scrap:drivetrain rubber#71"
+wire item "electric: making>scrap:drivetrain rubber#71" -> step "electric: scrap"
+wire step "electric: scrap" -> item "electric: scrap>recovered:drivetrain rubber#72"
+wire item "electric: scrap>recovered:drivetrain rubber#72" -> step "electric: recovered"
+wire step "electric: scrap" -> item "electric: scrap>lost:drivetrain rubber#73"
+wire item "electric: scrap>lost:drivetrain rubber#73" -> step "electric: lost"
+wire step "electric: suppliers" -> item "electric: suppliers>making:drivetrain everything else#74"
+wire item "electric: suppliers>making:drivetrain everything else#74" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>scrap:drivetrain everything else#75"
+wire item "electric: making>scrap:drivetrain everything else#75" -> step "electric: scrap"
+wire step "electric: scrap" -> item "electric: scrap>lost:drivetrain everything else#77"
+wire item "electric: scrap>lost:drivetrain everything else#77" -> step "electric: lost"
+wire step "electric: ground" -> item "electric: ground>mines:battery lithium (in ore)#78"
+wire item "electric: ground>mines:battery lithium (in ore)#78" -> step "electric: mines"
+wire step "electric: ground" -> item "electric: ground>mines:rock and ore for the battery lithium#79"
+wire item "electric: ground>mines:rock and ore for the battery lithium#79" -> step "electric: mines"
+wire step "electric: mines" -> item "electric: mines>waste:rock and ore for the battery lithium#80"
+wire item "electric: mines>waste:rock and ore for the battery lithium#80" -> step "electric: waste"
+wire step "electric: mines" -> item "electric: mines>making:battery lithium#81"
+wire item "electric: mines>making:battery lithium#81" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>scrap:battery lithium#82"
+wire item "electric: making>scrap:battery lithium#82" -> step "electric: scrap"
+wire step "electric: scrap" -> item "electric: scrap>lost:battery lithium#84"
+wire item "electric: scrap>lost:battery lithium#84" -> step "electric: lost"
+wire step "electric: ground" -> item "electric: ground>mines:battery nickel (in ore)#85"
+wire item "electric: ground>mines:battery nickel (in ore)#85" -> step "electric: mines"
+wire step "electric: ground" -> item "electric: ground>mines:rock and ore for the battery nickel#86"
+wire item "electric: ground>mines:rock and ore for the battery nickel#86" -> step "electric: mines"
+wire step "electric: mines" -> item "electric: mines>waste:rock and ore for the battery nickel#87"
+wire item "electric: mines>waste:rock and ore for the battery nickel#87" -> step "electric: waste"
+wire step "electric: mines" -> item "electric: mines>making:battery nickel#88"
+wire item "electric: mines>making:battery nickel#88" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>scrap:battery nickel#89"
+wire item "electric: making>scrap:battery nickel#89" -> step "electric: scrap"
+wire step "electric: scrap" -> item "electric: scrap>recovered:battery nickel#90"
+wire item "electric: scrap>recovered:battery nickel#90" -> step "electric: recovered"
+wire step "electric: scrap" -> item "electric: scrap>lost:battery nickel#91"
+wire item "electric: scrap>lost:battery nickel#91" -> step "electric: lost"
+wire step "electric: ground" -> item "electric: ground>mines:battery manganese (in ore)#92"
+wire item "electric: ground>mines:battery manganese (in ore)#92" -> step "electric: mines"
+wire step "electric: ground" -> item "electric: ground>mines:rock and ore for the battery manganese#93"
+wire item "electric: ground>mines:rock and ore for the battery manganese#93" -> step "electric: mines"
+wire step "electric: mines" -> item "electric: mines>waste:rock and ore for the battery manganese#94"
+wire item "electric: mines>waste:rock and ore for the battery manganese#94" -> step "electric: waste"
+wire step "electric: mines" -> item "electric: mines>making:battery manganese#95"
+wire item "electric: mines>making:battery manganese#95" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>scrap:battery manganese#96"
+wire item "electric: making>scrap:battery manganese#96" -> step "electric: scrap"
+wire step "electric: scrap" -> item "electric: scrap>recovered:battery manganese#97"
+wire item "electric: scrap>recovered:battery manganese#97" -> step "electric: recovered"
+wire step "electric: scrap" -> item "electric: scrap>lost:battery manganese#98"
+wire item "electric: scrap>lost:battery manganese#98" -> step "electric: lost"
+wire step "electric: ground" -> item "electric: ground>mines:battery cobalt (in ore)#99"
+wire item "electric: ground>mines:battery cobalt (in ore)#99" -> step "electric: mines"
+wire step "electric: ground" -> item "electric: ground>mines:rock and ore for the battery cobalt#100"
+wire item "electric: ground>mines:rock and ore for the battery cobalt#100" -> step "electric: mines"
+wire step "electric: mines" -> item "electric: mines>waste:rock and ore for the battery cobalt#101"
+wire item "electric: mines>waste:rock and ore for the battery cobalt#101" -> step "electric: waste"
+wire step "electric: mines" -> item "electric: mines>making:battery cobalt#102"
+wire item "electric: mines>making:battery cobalt#102" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>scrap:battery cobalt#103"
+wire item "electric: making>scrap:battery cobalt#103" -> step "electric: scrap"
+wire step "electric: scrap" -> item "electric: scrap>recovered:battery cobalt#104"
+wire item "electric: scrap>recovered:battery cobalt#104" -> step "electric: recovered"
+wire step "electric: scrap" -> item "electric: scrap>lost:battery cobalt#105"
+wire item "electric: scrap>lost:battery cobalt#105" -> step "electric: lost"
+wire step "electric: ground" -> item "electric: ground>mines:battery graphite (in ore)#106"
+wire item "electric: ground>mines:battery graphite (in ore)#106" -> step "electric: mines"
+wire step "electric: ground" -> item "electric: ground>mines:rock and ore for the battery graphite#107"
+wire item "electric: ground>mines:rock and ore for the battery graphite#107" -> step "electric: mines"
+wire step "electric: mines" -> item "electric: mines>waste:rock and ore for the battery graphite#108"
+wire item "electric: mines>waste:rock and ore for the battery graphite#108" -> step "electric: waste"
+wire step "electric: mines" -> item "electric: mines>making:battery graphite#109"
+wire item "electric: mines>making:battery graphite#109" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>scrap:battery graphite#110"
+wire item "electric: making>scrap:battery graphite#110" -> step "electric: scrap"
+wire step "electric: scrap" -> item "electric: scrap>lost:battery graphite#112"
+wire item "electric: scrap>lost:battery graphite#112" -> step "electric: lost"
+wire step "electric: suppliers" -> item "electric: suppliers>making:rest of the battery pack#113"
+wire item "electric: suppliers>making:rest of the battery pack#113" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>scrap:rest of the battery pack#114"
+wire item "electric: making>scrap:rest of the battery pack#114" -> step "electric: scrap"
+wire step "electric: scrap" -> item "electric: scrap>unknown:rest of the battery pack#115"
+wire item "electric: scrap>unknown:rest of the battery pack#115" -> step "electric: unknown"
+wire step "electric: ground" -> item "electric: ground>making:carbon in the fuels burned in making it (fuel not specified by the source)#116"
+wire item "electric: ground>making:carbon in the fuels burned in making it (fuel not specified by the source)#116" -> step "electric: making"
+wire step "electric: air" -> item "electric: air>making:oxygen#117"
+wire item "electric: air>making:oxygen#117" -> step "electric: making"
+wire step "electric: making" -> item "electric: making>atmosphere:carbon dioxide (CO2-equivalent) from making the car#118"
+wire item "electric: making>atmosphere:carbon dioxide (CO2-equivalent) from making the car#118" -> step "electric: atmosphere"
+wire step "electric: fuel-coal" -> item "electric: fuel-coal>station:coal#119"
+wire item "electric: fuel-coal>station:coal#119" -> step "electric: station"
+wire step "electric: air" -> item "electric: air>station:oxygen#120"
+wire item "electric: air>station:oxygen#120" -> step "electric: station"
+wire step "electric: station" -> item "electric: station>atmosphere:carbon dioxide#121"
+wire item "electric: station>atmosphere:carbon dioxide#121" -> step "electric: atmosphere"
+wire step "electric: station" -> item "electric: station>atmosphere:water vapour#122"
+wire item "electric: station>atmosphere:water vapour#122" -> step "electric: atmosphere"
+wire step "electric: station" -> item "electric: station>residue:ash and residue#123"
+wire item "electric: station>residue:ash and residue#123" -> step "electric: residue"
+wire step "electric: ground" -> item "electric: ground>fuel-coal:coal (in the ground)#124"
+wire item "electric: ground>fuel-coal:coal (in the ground)#124" -> step "electric: fuel-coal"
+wire step "electric: ground" -> item "electric: ground>fuel-coal:overburden and rejects#125"
+wire item "electric: ground>fuel-coal:overburden and rejects#125" -> step "electric: fuel-coal"
+wire step "electric: fuel-coal" -> item "electric: fuel-coal>waste:overburden and rejects#126"
+wire item "electric: fuel-coal>waste:overburden and rejects#126" -> step "electric: waste"
+wire step "electric: air" -> item "electric: air>fuel-coal:oxygen#127"
+wire item "electric: air>fuel-coal:oxygen#127" -> step "electric: fuel-coal"
+wire step "electric: fuel-coal" -> item "electric: fuel-coal>atmosphere:carbon dioxide#128"
+wire item "electric: fuel-coal>atmosphere:carbon dioxide#128" -> step "electric: atmosphere"
+wire step "electric: fuel-coal" -> item "electric: fuel-coal>atmosphere:water vapour#129"
+wire item "electric: fuel-coal>atmosphere:water vapour#129" -> step "electric: atmosphere"
+wire step "electric: fuel-coal" -> item "electric: fuel-coal>residue:ash and residue#130"
+wire item "electric: fuel-coal>residue:ash and residue#130" -> step "electric: residue"
+wire step "electric: fuel-gas" -> item "electric: fuel-gas>station:natural gas#131"
+wire item "electric: fuel-gas>station:natural gas#131" -> step "electric: station"
+wire step "electric: air" -> item "electric: air>station:oxygen#132"
+wire item "electric: air>station:oxygen#132" -> step "electric: station"
+wire step "electric: station" -> item "electric: station>atmosphere:carbon dioxide#133"
+wire item "electric: station>atmosphere:carbon dioxide#133" -> step "electric: atmosphere"
+wire step "electric: station" -> item "electric: station>atmosphere:water vapour#134"
+wire item "electric: station>atmosphere:water vapour#134" -> step "electric: atmosphere"
+wire step "electric: ground" -> item "electric: ground>fuel-gas:natural gas (in the ground)#135"
+wire item "electric: ground>fuel-gas:natural gas (in the ground)#135" -> step "electric: fuel-gas"
+wire step "electric: air" -> item "electric: air>fuel-gas:oxygen#136"
+wire item "electric: air>fuel-gas:oxygen#136" -> step "electric: fuel-gas"
+wire step "electric: fuel-gas" -> item "electric: fuel-gas>atmosphere:carbon dioxide#137"
+wire item "electric: fuel-gas>atmosphere:carbon dioxide#137" -> step "electric: atmosphere"
+wire step "electric: fuel-gas" -> item "electric: fuel-gas>atmosphere:water vapour#138"
+wire item "electric: fuel-gas>atmosphere:water vapour#138" -> step "electric: atmosphere"
+wire step "electric: fuel-oil" -> item "electric: fuel-oil>station:oil and other fossil fuels#139"
+wire item "electric: fuel-oil>station:oil and other fossil fuels#139" -> step "electric: station"
+wire step "electric: air" -> item "electric: air>station:oxygen#140"
+wire item "electric: air>station:oxygen#140" -> step "electric: station"
+wire step "electric: station" -> item "electric: station>atmosphere:carbon dioxide#141"
+wire item "electric: station>atmosphere:carbon dioxide#141" -> step "electric: atmosphere"
+wire step "electric: station" -> item "electric: station>atmosphere:water vapour#142"
+wire item "electric: station>atmosphere:water vapour#142" -> step "electric: atmosphere"
+wire step "electric: ground" -> item "electric: ground>fuel-oil:oil and other fossil fuels (in the ground)#143"
+wire item "electric: ground>fuel-oil:oil and other fossil fuels (in the ground)#143" -> step "electric: fuel-oil"
+wire step "electric: station" -> item "electric: station>motor:electricity#147"
+wire item "electric: station>motor:electricity#147" -> step "electric: motor"
+wire step "electric: motor" -> item "electric: motor>motion:motion and heat#148"
+wire item "electric: motor>motion:motion and heat#148" -> step "electric: motion"
+
+grouping "by car, then by kind of stage"
+  group "petrol" named "the petrol car"
+    group "petrol / Source" named "where it comes from"
+      step "petrol: suppliers"
+      step "petrol: ground"
+      step "petrol: air"
+    group "petrol / behind the pump" named "behind the pump"
+      group "petrol / Mining" named "mining"
+        step "petrol: mines"
+      group "petrol / FuelSupply" named "extracting fuel"
+        step "petrol: oilfield"
+      group "petrol / Shipping" named "shipping"
+        step "petrol: tanker"
+      group "petrol / Refining" named "refining"
+        step "petrol: refinery"
+    group "petrol / Making" named "making the car"
+      step "petrol: making"
+    group "petrol / Driving" named "driving"
+      step "petrol: engine"
+    group "petrol / Scrapping" named "end of life"
+      step "petrol: scrap"
+    group "petrol / Sink" named "where it ends"
+      step "petrol: recovered"
+      step "petrol: lost"
+      step "petrol: waste"
+      step "petrol: atmosphere"
+  group "electric" named "the electric car"
+    group "electric / Source" named "where it comes from"
+      step "electric: suppliers"
+      step "electric: ground"
+      step "electric: air"
+    group "electric / behind the pump" named "behind the pump"
+      group "electric / Mining" named "mining"
+        step "electric: mines"
+      group "electric / FuelSupply" named "extracting fuel"
+        step "electric: fuel-coal"
+        step "electric: fuel-gas"
+        step "electric: fuel-oil"
+      group "electric / Generation" named "generating electricity"
+        step "electric: station"
+    group "electric / Making" named "making the car"
+      step "electric: making"
+    group "electric / Driving" named "driving"
+      step "electric: motor"
+    group "electric / Scrapping" named "end of life"
+      step "electric: scrap"
+    group "electric / Sink" named "where it ends"
+      step "electric: recovered"
+      step "electric: lost"
+      step "electric: unknown"
+      step "electric: waste"
+      step "electric: atmosphere"
+      step "electric: motion"
+      step "electric: residue"
+
+grouping "by kind of stage, both cars together"
+  group "both / Source" named "where it comes from"
+    step "petrol: suppliers"
+    step "petrol: ground"
+    step "petrol: air"
+    step "electric: suppliers"
+    step "electric: ground"
+    step "electric: air"
+  group "both / behind the pump" named "behind the pump"
+    group "both / Mining" named "mining"
+      step "petrol: mines"
+      step "electric: mines"
+    group "both / FuelSupply" named "extracting fuel"
+      step "petrol: oilfield"
+      step "electric: fuel-coal"
+      step "electric: fuel-gas"
+      step "electric: fuel-oil"
+    group "both / Shipping" named "shipping"
+      step "petrol: tanker"
+    group "both / Refining" named "refining"
+      step "petrol: refinery"
+    group "both / Generation" named "generating electricity"
+      step "electric: station"
+  group "both / Making" named "making the car"
+    step "petrol: making"
+    step "electric: making"
+  group "both / Driving" named "driving"
+    step "petrol: engine"
+    step "electric: motor"
+  group "both / Scrapping" named "end of life"
+    step "petrol: scrap"
+    step "electric: scrap"
+  group "both / Sink" named "where it ends"
+    step "petrol: recovered"
+    step "petrol: lost"
+    step "petrol: waste"
+    step "petrol: atmosphere"
+    step "electric: recovered"
+    step "electric: lost"
+    step "electric: unknown"
+    step "electric: waste"
+    step "electric: atmosphere"
+    step "electric: motion"
+    step "electric: residue"

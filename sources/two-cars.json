@@ -1,0 +1,6025 @@
+{
+  "provenance": {
+    "repository": "sverdrup-cars",
+    "commit": "18a9de6d479bbda9c1da0718b877d9afe719abec",
+    "sourcesChangedSinceCommit": false,
+    "modulesRead": [
+      "Cars.Facts",
+      "Cars.Flow",
+      "Cars.Model",
+      "Cars.Data"
+    ],
+    "staleModules": []
+  },
+  "view": "Europe, twenty years (the default), charged from the grid (GridMix), everything behind the pump (BehindThePump): as sverdrup-unfold's Unfold.Cars",
+  "petrol": {
+    "steps": [
+      {
+        "id": "suppliers",
+        "name": "Other materials, as supplied",
+        "stage": "Source",
+        "stageName": "where it comes from"
+      },
+      {
+        "id": "making",
+        "name": "Making the car",
+        "stage": "Making",
+        "stageName": "making the car"
+      },
+      {
+        "id": "scrap",
+        "name": "End of life",
+        "stage": "Scrapping",
+        "stageName": "end of life"
+      },
+      {
+        "id": "recovered",
+        "name": "Recovered",
+        "stage": "Sink",
+        "stageName": "where it ends"
+      },
+      {
+        "id": "lost",
+        "name": "Lost",
+        "stage": "Sink",
+        "stageName": "where it ends"
+      },
+      {
+        "id": "ground",
+        "name": "The ground",
+        "stage": "Source",
+        "stageName": "where it comes from"
+      },
+      {
+        "id": "mines",
+        "name": "Mines",
+        "stage": "Mining",
+        "stageName": "mining"
+      },
+      {
+        "id": "waste",
+        "name": "Waste rock and tailings",
+        "stage": "Sink",
+        "stageName": "where it ends"
+      },
+      {
+        "id": "air",
+        "name": "Oxygen from the air",
+        "stage": "Source",
+        "stageName": "where it comes from"
+      },
+      {
+        "id": "atmosphere",
+        "name": "Released to the air",
+        "stage": "Sink",
+        "stageName": "where it ends"
+      },
+      {
+        "id": "engine",
+        "name": "The engine",
+        "stage": "Driving",
+        "stageName": "driving"
+      },
+      {
+        "id": "oilfield",
+        "name": "Oil field",
+        "stage": "FuelSupply",
+        "stageName": "extracting fuel"
+      },
+      {
+        "id": "tanker",
+        "name": "Tanker",
+        "stage": "Shipping",
+        "stageName": "shipping"
+      },
+      {
+        "id": "refinery",
+        "name": "Refinery and delivery",
+        "stage": "Refining",
+        "stageName": "refining"
+      }
+    ],
+    "items": [
+      {
+        "id": "ground>mines:steel and iron (in ore)#0",
+        "name": "steel and iron (in ore)",
+        "substance": "steel and iron"
+      },
+      {
+        "id": "ground>mines:rock and ore for the steel and iron#1",
+        "name": "rock and ore for the steel and iron",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>waste:rock and ore for the steel and iron#2",
+        "name": "rock and ore for the steel and iron",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>making:steel and iron#3",
+        "name": "steel and iron",
+        "substance": "steel and iron"
+      },
+      {
+        "id": "making>scrap:steel and iron#4",
+        "name": "steel and iron",
+        "substance": "steel and iron"
+      },
+      {
+        "id": "scrap>recovered:steel and iron#5",
+        "name": "steel and iron",
+        "substance": "steel and iron"
+      },
+      {
+        "id": "scrap>lost:steel and iron#6",
+        "name": "steel and iron",
+        "substance": "steel and iron"
+      },
+      {
+        "id": "ground>mines:aluminium (in ore)#7",
+        "name": "aluminium (in ore)",
+        "substance": "aluminium"
+      },
+      {
+        "id": "ground>mines:rock and ore for the aluminium#8",
+        "name": "rock and ore for the aluminium",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>waste:rock and ore for the aluminium#9",
+        "name": "rock and ore for the aluminium",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>making:aluminium#10",
+        "name": "aluminium",
+        "substance": "aluminium"
+      },
+      {
+        "id": "making>scrap:aluminium#11",
+        "name": "aluminium",
+        "substance": "aluminium"
+      },
+      {
+        "id": "scrap>recovered:aluminium#12",
+        "name": "aluminium",
+        "substance": "aluminium"
+      },
+      {
+        "id": "scrap>lost:aluminium#13",
+        "name": "aluminium",
+        "substance": "aluminium"
+      },
+      {
+        "id": "ground>mines:copper (in ore)#14",
+        "name": "copper (in ore)",
+        "substance": "copper"
+      },
+      {
+        "id": "ground>mines:rock and ore for the copper#15",
+        "name": "rock and ore for the copper",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>waste:rock and ore for the copper#16",
+        "name": "rock and ore for the copper",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>making:copper#17",
+        "name": "copper",
+        "substance": "copper"
+      },
+      {
+        "id": "making>scrap:copper#18",
+        "name": "copper",
+        "substance": "copper"
+      },
+      {
+        "id": "scrap>recovered:copper#19",
+        "name": "copper",
+        "substance": "copper"
+      },
+      {
+        "id": "scrap>lost:copper#20",
+        "name": "copper",
+        "substance": "copper"
+      },
+      {
+        "id": "suppliers>making:plastics#21",
+        "name": "plastics",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "making>scrap:plastics#22",
+        "name": "plastics",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "scrap>recovered:plastics#23",
+        "name": "plastics",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "scrap>lost:plastics#24",
+        "name": "plastics",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "suppliers>making:glass-fibre plastic#25",
+        "name": "glass-fibre plastic",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "making>scrap:glass-fibre plastic#26",
+        "name": "glass-fibre plastic",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "scrap>recovered:glass-fibre plastic#27",
+        "name": "glass-fibre plastic",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "scrap>lost:glass-fibre plastic#28",
+        "name": "glass-fibre plastic",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "suppliers>making:rubber#29",
+        "name": "rubber",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "making>scrap:rubber#30",
+        "name": "rubber",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "scrap>recovered:rubber#31",
+        "name": "rubber",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "scrap>lost:rubber#32",
+        "name": "rubber",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "suppliers>making:glass#33",
+        "name": "glass",
+        "substance": "glass"
+      },
+      {
+        "id": "making>scrap:glass#34",
+        "name": "glass",
+        "substance": "glass"
+      },
+      {
+        "id": "scrap>recovered:glass#35",
+        "name": "glass",
+        "substance": "glass"
+      },
+      {
+        "id": "scrap>lost:glass#36",
+        "name": "glass",
+        "substance": "glass"
+      },
+      {
+        "id": "suppliers>making:magnesium#37",
+        "name": "magnesium",
+        "substance": "everything else"
+      },
+      {
+        "id": "making>scrap:magnesium#38",
+        "name": "magnesium",
+        "substance": "everything else"
+      },
+      {
+        "id": "scrap>recovered:magnesium#39",
+        "name": "magnesium",
+        "substance": "everything else"
+      },
+      {
+        "id": "suppliers>making:everything else#41",
+        "name": "everything else",
+        "substance": "everything else"
+      },
+      {
+        "id": "making>scrap:everything else#42",
+        "name": "everything else",
+        "substance": "everything else"
+      },
+      {
+        "id": "scrap>lost:everything else#44",
+        "name": "everything else",
+        "substance": "everything else"
+      },
+      {
+        "id": "ground>mines:platinum-group metals (in ore)#45",
+        "name": "platinum-group metals (in ore)",
+        "substance": "platinum-group metals"
+      },
+      {
+        "id": "ground>mines:rock and ore for the platinum-group metals#46",
+        "name": "rock and ore for the platinum-group metals",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>waste:rock and ore for the platinum-group metals#47",
+        "name": "rock and ore for the platinum-group metals",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>making:platinum-group metals#48",
+        "name": "platinum-group metals",
+        "substance": "platinum-group metals"
+      },
+      {
+        "id": "making>scrap:platinum-group metals#49",
+        "name": "platinum-group metals",
+        "substance": "platinum-group metals"
+      },
+      {
+        "id": "scrap>recovered:platinum-group metals#50",
+        "name": "platinum-group metals",
+        "substance": "platinum-group metals"
+      },
+      {
+        "id": "scrap>lost:platinum-group metals#51",
+        "name": "platinum-group metals",
+        "substance": "platinum-group metals"
+      },
+      {
+        "id": "ground>making:carbon in the fuels burned in making it (fuel not specified by the source)#52",
+        "name": "carbon in the fuels burned in making it (fuel not specified by the source)",
+        "substance": "carbon in fuels"
+      },
+      {
+        "id": "air>making:oxygen#53",
+        "name": "oxygen",
+        "substance": "oxygen"
+      },
+      {
+        "id": "making>atmosphere:carbon dioxide (CO2-equivalent) from making the car#54",
+        "name": "carbon dioxide (CO2-equivalent) from making the car",
+        "substance": "carbon dioxide"
+      },
+      {
+        "id": "refinery>engine:petrol#55",
+        "name": "petrol",
+        "substance": "petrol"
+      },
+      {
+        "id": "air>engine:oxygen#56",
+        "name": "oxygen",
+        "substance": "oxygen"
+      },
+      {
+        "id": "engine>atmosphere:carbon dioxide#57",
+        "name": "carbon dioxide",
+        "substance": "carbon dioxide"
+      },
+      {
+        "id": "engine>atmosphere:water vapour#58",
+        "name": "water vapour",
+        "substance": "water vapour"
+      },
+      {
+        "id": "ground>oilfield:crude oil#59",
+        "name": "crude oil",
+        "substance": "crude oil"
+      },
+      {
+        "id": "oilfield>tanker:crude oil#60",
+        "name": "crude oil",
+        "substance": "crude oil"
+      },
+      {
+        "id": "tanker>refinery:crude oil#61",
+        "name": "crude oil",
+        "substance": "crude oil"
+      },
+      {
+        "id": "air>oilfield:oxygen#62",
+        "name": "oxygen",
+        "substance": "oxygen"
+      },
+      {
+        "id": "oilfield>atmosphere:carbon dioxide#63",
+        "name": "carbon dioxide",
+        "substance": "carbon dioxide"
+      },
+      {
+        "id": "oilfield>atmosphere:water vapour#64",
+        "name": "water vapour",
+        "substance": "water vapour"
+      },
+      {
+        "id": "air>tanker:oxygen#65",
+        "name": "oxygen",
+        "substance": "oxygen"
+      },
+      {
+        "id": "tanker>atmosphere:carbon dioxide#66",
+        "name": "carbon dioxide",
+        "substance": "carbon dioxide"
+      },
+      {
+        "id": "tanker>atmosphere:water vapour#67",
+        "name": "water vapour",
+        "substance": "water vapour"
+      },
+      {
+        "id": "air>refinery:oxygen#68",
+        "name": "oxygen",
+        "substance": "oxygen"
+      },
+      {
+        "id": "refinery>atmosphere:carbon dioxide#69",
+        "name": "carbon dioxide",
+        "substance": "carbon dioxide"
+      },
+      {
+        "id": "refinery>atmosphere:water vapour#70",
+        "name": "water vapour",
+        "substance": "water vapour"
+      }
+    ],
+    "wires": [
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:steel and iron (in ore)#0",
+          "item": "ground>mines:steel and iron (in ore)#0"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 859.8446390213232
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:steel and iron (in ore)#0",
+          "step": "mines",
+          "port": "ground>mines:steel and iron (in ore)#0"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 859.8446390213232
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:rock and ore for the steel and iron#1",
+          "item": "ground>mines:rock and ore for the steel and iron#1"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 4896.758612627795
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:rock and ore for the steel and iron#1",
+          "step": "mines",
+          "port": "ground>mines:rock and ore for the steel and iron#1"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 4896.758612627795
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>waste:rock and ore for the steel and iron#2",
+          "item": "mines>waste:rock and ore for the steel and iron#2"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 4896.758612627795
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>waste:rock and ore for the steel and iron#2",
+          "step": "waste",
+          "port": "mines>waste:rock and ore for the steel and iron#2"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 4896.758612627795
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>making:steel and iron#3",
+          "item": "mines>making:steel and iron#3"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 859.8446390213232
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>making:steel and iron#3",
+          "step": "making",
+          "port": "mines>making:steel and iron#3"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 859.8446390213232
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:steel and iron#4",
+          "item": "making>scrap:steel and iron#4"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 859.8446390213232
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:steel and iron#4",
+          "step": "scrap",
+          "port": "making>scrap:steel and iron#4"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 859.8446390213232
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:steel and iron#5",
+          "item": "scrap>recovered:steel and iron#5"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 730.8679431681247
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:steel and iron#5",
+          "step": "recovered",
+          "port": "scrap>recovered:steel and iron#5"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 730.8679431681247
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:steel and iron#6",
+          "item": "scrap>lost:steel and iron#6"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 128.9766958531985
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:steel and iron#6",
+          "step": "lost",
+          "port": "scrap>lost:steel and iron#6"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 128.9766958531985
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:aluminium (in ore)#7",
+          "item": "ground>mines:aluminium (in ore)#7"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 176.2299798292031
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:aluminium (in ore)#7",
+          "step": "mines",
+          "port": "ground>mines:aluminium (in ore)#7"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 176.2299798292031
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:rock and ore for the aluminium#8",
+          "item": "ground>mines:rock and ore for the aluminium#8"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 1075.0028769581388
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:rock and ore for the aluminium#8",
+          "step": "mines",
+          "port": "ground>mines:rock and ore for the aluminium#8"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 1075.0028769581388
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>waste:rock and ore for the aluminium#9",
+          "item": "mines>waste:rock and ore for the aluminium#9"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 1075.0028769581388
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>waste:rock and ore for the aluminium#9",
+          "step": "waste",
+          "port": "mines>waste:rock and ore for the aluminium#9"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 1075.0028769581388
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>making:aluminium#10",
+          "item": "mines>making:aluminium#10"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 176.2299798292031
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>making:aluminium#10",
+          "step": "making",
+          "port": "mines>making:aluminium#10"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 176.2299798292031
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:aluminium#11",
+          "item": "making>scrap:aluminium#11"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 176.2299798292031
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:aluminium#11",
+          "step": "scrap",
+          "port": "making>scrap:aluminium#11"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 176.2299798292031
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:aluminium#12",
+          "item": "scrap>recovered:aluminium#12"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 160.36928164457484
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:aluminium#12",
+          "step": "recovered",
+          "port": "scrap>recovered:aluminium#12"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 160.36928164457484
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:aluminium#13",
+          "item": "scrap>lost:aluminium#13"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 15.860698184628275
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:aluminium#13",
+          "step": "lost",
+          "port": "scrap>lost:aluminium#13"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 15.860698184628275
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:copper (in ore)#14",
+          "item": "ground>mines:copper (in ore)#14"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 34.32011316602923
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:copper (in ore)#14",
+          "step": "mines",
+          "port": "ground>mines:copper (in ore)#14"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 34.32011316602923
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:rock and ore for the copper#15",
+          "item": "ground>mines:rock and ore for the copper#15"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 17468.93760150888
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:rock and ore for the copper#15",
+          "step": "mines",
+          "port": "ground>mines:rock and ore for the copper#15"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 17468.93760150888
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>waste:rock and ore for the copper#16",
+          "item": "mines>waste:rock and ore for the copper#16"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 17468.93760150888
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>waste:rock and ore for the copper#16",
+          "step": "waste",
+          "port": "mines>waste:rock and ore for the copper#16"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 17468.93760150888
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>making:copper#17",
+          "item": "mines>making:copper#17"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 34.32011316602923
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>making:copper#17",
+          "step": "making",
+          "port": "mines>making:copper#17"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 34.32011316602923
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:copper#18",
+          "item": "making>scrap:copper#18"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 34.32011316602923
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:copper#18",
+          "step": "scrap",
+          "port": "making>scrap:copper#18"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 34.32011316602923
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:copper#19",
+          "item": "scrap>recovered:copper#19"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 27.456090532823385
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:copper#19",
+          "step": "recovered",
+          "port": "scrap>recovered:copper#19"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 27.456090532823385
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:copper#20",
+          "item": "scrap>lost:copper#20"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 6.8640226332058445
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:copper#20",
+          "step": "lost",
+          "port": "scrap>lost:copper#20"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 6.8640226332058445
+        }
+      },
+      {
+        "writes": {
+          "step": "suppliers",
+          "port": "suppliers>making:plastics#21",
+          "item": "suppliers>making:plastics#21"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 209.64955205113424
+        }
+      },
+      {
+        "reads": {
+          "item": "suppliers>making:plastics#21",
+          "step": "making",
+          "port": "suppliers>making:plastics#21"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 209.64955205113424
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:plastics#22",
+          "item": "making>scrap:plastics#22"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 209.64955205113424
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:plastics#22",
+          "step": "scrap",
+          "port": "making>scrap:plastics#22"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 209.64955205113424
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:plastics#23",
+          "item": "scrap>recovered:plastics#23"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 194.97408340755484
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:plastics#23",
+          "step": "recovered",
+          "port": "scrap>recovered:plastics#23"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 194.97408340755484
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:plastics#24",
+          "item": "scrap>lost:plastics#24"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 14.675468643579386
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:plastics#24",
+          "step": "lost",
+          "port": "scrap>lost:plastics#24"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 14.675468643579386
+        }
+      },
+      {
+        "writes": {
+          "step": "suppliers",
+          "port": "suppliers>making:glass-fibre plastic#25",
+          "item": "suppliers>making:glass-fibre plastic#25"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 12.797637135222924
+        }
+      },
+      {
+        "reads": {
+          "item": "suppliers>making:glass-fibre plastic#25",
+          "step": "making",
+          "port": "suppliers>making:glass-fibre plastic#25"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 12.797637135222924
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:glass-fibre plastic#26",
+          "item": "making>scrap:glass-fibre plastic#26"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 12.797637135222924
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:glass-fibre plastic#26",
+          "step": "scrap",
+          "port": "making>scrap:glass-fibre plastic#26"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 12.797637135222924
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:glass-fibre plastic#27",
+          "item": "scrap>recovered:glass-fibre plastic#27"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 1.2797637135222926
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:glass-fibre plastic#27",
+          "step": "recovered",
+          "port": "scrap>recovered:glass-fibre plastic#27"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 1.2797637135222926
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:glass-fibre plastic#28",
+          "item": "scrap>lost:glass-fibre plastic#28"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 11.517873421700632
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:glass-fibre plastic#28",
+          "step": "lost",
+          "port": "scrap>lost:glass-fibre plastic#28"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 11.517873421700632
+        }
+      },
+      {
+        "writes": {
+          "step": "suppliers",
+          "port": "suppliers>making:rubber#29",
+          "item": "suppliers>making:rubber#29"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 50.02753837690573
+        }
+      },
+      {
+        "reads": {
+          "item": "suppliers>making:rubber#29",
+          "step": "making",
+          "port": "suppliers>making:rubber#29"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 50.02753837690573
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:rubber#30",
+          "item": "making>scrap:rubber#30"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 50.02753837690573
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:rubber#30",
+          "step": "scrap",
+          "port": "making>scrap:rubber#30"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 50.02753837690573
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:rubber#31",
+          "item": "scrap>recovered:rubber#31"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 42.52340762036987
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:rubber#31",
+          "step": "recovered",
+          "port": "scrap>recovered:rubber#31"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 42.52340762036987
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:rubber#32",
+          "item": "scrap>lost:rubber#32"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 7.504130756535861
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:rubber#32",
+          "step": "lost",
+          "port": "scrap>lost:rubber#32"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 7.504130756535861
+        }
+      },
+      {
+        "writes": {
+          "step": "suppliers",
+          "port": "suppliers>making:glass#33",
+          "item": "suppliers>making:glass#33"
+        },
+        "load": {
+          "substance": "glass",
+          "kg": 32.49187928956881
+        }
+      },
+      {
+        "reads": {
+          "item": "suppliers>making:glass#33",
+          "step": "making",
+          "port": "suppliers>making:glass#33"
+        },
+        "load": {
+          "substance": "glass",
+          "kg": 32.49187928956881
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:glass#34",
+          "item": "making>scrap:glass#34"
+        },
+        "load": {
+          "substance": "glass",
+          "kg": 32.49187928956881
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:glass#34",
+          "step": "scrap",
+          "port": "making>scrap:glass#34"
+        },
+        "load": {
+          "substance": "glass",
+          "kg": 32.49187928956881
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:glass#35",
+          "item": "scrap>recovered:glass#35"
+        },
+        "load": {
+          "substance": "glass",
+          "kg": 19.495127573741282
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:glass#35",
+          "step": "recovered",
+          "port": "scrap>recovered:glass#35"
+        },
+        "load": {
+          "substance": "glass",
+          "kg": 19.495127573741282
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:glass#36",
+          "item": "scrap>lost:glass#36"
+        },
+        "load": {
+          "substance": "glass",
+          "kg": 12.996751715827523
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:glass#36",
+          "step": "lost",
+          "port": "scrap>lost:glass#36"
+        },
+        "load": {
+          "substance": "glass",
+          "kg": 12.996751715827523
+        }
+      },
+      {
+        "writes": {
+          "step": "suppliers",
+          "port": "suppliers>making:magnesium#37",
+          "item": "suppliers>making:magnesium#37"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 0.35297584743542715
+        }
+      },
+      {
+        "reads": {
+          "item": "suppliers>making:magnesium#37",
+          "step": "making",
+          "port": "suppliers>making:magnesium#37"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 0.35297584743542715
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:magnesium#38",
+          "item": "making>scrap:magnesium#38"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 0.35297584743542715
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:magnesium#38",
+          "step": "scrap",
+          "port": "making>scrap:magnesium#38"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 0.35297584743542715
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:magnesium#39",
+          "item": "scrap>recovered:magnesium#39"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 0.35297584743542715
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:magnesium#39",
+          "step": "recovered",
+          "port": "scrap>recovered:magnesium#39"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 0.35297584743542715
+        }
+      },
+      {
+        "writes": {
+          "step": "suppliers",
+          "port": "suppliers>making:everything else#41",
+          "item": "suppliers>making:everything else#41"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 6.2793419031770314
+        }
+      },
+      {
+        "reads": {
+          "item": "suppliers>making:everything else#41",
+          "step": "making",
+          "port": "suppliers>making:everything else#41"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 6.2793419031770314
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:everything else#42",
+          "item": "making>scrap:everything else#42"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 6.2793419031770314
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:everything else#42",
+          "step": "scrap",
+          "port": "making>scrap:everything else#42"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 6.2793419031770314
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:everything else#44",
+          "item": "scrap>lost:everything else#44"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 6.2793419031770314
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:everything else#44",
+          "step": "lost",
+          "port": "scrap>lost:everything else#44"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 6.2793419031770314
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:platinum-group metals (in ore)#45",
+          "item": "ground>mines:platinum-group metals (in ore)#45"
+        },
+        "load": {
+          "substance": "platinum-group metals",
+          "kg": 0.00634338
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:platinum-group metals (in ore)#45",
+          "step": "mines",
+          "port": "ground>mines:platinum-group metals (in ore)#45"
+        },
+        "load": {
+          "substance": "platinum-group metals",
+          "kg": 0.00634338
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:rock and ore for the platinum-group metals#46",
+          "item": "ground>mines:rock and ore for the platinum-group metals#46"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 5264.99905662
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:rock and ore for the platinum-group metals#46",
+          "step": "mines",
+          "port": "ground>mines:rock and ore for the platinum-group metals#46"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 5264.99905662
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>waste:rock and ore for the platinum-group metals#47",
+          "item": "mines>waste:rock and ore for the platinum-group metals#47"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 5264.99905662
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>waste:rock and ore for the platinum-group metals#47",
+          "step": "waste",
+          "port": "mines>waste:rock and ore for the platinum-group metals#47"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 5264.99905662
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>making:platinum-group metals#48",
+          "item": "mines>making:platinum-group metals#48"
+        },
+        "load": {
+          "substance": "platinum-group metals",
+          "kg": 0.00634338
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>making:platinum-group metals#48",
+          "step": "making",
+          "port": "mines>making:platinum-group metals#48"
+        },
+        "load": {
+          "substance": "platinum-group metals",
+          "kg": 0.00634338
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:platinum-group metals#49",
+          "item": "making>scrap:platinum-group metals#49"
+        },
+        "load": {
+          "substance": "platinum-group metals",
+          "kg": 0.00634338
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:platinum-group metals#49",
+          "step": "scrap",
+          "port": "making>scrap:platinum-group metals#49"
+        },
+        "load": {
+          "substance": "platinum-group metals",
+          "kg": 0.00634338
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:platinum-group metals#50",
+          "item": "scrap>recovered:platinum-group metals#50"
+        },
+        "load": {
+          "substance": "platinum-group metals",
+          "kg": 0.006026211
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:platinum-group metals#50",
+          "step": "recovered",
+          "port": "scrap>recovered:platinum-group metals#50"
+        },
+        "load": {
+          "substance": "platinum-group metals",
+          "kg": 0.006026211
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:platinum-group metals#51",
+          "item": "scrap>lost:platinum-group metals#51"
+        },
+        "load": {
+          "substance": "platinum-group metals",
+          "kg": 0.0003171690000000003
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:platinum-group metals#51",
+          "step": "lost",
+          "port": "scrap>lost:platinum-group metals#51"
+        },
+        "load": {
+          "substance": "platinum-group metals",
+          "kg": 0.0003171690000000003
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>making:carbon in the fuels burned in making it (fuel not specified by the source)#52",
+          "item": "ground>making:carbon in the fuels burned in making it (fuel not specified by the source)#52"
+        },
+        "load": {
+          "substance": "carbon in fuels",
+          "kg": 1959.9272727272728
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>making:carbon in the fuels burned in making it (fuel not specified by the source)#52",
+          "step": "making",
+          "port": "ground>making:carbon in the fuels burned in making it (fuel not specified by the source)#52"
+        },
+        "load": {
+          "substance": "carbon in fuels",
+          "kg": 1959.9272727272728
+        }
+      },
+      {
+        "writes": {
+          "step": "air",
+          "port": "air>making:oxygen#53",
+          "item": "air>making:oxygen#53"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 5226.472727272728
+        }
+      },
+      {
+        "reads": {
+          "item": "air>making:oxygen#53",
+          "step": "making",
+          "port": "air>making:oxygen#53"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 5226.472727272728
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>atmosphere:carbon dioxide (CO2-equivalent) from making the car#54",
+          "item": "making>atmosphere:carbon dioxide (CO2-equivalent) from making the car#54"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 7186.400000000001
+        }
+      },
+      {
+        "reads": {
+          "item": "making>atmosphere:carbon dioxide (CO2-equivalent) from making the car#54",
+          "step": "atmosphere",
+          "port": "making>atmosphere:carbon dioxide (CO2-equivalent) from making the car#54"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 7186.400000000001
+        }
+      },
+      {
+        "writes": {
+          "step": "refinery",
+          "port": "refinery>engine:petrol#55",
+          "item": "refinery>engine:petrol#55"
+        },
+        "load": {
+          "substance": "petrol",
+          "kg": 14243.31
+        }
+      },
+      {
+        "reads": {
+          "item": "refinery>engine:petrol#55",
+          "step": "engine",
+          "port": "refinery>engine:petrol#55"
+        },
+        "load": {
+          "substance": "petrol",
+          "kg": 14243.31
+        }
+      },
+      {
+        "writes": {
+          "step": "air",
+          "port": "air>engine:oxygen#56",
+          "item": "air>engine:oxygen#56"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 48484.14974281802
+        }
+      },
+      {
+        "reads": {
+          "item": "air>engine:oxygen#56",
+          "step": "engine",
+          "port": "air>engine:oxygen#56"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 48484.14974281802
+        }
+      },
+      {
+        "writes": {
+          "step": "engine",
+          "port": "engine>atmosphere:carbon dioxide#57",
+          "item": "engine>atmosphere:carbon dioxide#57"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 45005.3520518126
+        }
+      },
+      {
+        "reads": {
+          "item": "engine>atmosphere:carbon dioxide#57",
+          "step": "atmosphere",
+          "port": "engine>atmosphere:carbon dioxide#57"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 45005.3520518126
+        }
+      },
+      {
+        "writes": {
+          "step": "engine",
+          "port": "engine>atmosphere:water vapour#58",
+          "item": "engine>atmosphere:water vapour#58"
+        },
+        "load": {
+          "substance": "water vapour",
+          "kg": 17722.107691005418
+        }
+      },
+      {
+        "reads": {
+          "item": "engine>atmosphere:water vapour#58",
+          "step": "atmosphere",
+          "port": "engine>atmosphere:water vapour#58"
+        },
+        "load": {
+          "substance": "water vapour",
+          "kg": 17722.107691005418
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>oilfield:crude oil#59",
+          "item": "ground>oilfield:crude oil#59"
+        },
+        "load": {
+          "substance": "crude oil",
+          "kg": 17553.78534793985
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>oilfield:crude oil#59",
+          "step": "oilfield",
+          "port": "ground>oilfield:crude oil#59"
+        },
+        "load": {
+          "substance": "crude oil",
+          "kg": 17553.78534793985
+        }
+      },
+      {
+        "writes": {
+          "step": "oilfield",
+          "port": "oilfield>tanker:crude oil#60",
+          "item": "oilfield>tanker:crude oil#60"
+        },
+        "load": {
+          "substance": "crude oil",
+          "kg": 15801.180751971695
+        }
+      },
+      {
+        "reads": {
+          "item": "oilfield>tanker:crude oil#60",
+          "step": "tanker",
+          "port": "oilfield>tanker:crude oil#60"
+        },
+        "load": {
+          "substance": "crude oil",
+          "kg": 15801.180751971695
+        }
+      },
+      {
+        "writes": {
+          "step": "tanker",
+          "port": "tanker>refinery:crude oil#61",
+          "item": "tanker>refinery:crude oil#61"
+        },
+        "load": {
+          "substance": "crude oil",
+          "kg": 15664.86706117417
+        }
+      },
+      {
+        "reads": {
+          "item": "tanker>refinery:crude oil#61",
+          "step": "refinery",
+          "port": "tanker>refinery:crude oil#61"
+        },
+        "load": {
+          "substance": "crude oil",
+          "kg": 15664.86706117417
+        }
+      },
+      {
+        "writes": {
+          "step": "air",
+          "port": "air>oilfield:oxygen#62",
+          "item": "air>oilfield:oxygen#62"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 5965.856508836161
+        }
+      },
+      {
+        "reads": {
+          "item": "air>oilfield:oxygen#62",
+          "step": "oilfield",
+          "port": "air>oilfield:oxygen#62"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 5965.856508836161
+        }
+      },
+      {
+        "writes": {
+          "step": "oilfield",
+          "port": "oilfield>atmosphere:carbon dioxide#63",
+          "item": "oilfield>atmosphere:carbon dioxide#63"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 5537.798927999999
+        }
+      },
+      {
+        "reads": {
+          "item": "oilfield>atmosphere:carbon dioxide#63",
+          "step": "atmosphere",
+          "port": "oilfield>atmosphere:carbon dioxide#63"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 5537.798927999999
+        }
+      },
+      {
+        "writes": {
+          "step": "oilfield",
+          "port": "oilfield>atmosphere:water vapour#64",
+          "item": "oilfield>atmosphere:water vapour#64"
+        },
+        "load": {
+          "substance": "water vapour",
+          "kg": 2180.6621768043183
+        }
+      },
+      {
+        "reads": {
+          "item": "oilfield>atmosphere:water vapour#64",
+          "step": "atmosphere",
+          "port": "oilfield>atmosphere:water vapour#64"
+        },
+        "load": {
+          "substance": "water vapour",
+          "kg": 2180.6621768043183
+        }
+      },
+      {
+        "writes": {
+          "step": "air",
+          "port": "air>tanker:oxygen#65",
+          "item": "air>tanker:oxygen#65"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 464.01106179836813
+        }
+      },
+      {
+        "reads": {
+          "item": "air>tanker:oxygen#65",
+          "step": "tanker",
+          "port": "air>tanker:oxygen#65"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 464.01106179836813
+        }
+      },
+      {
+        "writes": {
+          "step": "tanker",
+          "port": "tanker>atmosphere:carbon dioxide#66",
+          "item": "tanker>atmosphere:carbon dioxide#66"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 430.71769439999997
+        }
+      },
+      {
+        "reads": {
+          "item": "tanker>atmosphere:carbon dioxide#66",
+          "step": "atmosphere",
+          "port": "tanker>atmosphere:carbon dioxide#66"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 430.71769439999997
+        }
+      },
+      {
+        "writes": {
+          "step": "tanker",
+          "port": "tanker>atmosphere:water vapour#67",
+          "item": "tanker>atmosphere:water vapour#67"
+        },
+        "load": {
+          "substance": "water vapour",
+          "kg": 169.60705819589143
+        }
+      },
+      {
+        "reads": {
+          "item": "tanker>atmosphere:water vapour#67",
+          "step": "atmosphere",
+          "port": "tanker>atmosphere:water vapour#67"
+        },
+        "load": {
+          "substance": "water vapour",
+          "kg": 169.60705819589143
+        }
+      },
+      {
+        "writes": {
+          "step": "air",
+          "port": "air>refinery:oxygen#68",
+          "item": "air>refinery:oxygen#68"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 4838.972501611553
+        }
+      },
+      {
+        "reads": {
+          "item": "air>refinery:oxygen#68",
+          "step": "refinery",
+          "port": "air>refinery:oxygen#68"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 4838.972501611553
+        }
+      },
+      {
+        "writes": {
+          "step": "refinery",
+          "port": "refinery>atmosphere:carbon dioxide#69",
+          "item": "refinery>atmosphere:carbon dioxide#69"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 4491.770241599999
+        }
+      },
+      {
+        "reads": {
+          "item": "refinery>atmosphere:carbon dioxide#69",
+          "step": "atmosphere",
+          "port": "refinery>atmosphere:carbon dioxide#69"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 4491.770241599999
+        }
+      },
+      {
+        "writes": {
+          "step": "refinery",
+          "port": "refinery>atmosphere:water vapour#70",
+          "item": "refinery>atmosphere:water vapour#70"
+        },
+        "load": {
+          "substance": "water vapour",
+          "kg": 1768.7593211857245
+        }
+      },
+      {
+        "reads": {
+          "item": "refinery>atmosphere:water vapour#70",
+          "step": "atmosphere",
+          "port": "refinery>atmosphere:water vapour#70"
+        },
+        "load": {
+          "substance": "water vapour",
+          "kg": 1768.7593211857245
+        }
+      }
+    ],
+    "totals": {
+      "intake": 114580.87331071877,
+      "intakeBySubstance": [
+        {
+          "substance": "plastics and rubber",
+          "kg": 272.4747275632629
+        },
+        {
+          "substance": "glass",
+          "kg": 32.49187928956881
+        },
+        {
+          "substance": "everything else",
+          "kg": 6.632317750612459
+        },
+        {
+          "substance": "steel and iron",
+          "kg": 859.8446390213232
+        },
+        {
+          "substance": "rock and ore",
+          "kg": 28705.69814771481
+        },
+        {
+          "substance": "aluminium",
+          "kg": 176.2299798292031
+        },
+        {
+          "substance": "copper",
+          "kg": 34.32011316602923
+        },
+        {
+          "substance": "platinum-group metals",
+          "kg": 0.00634338
+        },
+        {
+          "substance": "carbon in fuels",
+          "kg": 1959.9272727272728
+        },
+        {
+          "substance": "crude oil",
+          "kg": 17553.78534793985
+        },
+        {
+          "substance": "oxygen",
+          "kg": 64979.462542336834
+        }
+      ],
+      "recovered": 1177.3246997191466,
+      "lost": 204.67530028085304,
+      "unknown": 0,
+      "carbonDioxide": 62652.038915812605,
+      "rock": 28705.69814771481,
+      "fuelBurned": 17553.78534793985,
+      "electricity": 0
+    }
+  },
+  "electric": {
+    "steps": [
+      {
+        "id": "suppliers",
+        "name": "Other materials, as supplied",
+        "stage": "Source",
+        "stageName": "where it comes from"
+      },
+      {
+        "id": "making",
+        "name": "Making the car",
+        "stage": "Making",
+        "stageName": "making the car"
+      },
+      {
+        "id": "scrap",
+        "name": "End of life",
+        "stage": "Scrapping",
+        "stageName": "end of life"
+      },
+      {
+        "id": "recovered",
+        "name": "Recovered",
+        "stage": "Sink",
+        "stageName": "where it ends"
+      },
+      {
+        "id": "lost",
+        "name": "Lost",
+        "stage": "Sink",
+        "stageName": "where it ends"
+      },
+      {
+        "id": "unknown",
+        "name": "Fate not known",
+        "stage": "Sink",
+        "stageName": "where it ends"
+      },
+      {
+        "id": "ground",
+        "name": "The ground",
+        "stage": "Source",
+        "stageName": "where it comes from"
+      },
+      {
+        "id": "mines",
+        "name": "Mines",
+        "stage": "Mining",
+        "stageName": "mining"
+      },
+      {
+        "id": "waste",
+        "name": "Waste rock and tailings",
+        "stage": "Sink",
+        "stageName": "where it ends"
+      },
+      {
+        "id": "air",
+        "name": "Oxygen from the air",
+        "stage": "Source",
+        "stageName": "where it comes from"
+      },
+      {
+        "id": "atmosphere",
+        "name": "Released to the air",
+        "stage": "Sink",
+        "stageName": "where it ends"
+      },
+      {
+        "id": "station",
+        "name": "Power stations (EU grid)",
+        "stage": "Generation",
+        "stageName": "generating electricity"
+      },
+      {
+        "id": "motor",
+        "name": "The motor",
+        "stage": "Driving",
+        "stageName": "driving"
+      },
+      {
+        "id": "motion",
+        "name": "Motion and heat (not to scale)",
+        "stage": "Sink",
+        "stageName": "where it ends"
+      },
+      {
+        "id": "residue",
+        "name": "Ash and residue",
+        "stage": "Sink",
+        "stageName": "where it ends"
+      },
+      {
+        "id": "fuel-coal",
+        "name": "Coal mine and transport",
+        "stage": "FuelSupply",
+        "stageName": "extracting fuel"
+      },
+      {
+        "id": "fuel-gas",
+        "name": "Gas field and pipeline",
+        "stage": "FuelSupply",
+        "stageName": "extracting fuel"
+      },
+      {
+        "id": "fuel-oil",
+        "name": "Oil supply",
+        "stage": "FuelSupply",
+        "stageName": "extracting fuel"
+      }
+    ],
+    "items": [
+      {
+        "id": "ground>mines:steel and iron (in ore)#0",
+        "name": "steel and iron (in ore)",
+        "substance": "steel and iron"
+      },
+      {
+        "id": "ground>mines:rock and ore for the steel and iron#1",
+        "name": "rock and ore for the steel and iron",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>waste:rock and ore for the steel and iron#2",
+        "name": "rock and ore for the steel and iron",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>making:steel and iron#3",
+        "name": "steel and iron",
+        "substance": "steel and iron"
+      },
+      {
+        "id": "making>scrap:steel and iron#4",
+        "name": "steel and iron",
+        "substance": "steel and iron"
+      },
+      {
+        "id": "scrap>recovered:steel and iron#5",
+        "name": "steel and iron",
+        "substance": "steel and iron"
+      },
+      {
+        "id": "scrap>lost:steel and iron#6",
+        "name": "steel and iron",
+        "substance": "steel and iron"
+      },
+      {
+        "id": "ground>mines:aluminium (in ore)#7",
+        "name": "aluminium (in ore)",
+        "substance": "aluminium"
+      },
+      {
+        "id": "ground>mines:rock and ore for the aluminium#8",
+        "name": "rock and ore for the aluminium",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>waste:rock and ore for the aluminium#9",
+        "name": "rock and ore for the aluminium",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>making:aluminium#10",
+        "name": "aluminium",
+        "substance": "aluminium"
+      },
+      {
+        "id": "making>scrap:aluminium#11",
+        "name": "aluminium",
+        "substance": "aluminium"
+      },
+      {
+        "id": "scrap>recovered:aluminium#12",
+        "name": "aluminium",
+        "substance": "aluminium"
+      },
+      {
+        "id": "scrap>lost:aluminium#13",
+        "name": "aluminium",
+        "substance": "aluminium"
+      },
+      {
+        "id": "ground>mines:copper (in ore)#14",
+        "name": "copper (in ore)",
+        "substance": "copper"
+      },
+      {
+        "id": "ground>mines:rock and ore for the copper#15",
+        "name": "rock and ore for the copper",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>waste:rock and ore for the copper#16",
+        "name": "rock and ore for the copper",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>making:copper#17",
+        "name": "copper",
+        "substance": "copper"
+      },
+      {
+        "id": "making>scrap:copper#18",
+        "name": "copper",
+        "substance": "copper"
+      },
+      {
+        "id": "scrap>recovered:copper#19",
+        "name": "copper",
+        "substance": "copper"
+      },
+      {
+        "id": "scrap>lost:copper#20",
+        "name": "copper",
+        "substance": "copper"
+      },
+      {
+        "id": "suppliers>making:plastics#21",
+        "name": "plastics",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "making>scrap:plastics#22",
+        "name": "plastics",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "scrap>recovered:plastics#23",
+        "name": "plastics",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "scrap>lost:plastics#24",
+        "name": "plastics",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "suppliers>making:glass-fibre plastic#25",
+        "name": "glass-fibre plastic",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "making>scrap:glass-fibre plastic#26",
+        "name": "glass-fibre plastic",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "scrap>recovered:glass-fibre plastic#27",
+        "name": "glass-fibre plastic",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "scrap>lost:glass-fibre plastic#28",
+        "name": "glass-fibre plastic",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "suppliers>making:rubber#29",
+        "name": "rubber",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "making>scrap:rubber#30",
+        "name": "rubber",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "scrap>recovered:rubber#31",
+        "name": "rubber",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "scrap>lost:rubber#32",
+        "name": "rubber",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "suppliers>making:glass#33",
+        "name": "glass",
+        "substance": "glass"
+      },
+      {
+        "id": "making>scrap:glass#34",
+        "name": "glass",
+        "substance": "glass"
+      },
+      {
+        "id": "scrap>recovered:glass#35",
+        "name": "glass",
+        "substance": "glass"
+      },
+      {
+        "id": "scrap>lost:glass#36",
+        "name": "glass",
+        "substance": "glass"
+      },
+      {
+        "id": "suppliers>making:magnesium#37",
+        "name": "magnesium",
+        "substance": "everything else"
+      },
+      {
+        "id": "making>scrap:magnesium#38",
+        "name": "magnesium",
+        "substance": "everything else"
+      },
+      {
+        "id": "scrap>recovered:magnesium#39",
+        "name": "magnesium",
+        "substance": "everything else"
+      },
+      {
+        "id": "suppliers>making:everything else#41",
+        "name": "everything else",
+        "substance": "everything else"
+      },
+      {
+        "id": "making>scrap:everything else#42",
+        "name": "everything else",
+        "substance": "everything else"
+      },
+      {
+        "id": "scrap>lost:everything else#44",
+        "name": "everything else",
+        "substance": "everything else"
+      },
+      {
+        "id": "ground>mines:drivetrain steel and iron (in ore)#45",
+        "name": "drivetrain steel and iron (in ore)",
+        "substance": "steel and iron"
+      },
+      {
+        "id": "ground>mines:rock and ore for the drivetrain steel and iron#46",
+        "name": "rock and ore for the drivetrain steel and iron",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>waste:rock and ore for the drivetrain steel and iron#47",
+        "name": "rock and ore for the drivetrain steel and iron",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>making:drivetrain steel and iron#48",
+        "name": "drivetrain steel and iron",
+        "substance": "steel and iron"
+      },
+      {
+        "id": "making>scrap:drivetrain steel and iron#49",
+        "name": "drivetrain steel and iron",
+        "substance": "steel and iron"
+      },
+      {
+        "id": "scrap>recovered:drivetrain steel and iron#50",
+        "name": "drivetrain steel and iron",
+        "substance": "steel and iron"
+      },
+      {
+        "id": "scrap>lost:drivetrain steel and iron#51",
+        "name": "drivetrain steel and iron",
+        "substance": "steel and iron"
+      },
+      {
+        "id": "ground>mines:drivetrain aluminium (in ore)#52",
+        "name": "drivetrain aluminium (in ore)",
+        "substance": "aluminium"
+      },
+      {
+        "id": "ground>mines:rock and ore for the drivetrain aluminium#53",
+        "name": "rock and ore for the drivetrain aluminium",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>waste:rock and ore for the drivetrain aluminium#54",
+        "name": "rock and ore for the drivetrain aluminium",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>making:drivetrain aluminium#55",
+        "name": "drivetrain aluminium",
+        "substance": "aluminium"
+      },
+      {
+        "id": "making>scrap:drivetrain aluminium#56",
+        "name": "drivetrain aluminium",
+        "substance": "aluminium"
+      },
+      {
+        "id": "scrap>recovered:drivetrain aluminium#57",
+        "name": "drivetrain aluminium",
+        "substance": "aluminium"
+      },
+      {
+        "id": "scrap>lost:drivetrain aluminium#58",
+        "name": "drivetrain aluminium",
+        "substance": "aluminium"
+      },
+      {
+        "id": "ground>mines:drivetrain copper (in ore)#59",
+        "name": "drivetrain copper (in ore)",
+        "substance": "copper"
+      },
+      {
+        "id": "ground>mines:rock and ore for the drivetrain copper#60",
+        "name": "rock and ore for the drivetrain copper",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>waste:rock and ore for the drivetrain copper#61",
+        "name": "rock and ore for the drivetrain copper",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>making:drivetrain copper#62",
+        "name": "drivetrain copper",
+        "substance": "copper"
+      },
+      {
+        "id": "making>scrap:drivetrain copper#63",
+        "name": "drivetrain copper",
+        "substance": "copper"
+      },
+      {
+        "id": "scrap>recovered:drivetrain copper#64",
+        "name": "drivetrain copper",
+        "substance": "copper"
+      },
+      {
+        "id": "scrap>lost:drivetrain copper#65",
+        "name": "drivetrain copper",
+        "substance": "copper"
+      },
+      {
+        "id": "suppliers>making:drivetrain plastics#66",
+        "name": "drivetrain plastics",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "making>scrap:drivetrain plastics#67",
+        "name": "drivetrain plastics",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "scrap>recovered:drivetrain plastics#68",
+        "name": "drivetrain plastics",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "scrap>lost:drivetrain plastics#69",
+        "name": "drivetrain plastics",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "suppliers>making:drivetrain rubber#70",
+        "name": "drivetrain rubber",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "making>scrap:drivetrain rubber#71",
+        "name": "drivetrain rubber",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "scrap>recovered:drivetrain rubber#72",
+        "name": "drivetrain rubber",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "scrap>lost:drivetrain rubber#73",
+        "name": "drivetrain rubber",
+        "substance": "plastics and rubber"
+      },
+      {
+        "id": "suppliers>making:drivetrain everything else#74",
+        "name": "drivetrain everything else",
+        "substance": "everything else"
+      },
+      {
+        "id": "making>scrap:drivetrain everything else#75",
+        "name": "drivetrain everything else",
+        "substance": "everything else"
+      },
+      {
+        "id": "scrap>lost:drivetrain everything else#77",
+        "name": "drivetrain everything else",
+        "substance": "everything else"
+      },
+      {
+        "id": "ground>mines:battery lithium (in ore)#78",
+        "name": "battery lithium (in ore)",
+        "substance": "lithium"
+      },
+      {
+        "id": "ground>mines:rock and ore for the battery lithium#79",
+        "name": "rock and ore for the battery lithium",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>waste:rock and ore for the battery lithium#80",
+        "name": "rock and ore for the battery lithium",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>making:battery lithium#81",
+        "name": "battery lithium",
+        "substance": "lithium"
+      },
+      {
+        "id": "making>scrap:battery lithium#82",
+        "name": "battery lithium",
+        "substance": "lithium"
+      },
+      {
+        "id": "scrap>lost:battery lithium#84",
+        "name": "battery lithium",
+        "substance": "lithium"
+      },
+      {
+        "id": "ground>mines:battery nickel (in ore)#85",
+        "name": "battery nickel (in ore)",
+        "substance": "nickel"
+      },
+      {
+        "id": "ground>mines:rock and ore for the battery nickel#86",
+        "name": "rock and ore for the battery nickel",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>waste:rock and ore for the battery nickel#87",
+        "name": "rock and ore for the battery nickel",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>making:battery nickel#88",
+        "name": "battery nickel",
+        "substance": "nickel"
+      },
+      {
+        "id": "making>scrap:battery nickel#89",
+        "name": "battery nickel",
+        "substance": "nickel"
+      },
+      {
+        "id": "scrap>recovered:battery nickel#90",
+        "name": "battery nickel",
+        "substance": "nickel"
+      },
+      {
+        "id": "scrap>lost:battery nickel#91",
+        "name": "battery nickel",
+        "substance": "nickel"
+      },
+      {
+        "id": "ground>mines:battery manganese (in ore)#92",
+        "name": "battery manganese (in ore)",
+        "substance": "manganese"
+      },
+      {
+        "id": "ground>mines:rock and ore for the battery manganese#93",
+        "name": "rock and ore for the battery manganese",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>waste:rock and ore for the battery manganese#94",
+        "name": "rock and ore for the battery manganese",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>making:battery manganese#95",
+        "name": "battery manganese",
+        "substance": "manganese"
+      },
+      {
+        "id": "making>scrap:battery manganese#96",
+        "name": "battery manganese",
+        "substance": "manganese"
+      },
+      {
+        "id": "scrap>recovered:battery manganese#97",
+        "name": "battery manganese",
+        "substance": "manganese"
+      },
+      {
+        "id": "scrap>lost:battery manganese#98",
+        "name": "battery manganese",
+        "substance": "manganese"
+      },
+      {
+        "id": "ground>mines:battery cobalt (in ore)#99",
+        "name": "battery cobalt (in ore)",
+        "substance": "cobalt"
+      },
+      {
+        "id": "ground>mines:rock and ore for the battery cobalt#100",
+        "name": "rock and ore for the battery cobalt",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>waste:rock and ore for the battery cobalt#101",
+        "name": "rock and ore for the battery cobalt",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>making:battery cobalt#102",
+        "name": "battery cobalt",
+        "substance": "cobalt"
+      },
+      {
+        "id": "making>scrap:battery cobalt#103",
+        "name": "battery cobalt",
+        "substance": "cobalt"
+      },
+      {
+        "id": "scrap>recovered:battery cobalt#104",
+        "name": "battery cobalt",
+        "substance": "cobalt"
+      },
+      {
+        "id": "scrap>lost:battery cobalt#105",
+        "name": "battery cobalt",
+        "substance": "cobalt"
+      },
+      {
+        "id": "ground>mines:battery graphite (in ore)#106",
+        "name": "battery graphite (in ore)",
+        "substance": "graphite"
+      },
+      {
+        "id": "ground>mines:rock and ore for the battery graphite#107",
+        "name": "rock and ore for the battery graphite",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>waste:rock and ore for the battery graphite#108",
+        "name": "rock and ore for the battery graphite",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "mines>making:battery graphite#109",
+        "name": "battery graphite",
+        "substance": "graphite"
+      },
+      {
+        "id": "making>scrap:battery graphite#110",
+        "name": "battery graphite",
+        "substance": "graphite"
+      },
+      {
+        "id": "scrap>lost:battery graphite#112",
+        "name": "battery graphite",
+        "substance": "graphite"
+      },
+      {
+        "id": "suppliers>making:rest of the battery pack#113",
+        "name": "rest of the battery pack",
+        "substance": "everything else"
+      },
+      {
+        "id": "making>scrap:rest of the battery pack#114",
+        "name": "rest of the battery pack",
+        "substance": "everything else"
+      },
+      {
+        "id": "scrap>unknown:rest of the battery pack#115",
+        "name": "rest of the battery pack",
+        "substance": "everything else"
+      },
+      {
+        "id": "ground>making:carbon in the fuels burned in making it (fuel not specified by the source)#116",
+        "name": "carbon in the fuels burned in making it (fuel not specified by the source)",
+        "substance": "carbon in fuels"
+      },
+      {
+        "id": "air>making:oxygen#117",
+        "name": "oxygen",
+        "substance": "oxygen"
+      },
+      {
+        "id": "making>atmosphere:carbon dioxide (CO2-equivalent) from making the car#118",
+        "name": "carbon dioxide (CO2-equivalent) from making the car",
+        "substance": "carbon dioxide"
+      },
+      {
+        "id": "fuel-coal>station:coal#119",
+        "name": "coal",
+        "substance": "coal"
+      },
+      {
+        "id": "air>station:oxygen#120",
+        "name": "oxygen",
+        "substance": "oxygen"
+      },
+      {
+        "id": "station>atmosphere:carbon dioxide#121",
+        "name": "carbon dioxide",
+        "substance": "carbon dioxide"
+      },
+      {
+        "id": "station>atmosphere:water vapour#122",
+        "name": "water vapour",
+        "substance": "water vapour"
+      },
+      {
+        "id": "station>residue:ash and residue#123",
+        "name": "ash and residue",
+        "substance": "ash and residue"
+      },
+      {
+        "id": "ground>fuel-coal:coal (in the ground)#124",
+        "name": "coal (in the ground)",
+        "substance": "coal"
+      },
+      {
+        "id": "ground>fuel-coal:overburden and rejects#125",
+        "name": "overburden and rejects",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "fuel-coal>waste:overburden and rejects#126",
+        "name": "overburden and rejects",
+        "substance": "rock and ore"
+      },
+      {
+        "id": "air>fuel-coal:oxygen#127",
+        "name": "oxygen",
+        "substance": "oxygen"
+      },
+      {
+        "id": "fuel-coal>atmosphere:carbon dioxide#128",
+        "name": "carbon dioxide",
+        "substance": "carbon dioxide"
+      },
+      {
+        "id": "fuel-coal>atmosphere:water vapour#129",
+        "name": "water vapour",
+        "substance": "water vapour"
+      },
+      {
+        "id": "fuel-coal>residue:ash and residue#130",
+        "name": "ash and residue",
+        "substance": "ash and residue"
+      },
+      {
+        "id": "fuel-gas>station:natural gas#131",
+        "name": "natural gas",
+        "substance": "natural gas"
+      },
+      {
+        "id": "air>station:oxygen#132",
+        "name": "oxygen",
+        "substance": "oxygen"
+      },
+      {
+        "id": "station>atmosphere:carbon dioxide#133",
+        "name": "carbon dioxide",
+        "substance": "carbon dioxide"
+      },
+      {
+        "id": "station>atmosphere:water vapour#134",
+        "name": "water vapour",
+        "substance": "water vapour"
+      },
+      {
+        "id": "ground>fuel-gas:natural gas (in the ground)#135",
+        "name": "natural gas (in the ground)",
+        "substance": "natural gas"
+      },
+      {
+        "id": "air>fuel-gas:oxygen#136",
+        "name": "oxygen",
+        "substance": "oxygen"
+      },
+      {
+        "id": "fuel-gas>atmosphere:carbon dioxide#137",
+        "name": "carbon dioxide",
+        "substance": "carbon dioxide"
+      },
+      {
+        "id": "fuel-gas>atmosphere:water vapour#138",
+        "name": "water vapour",
+        "substance": "water vapour"
+      },
+      {
+        "id": "fuel-oil>station:oil and other fossil fuels#139",
+        "name": "oil and other fossil fuels",
+        "substance": "crude oil"
+      },
+      {
+        "id": "air>station:oxygen#140",
+        "name": "oxygen",
+        "substance": "oxygen"
+      },
+      {
+        "id": "station>atmosphere:carbon dioxide#141",
+        "name": "carbon dioxide",
+        "substance": "carbon dioxide"
+      },
+      {
+        "id": "station>atmosphere:water vapour#142",
+        "name": "water vapour",
+        "substance": "water vapour"
+      },
+      {
+        "id": "ground>fuel-oil:oil and other fossil fuels (in the ground)#143",
+        "name": "oil and other fossil fuels (in the ground)",
+        "substance": "crude oil"
+      },
+      {
+        "id": "station>motor:electricity#147",
+        "name": "electricity",
+        "substance": "electricity"
+      },
+      {
+        "id": "motor>motion:motion and heat#148",
+        "name": "motion and heat",
+        "substance": "electricity"
+      }
+    ],
+    "wires": [
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:steel and iron (in ore)#0",
+          "item": "ground>mines:steel and iron (in ore)#0"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 712.1695001833708
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:steel and iron (in ore)#0",
+          "step": "mines",
+          "port": "ground>mines:steel and iron (in ore)#0"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 712.1695001833708
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:rock and ore for the steel and iron#1",
+          "item": "ground>mines:rock and ore for the steel and iron#1"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 4055.758418919759
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:rock and ore for the steel and iron#1",
+          "step": "mines",
+          "port": "ground>mines:rock and ore for the steel and iron#1"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 4055.758418919759
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>waste:rock and ore for the steel and iron#2",
+          "item": "mines>waste:rock and ore for the steel and iron#2"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 4055.758418919759
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>waste:rock and ore for the steel and iron#2",
+          "step": "waste",
+          "port": "mines>waste:rock and ore for the steel and iron#2"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 4055.758418919759
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>making:steel and iron#3",
+          "item": "mines>making:steel and iron#3"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 712.1695001833708
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>making:steel and iron#3",
+          "step": "making",
+          "port": "mines>making:steel and iron#3"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 712.1695001833708
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:steel and iron#4",
+          "item": "making>scrap:steel and iron#4"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 712.1695001833708
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:steel and iron#4",
+          "step": "scrap",
+          "port": "making>scrap:steel and iron#4"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 712.1695001833708
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:steel and iron#5",
+          "item": "scrap>recovered:steel and iron#5"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 605.3440751558652
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:steel and iron#5",
+          "step": "recovered",
+          "port": "scrap>recovered:steel and iron#5"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 605.3440751558652
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:steel and iron#6",
+          "item": "scrap>lost:steel and iron#6"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 106.82542502750564
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:steel and iron#6",
+          "step": "lost",
+          "port": "scrap>lost:steel and iron#6"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 106.82542502750564
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:aluminium (in ore)#7",
+          "item": "ground>mines:aluminium (in ore)#7"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 94.28980457903282
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:aluminium (in ore)#7",
+          "step": "mines",
+          "port": "ground>mines:aluminium (in ore)#7"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 94.28980457903282
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:rock and ore for the aluminium#8",
+          "item": "ground>mines:rock and ore for the aluminium#8"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 575.1678079321001
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:rock and ore for the aluminium#8",
+          "step": "mines",
+          "port": "ground>mines:rock and ore for the aluminium#8"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 575.1678079321001
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>waste:rock and ore for the aluminium#9",
+          "item": "mines>waste:rock and ore for the aluminium#9"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 575.1678079321001
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>waste:rock and ore for the aluminium#9",
+          "step": "waste",
+          "port": "mines>waste:rock and ore for the aluminium#9"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 575.1678079321001
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>making:aluminium#10",
+          "item": "mines>making:aluminium#10"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 94.28980457903282
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>making:aluminium#10",
+          "step": "making",
+          "port": "mines>making:aluminium#10"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 94.28980457903282
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:aluminium#11",
+          "item": "making>scrap:aluminium#11"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 94.28980457903282
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:aluminium#11",
+          "step": "scrap",
+          "port": "making>scrap:aluminium#11"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 94.28980457903282
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:aluminium#12",
+          "item": "scrap>recovered:aluminium#12"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 85.80372216691987
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:aluminium#12",
+          "step": "recovered",
+          "port": "scrap>recovered:aluminium#12"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 85.80372216691987
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:aluminium#13",
+          "item": "scrap>lost:aluminium#13"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 8.486082412112951
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:aluminium#13",
+          "step": "lost",
+          "port": "scrap>lost:aluminium#13"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 8.486082412112951
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:copper (in ore)#14",
+          "item": "ground>mines:copper (in ore)#14"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 18.540282653114684
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:copper (in ore)#14",
+          "step": "mines",
+          "port": "ground>mines:copper (in ore)#14"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 18.540282653114684
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:rock and ore for the copper#15",
+          "item": "ground>mines:rock and ore for the copper#15"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 9437.003870435374
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:rock and ore for the copper#15",
+          "step": "mines",
+          "port": "ground>mines:rock and ore for the copper#15"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 9437.003870435374
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>waste:rock and ore for the copper#16",
+          "item": "mines>waste:rock and ore for the copper#16"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 9437.003870435374
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>waste:rock and ore for the copper#16",
+          "step": "waste",
+          "port": "mines>waste:rock and ore for the copper#16"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 9437.003870435374
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>making:copper#17",
+          "item": "mines>making:copper#17"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 18.540282653114684
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>making:copper#17",
+          "step": "making",
+          "port": "mines>making:copper#17"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 18.540282653114684
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:copper#18",
+          "item": "making>scrap:copper#18"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 18.540282653114684
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:copper#18",
+          "step": "scrap",
+          "port": "making>scrap:copper#18"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 18.540282653114684
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:copper#19",
+          "item": "scrap>recovered:copper#19"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 14.832226122491747
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:copper#19",
+          "step": "recovered",
+          "port": "scrap>recovered:copper#19"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 14.832226122491747
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:copper#20",
+          "item": "scrap>lost:copper#20"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 3.708056530622936
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:copper#20",
+          "step": "lost",
+          "port": "scrap>lost:copper#20"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 3.708056530622936
+        }
+      },
+      {
+        "writes": {
+          "step": "suppliers",
+          "port": "suppliers>making:plastics#21",
+          "item": "suppliers>making:plastics#21"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 166.77656258186198
+        }
+      },
+      {
+        "reads": {
+          "item": "suppliers>making:plastics#21",
+          "step": "making",
+          "port": "suppliers>making:plastics#21"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 166.77656258186198
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:plastics#22",
+          "item": "making>scrap:plastics#22"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 166.77656258186198
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:plastics#22",
+          "step": "scrap",
+          "port": "making>scrap:plastics#22"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 166.77656258186198
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:plastics#23",
+          "item": "scrap>recovered:plastics#23"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 155.10220320113166
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:plastics#23",
+          "step": "recovered",
+          "port": "scrap>recovered:plastics#23"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 155.10220320113166
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:plastics#24",
+          "item": "scrap>lost:plastics#24"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 11.67435938073033
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:plastics#24",
+          "step": "lost",
+          "port": "scrap>lost:plastics#24"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 11.67435938073033
+        }
+      },
+      {
+        "writes": {
+          "step": "suppliers",
+          "port": "suppliers>making:glass-fibre plastic#25",
+          "item": "suppliers>making:glass-fibre plastic#25"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 6.75179441504689
+        }
+      },
+      {
+        "reads": {
+          "item": "suppliers>making:glass-fibre plastic#25",
+          "step": "making",
+          "port": "suppliers>making:glass-fibre plastic#25"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 6.75179441504689
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:glass-fibre plastic#26",
+          "item": "making>scrap:glass-fibre plastic#26"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 6.75179441504689
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:glass-fibre plastic#26",
+          "step": "scrap",
+          "port": "making>scrap:glass-fibre plastic#26"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 6.75179441504689
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:glass-fibre plastic#27",
+          "item": "scrap>recovered:glass-fibre plastic#27"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 0.675179441504689
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:glass-fibre plastic#27",
+          "step": "recovered",
+          "port": "scrap>recovered:glass-fibre plastic#27"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 0.675179441504689
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:glass-fibre plastic#28",
+          "item": "scrap>lost:glass-fibre plastic#28"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 6.076614973542201
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:glass-fibre plastic#28",
+          "step": "lost",
+          "port": "scrap>lost:glass-fibre plastic#28"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 6.076614973542201
+        }
+      },
+      {
+        "writes": {
+          "step": "suppliers",
+          "port": "suppliers>making:rubber#29",
+          "item": "suppliers>making:rubber#29"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 45.094927175564514
+        }
+      },
+      {
+        "reads": {
+          "item": "suppliers>making:rubber#29",
+          "step": "making",
+          "port": "suppliers>making:rubber#29"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 45.094927175564514
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:rubber#30",
+          "item": "making>scrap:rubber#30"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 45.094927175564514
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:rubber#30",
+          "step": "scrap",
+          "port": "making>scrap:rubber#30"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 45.094927175564514
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:rubber#31",
+          "item": "scrap>recovered:rubber#31"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 38.33068809922984
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:rubber#31",
+          "step": "recovered",
+          "port": "scrap>recovered:rubber#31"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 38.33068809922984
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:rubber#32",
+          "item": "scrap>lost:rubber#32"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 6.764239076334678
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:rubber#32",
+          "step": "lost",
+          "port": "scrap>lost:rubber#32"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 6.764239076334678
+        }
+      },
+      {
+        "writes": {
+          "step": "suppliers",
+          "port": "suppliers>making:glass#33",
+          "item": "suppliers>making:glass#33"
+        },
+        "load": {
+          "substance": "glass",
+          "kg": 32.49187928956881
+        }
+      },
+      {
+        "reads": {
+          "item": "suppliers>making:glass#33",
+          "step": "making",
+          "port": "suppliers>making:glass#33"
+        },
+        "load": {
+          "substance": "glass",
+          "kg": 32.49187928956881
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:glass#34",
+          "item": "making>scrap:glass#34"
+        },
+        "load": {
+          "substance": "glass",
+          "kg": 32.49187928956881
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:glass#34",
+          "step": "scrap",
+          "port": "making>scrap:glass#34"
+        },
+        "load": {
+          "substance": "glass",
+          "kg": 32.49187928956881
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:glass#35",
+          "item": "scrap>recovered:glass#35"
+        },
+        "load": {
+          "substance": "glass",
+          "kg": 19.495127573741282
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:glass#35",
+          "step": "recovered",
+          "port": "scrap>recovered:glass#35"
+        },
+        "load": {
+          "substance": "glass",
+          "kg": 19.495127573741282
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:glass#36",
+          "item": "scrap>lost:glass#36"
+        },
+        "load": {
+          "substance": "glass",
+          "kg": 12.996751715827523
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:glass#36",
+          "step": "lost",
+          "port": "scrap>lost:glass#36"
+        },
+        "load": {
+          "substance": "glass",
+          "kg": 12.996751715827523
+        }
+      },
+      {
+        "writes": {
+          "step": "suppliers",
+          "port": "suppliers>making:magnesium#37",
+          "item": "suppliers>making:magnesium#37"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 0.35297584743542715
+        }
+      },
+      {
+        "reads": {
+          "item": "suppliers>making:magnesium#37",
+          "step": "making",
+          "port": "suppliers>making:magnesium#37"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 0.35297584743542715
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:magnesium#38",
+          "item": "making>scrap:magnesium#38"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 0.35297584743542715
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:magnesium#38",
+          "step": "scrap",
+          "port": "making>scrap:magnesium#38"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 0.35297584743542715
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:magnesium#39",
+          "item": "scrap>recovered:magnesium#39"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 0.35297584743542715
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:magnesium#39",
+          "step": "recovered",
+          "port": "scrap>recovered:magnesium#39"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 0.35297584743542715
+        }
+      },
+      {
+        "writes": {
+          "step": "suppliers",
+          "port": "suppliers>making:everything else#41",
+          "item": "suppliers>making:everything else#41"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 6.276634620422275
+        }
+      },
+      {
+        "reads": {
+          "item": "suppliers>making:everything else#41",
+          "step": "making",
+          "port": "suppliers>making:everything else#41"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 6.276634620422275
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:everything else#42",
+          "item": "making>scrap:everything else#42"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 6.276634620422275
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:everything else#42",
+          "step": "scrap",
+          "port": "making>scrap:everything else#42"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 6.276634620422275
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:everything else#44",
+          "item": "scrap>lost:everything else#44"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 6.276634620422275
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:everything else#44",
+          "step": "lost",
+          "port": "scrap>lost:everything else#44"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 6.276634620422275
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:drivetrain steel and iron (in ore)#45",
+          "item": "ground>mines:drivetrain steel and iron (in ore)#45"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 46.10876999409633
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:drivetrain steel and iron (in ore)#45",
+          "step": "mines",
+          "port": "ground>mines:drivetrain steel and iron (in ore)#45"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 46.10876999409633
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:rock and ore for the drivetrain steel and iron#46",
+          "item": "ground>mines:rock and ore for the drivetrain steel and iron#46"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 262.58640961377915
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:rock and ore for the drivetrain steel and iron#46",
+          "step": "mines",
+          "port": "ground>mines:rock and ore for the drivetrain steel and iron#46"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 262.58640961377915
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>waste:rock and ore for the drivetrain steel and iron#47",
+          "item": "mines>waste:rock and ore for the drivetrain steel and iron#47"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 262.58640961377915
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>waste:rock and ore for the drivetrain steel and iron#47",
+          "step": "waste",
+          "port": "mines>waste:rock and ore for the drivetrain steel and iron#47"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 262.58640961377915
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>making:drivetrain steel and iron#48",
+          "item": "mines>making:drivetrain steel and iron#48"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 46.10876999409633
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>making:drivetrain steel and iron#48",
+          "step": "making",
+          "port": "mines>making:drivetrain steel and iron#48"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 46.10876999409633
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:drivetrain steel and iron#49",
+          "item": "making>scrap:drivetrain steel and iron#49"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 46.10876999409633
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:drivetrain steel and iron#49",
+          "step": "scrap",
+          "port": "making>scrap:drivetrain steel and iron#49"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 46.10876999409633
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:drivetrain steel and iron#50",
+          "item": "scrap>recovered:drivetrain steel and iron#50"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 39.19245449498188
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:drivetrain steel and iron#50",
+          "step": "recovered",
+          "port": "scrap>recovered:drivetrain steel and iron#50"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 39.19245449498188
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:drivetrain steel and iron#51",
+          "item": "scrap>lost:drivetrain steel and iron#51"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 6.91631549911445
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:drivetrain steel and iron#51",
+          "step": "lost",
+          "port": "scrap>lost:drivetrain steel and iron#51"
+        },
+        "load": {
+          "substance": "steel and iron",
+          "kg": 6.91631549911445
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:drivetrain aluminium (in ore)#52",
+          "item": "ground>mines:drivetrain aluminium (in ore)#52"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 35.555398442842524
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:drivetrain aluminium (in ore)#52",
+          "step": "mines",
+          "port": "ground>mines:drivetrain aluminium (in ore)#52"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 35.555398442842524
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:rock and ore for the drivetrain aluminium#53",
+          "item": "ground>mines:rock and ore for the drivetrain aluminium#53"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 216.88793050133938
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:rock and ore for the drivetrain aluminium#53",
+          "step": "mines",
+          "port": "ground>mines:rock and ore for the drivetrain aluminium#53"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 216.88793050133938
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>waste:rock and ore for the drivetrain aluminium#54",
+          "item": "mines>waste:rock and ore for the drivetrain aluminium#54"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 216.88793050133938
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>waste:rock and ore for the drivetrain aluminium#54",
+          "step": "waste",
+          "port": "mines>waste:rock and ore for the drivetrain aluminium#54"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 216.88793050133938
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>making:drivetrain aluminium#55",
+          "item": "mines>making:drivetrain aluminium#55"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 35.555398442842524
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>making:drivetrain aluminium#55",
+          "step": "making",
+          "port": "mines>making:drivetrain aluminium#55"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 35.555398442842524
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:drivetrain aluminium#56",
+          "item": "making>scrap:drivetrain aluminium#56"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 35.555398442842524
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:drivetrain aluminium#56",
+          "step": "scrap",
+          "port": "making>scrap:drivetrain aluminium#56"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 35.555398442842524
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:drivetrain aluminium#57",
+          "item": "scrap>recovered:drivetrain aluminium#57"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 32.355412582986695
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:drivetrain aluminium#57",
+          "step": "recovered",
+          "port": "scrap>recovered:drivetrain aluminium#57"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 32.355412582986695
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:drivetrain aluminium#58",
+          "item": "scrap>lost:drivetrain aluminium#58"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 3.199985859855826
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:drivetrain aluminium#58",
+          "step": "lost",
+          "port": "scrap>lost:drivetrain aluminium#58"
+        },
+        "load": {
+          "substance": "aluminium",
+          "kg": 3.199985859855826
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:drivetrain copper (in ore)#59",
+          "item": "ground>mines:drivetrain copper (in ore)#59"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 26.529589996931122
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:drivetrain copper (in ore)#59",
+          "step": "mines",
+          "port": "ground>mines:drivetrain copper (in ore)#59"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 26.529589996931122
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:rock and ore for the drivetrain copper#60",
+          "item": "ground>mines:rock and ore for the drivetrain copper#60"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 13503.561308437942
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:rock and ore for the drivetrain copper#60",
+          "step": "mines",
+          "port": "ground>mines:rock and ore for the drivetrain copper#60"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 13503.561308437942
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>waste:rock and ore for the drivetrain copper#61",
+          "item": "mines>waste:rock and ore for the drivetrain copper#61"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 13503.561308437942
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>waste:rock and ore for the drivetrain copper#61",
+          "step": "waste",
+          "port": "mines>waste:rock and ore for the drivetrain copper#61"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 13503.561308437942
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>making:drivetrain copper#62",
+          "item": "mines>making:drivetrain copper#62"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 26.529589996931122
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>making:drivetrain copper#62",
+          "step": "making",
+          "port": "mines>making:drivetrain copper#62"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 26.529589996931122
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:drivetrain copper#63",
+          "item": "making>scrap:drivetrain copper#63"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 26.529589996931122
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:drivetrain copper#63",
+          "step": "scrap",
+          "port": "making>scrap:drivetrain copper#63"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 26.529589996931122
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:drivetrain copper#64",
+          "item": "scrap>recovered:drivetrain copper#64"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 21.223671997544898
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:drivetrain copper#64",
+          "step": "recovered",
+          "port": "scrap>recovered:drivetrain copper#64"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 21.223671997544898
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:drivetrain copper#65",
+          "item": "scrap>lost:drivetrain copper#65"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 5.3059179993862235
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:drivetrain copper#65",
+          "step": "lost",
+          "port": "scrap>lost:drivetrain copper#65"
+        },
+        "load": {
+          "substance": "copper",
+          "kg": 5.3059179993862235
+        }
+      },
+      {
+        "writes": {
+          "step": "suppliers",
+          "port": "suppliers>making:drivetrain plastics#66",
+          "item": "suppliers>making:drivetrain plastics#66"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 19.10657072937867
+        }
+      },
+      {
+        "reads": {
+          "item": "suppliers>making:drivetrain plastics#66",
+          "step": "making",
+          "port": "suppliers>making:drivetrain plastics#66"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 19.10657072937867
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:drivetrain plastics#67",
+          "item": "making>scrap:drivetrain plastics#67"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 19.10657072937867
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:drivetrain plastics#67",
+          "step": "scrap",
+          "port": "making>scrap:drivetrain plastics#67"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 19.10657072937867
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:drivetrain plastics#68",
+          "item": "scrap>recovered:drivetrain plastics#68"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 17.769110778322165
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:drivetrain plastics#68",
+          "step": "recovered",
+          "port": "scrap>recovered:drivetrain plastics#68"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 17.769110778322165
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:drivetrain plastics#69",
+          "item": "scrap>lost:drivetrain plastics#69"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 1.337459951056506
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:drivetrain plastics#69",
+          "step": "lost",
+          "port": "scrap>lost:drivetrain plastics#69"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 1.337459951056506
+        }
+      },
+      {
+        "writes": {
+          "step": "suppliers",
+          "port": "suppliers>making:drivetrain rubber#70",
+          "item": "suppliers>making:drivetrain rubber#70"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 1.1854415268435745
+        }
+      },
+      {
+        "reads": {
+          "item": "suppliers>making:drivetrain rubber#70",
+          "step": "making",
+          "port": "suppliers>making:drivetrain rubber#70"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 1.1854415268435745
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:drivetrain rubber#71",
+          "item": "making>scrap:drivetrain rubber#71"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 1.1854415268435745
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:drivetrain rubber#71",
+          "step": "scrap",
+          "port": "making>scrap:drivetrain rubber#71"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 1.1854415268435745
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:drivetrain rubber#72",
+          "item": "scrap>recovered:drivetrain rubber#72"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 1.0076252978170384
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:drivetrain rubber#72",
+          "step": "recovered",
+          "port": "scrap>recovered:drivetrain rubber#72"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 1.0076252978170384
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:drivetrain rubber#73",
+          "item": "scrap>lost:drivetrain rubber#73"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 0.1778162290265362
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:drivetrain rubber#73",
+          "step": "lost",
+          "port": "scrap>lost:drivetrain rubber#73"
+        },
+        "load": {
+          "substance": "plastics and rubber",
+          "kg": 0.1778162290265362
+        }
+      },
+      {
+        "writes": {
+          "step": "suppliers",
+          "port": "suppliers>making:drivetrain everything else#74",
+          "item": "suppliers>making:drivetrain everything else#74"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 4.227290042828944
+        }
+      },
+      {
+        "reads": {
+          "item": "suppliers>making:drivetrain everything else#74",
+          "step": "making",
+          "port": "suppliers>making:drivetrain everything else#74"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 4.227290042828944
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:drivetrain everything else#75",
+          "item": "making>scrap:drivetrain everything else#75"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 4.227290042828944
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:drivetrain everything else#75",
+          "step": "scrap",
+          "port": "making>scrap:drivetrain everything else#75"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 4.227290042828944
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:drivetrain everything else#77",
+          "item": "scrap>lost:drivetrain everything else#77"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 4.227290042828944
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:drivetrain everything else#77",
+          "step": "lost",
+          "port": "scrap>lost:drivetrain everything else#77"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 4.227290042828944
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:battery lithium (in ore)#78",
+          "item": "ground>mines:battery lithium (in ore)#78"
+        },
+        "load": {
+          "substance": "lithium",
+          "kg": 4.05
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:battery lithium (in ore)#78",
+          "step": "mines",
+          "port": "ground>mines:battery lithium (in ore)#78"
+        },
+        "load": {
+          "substance": "lithium",
+          "kg": 4.05
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:rock and ore for the battery lithium#79",
+          "item": "ground>mines:rock and ore for the battery lithium#79"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 4120.2
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:rock and ore for the battery lithium#79",
+          "step": "mines",
+          "port": "ground>mines:rock and ore for the battery lithium#79"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 4120.2
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>waste:rock and ore for the battery lithium#80",
+          "item": "mines>waste:rock and ore for the battery lithium#80"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 4120.2
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>waste:rock and ore for the battery lithium#80",
+          "step": "waste",
+          "port": "mines>waste:rock and ore for the battery lithium#80"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 4120.2
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>making:battery lithium#81",
+          "item": "mines>making:battery lithium#81"
+        },
+        "load": {
+          "substance": "lithium",
+          "kg": 4.05
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>making:battery lithium#81",
+          "step": "making",
+          "port": "mines>making:battery lithium#81"
+        },
+        "load": {
+          "substance": "lithium",
+          "kg": 4.05
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:battery lithium#82",
+          "item": "making>scrap:battery lithium#82"
+        },
+        "load": {
+          "substance": "lithium",
+          "kg": 4.05
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:battery lithium#82",
+          "step": "scrap",
+          "port": "making>scrap:battery lithium#82"
+        },
+        "load": {
+          "substance": "lithium",
+          "kg": 4.05
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:battery lithium#84",
+          "item": "scrap>lost:battery lithium#84"
+        },
+        "load": {
+          "substance": "lithium",
+          "kg": 4.05
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:battery lithium#84",
+          "step": "lost",
+          "port": "scrap>lost:battery lithium#84"
+        },
+        "load": {
+          "substance": "lithium",
+          "kg": 4.05
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:battery nickel (in ore)#85",
+          "item": "ground>mines:battery nickel (in ore)#85"
+        },
+        "load": {
+          "substance": "nickel",
+          "kg": 27.45
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:battery nickel (in ore)#85",
+          "step": "mines",
+          "port": "ground>mines:battery nickel (in ore)#85"
+        },
+        "load": {
+          "substance": "nickel",
+          "kg": 27.45
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:rock and ore for the battery nickel#86",
+          "item": "ground>mines:rock and ore for the battery nickel#86"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 8676.208536585365
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:rock and ore for the battery nickel#86",
+          "step": "mines",
+          "port": "ground>mines:rock and ore for the battery nickel#86"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 8676.208536585365
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>waste:rock and ore for the battery nickel#87",
+          "item": "mines>waste:rock and ore for the battery nickel#87"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 8676.208536585365
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>waste:rock and ore for the battery nickel#87",
+          "step": "waste",
+          "port": "mines>waste:rock and ore for the battery nickel#87"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 8676.208536585365
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>making:battery nickel#88",
+          "item": "mines>making:battery nickel#88"
+        },
+        "load": {
+          "substance": "nickel",
+          "kg": 27.45
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>making:battery nickel#88",
+          "step": "making",
+          "port": "mines>making:battery nickel#88"
+        },
+        "load": {
+          "substance": "nickel",
+          "kg": 27.45
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:battery nickel#89",
+          "item": "making>scrap:battery nickel#89"
+        },
+        "load": {
+          "substance": "nickel",
+          "kg": 27.45
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:battery nickel#89",
+          "step": "scrap",
+          "port": "making>scrap:battery nickel#89"
+        },
+        "load": {
+          "substance": "nickel",
+          "kg": 27.45
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:battery nickel#90",
+          "item": "scrap>recovered:battery nickel#90"
+        },
+        "load": {
+          "substance": "nickel",
+          "kg": 26.077499999999997
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:battery nickel#90",
+          "step": "recovered",
+          "port": "scrap>recovered:battery nickel#90"
+        },
+        "load": {
+          "substance": "nickel",
+          "kg": 26.077499999999997
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:battery nickel#91",
+          "item": "scrap>lost:battery nickel#91"
+        },
+        "load": {
+          "substance": "nickel",
+          "kg": 1.3725000000000012
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:battery nickel#91",
+          "step": "lost",
+          "port": "scrap>lost:battery nickel#91"
+        },
+        "load": {
+          "substance": "nickel",
+          "kg": 1.3725000000000012
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:battery manganese (in ore)#92",
+          "item": "ground>mines:battery manganese (in ore)#92"
+        },
+        "load": {
+          "substance": "manganese",
+          "kg": 3.6
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:battery manganese (in ore)#92",
+          "step": "mines",
+          "port": "ground>mines:battery manganese (in ore)#92"
+        },
+        "load": {
+          "substance": "manganese",
+          "kg": 3.6
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:rock and ore for the battery manganese#93",
+          "item": "ground>mines:rock and ore for the battery manganese#93"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 35.913058632
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:rock and ore for the battery manganese#93",
+          "step": "mines",
+          "port": "ground>mines:rock and ore for the battery manganese#93"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 35.913058632
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>waste:rock and ore for the battery manganese#94",
+          "item": "mines>waste:rock and ore for the battery manganese#94"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 35.913058632
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>waste:rock and ore for the battery manganese#94",
+          "step": "waste",
+          "port": "mines>waste:rock and ore for the battery manganese#94"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 35.913058632
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>making:battery manganese#95",
+          "item": "mines>making:battery manganese#95"
+        },
+        "load": {
+          "substance": "manganese",
+          "kg": 3.6
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>making:battery manganese#95",
+          "step": "making",
+          "port": "mines>making:battery manganese#95"
+        },
+        "load": {
+          "substance": "manganese",
+          "kg": 3.6
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:battery manganese#96",
+          "item": "making>scrap:battery manganese#96"
+        },
+        "load": {
+          "substance": "manganese",
+          "kg": 3.6
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:battery manganese#96",
+          "step": "scrap",
+          "port": "making>scrap:battery manganese#96"
+        },
+        "load": {
+          "substance": "manganese",
+          "kg": 3.6
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:battery manganese#97",
+          "item": "scrap>recovered:battery manganese#97"
+        },
+        "load": {
+          "substance": "manganese",
+          "kg": 3.42
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:battery manganese#97",
+          "step": "recovered",
+          "port": "scrap>recovered:battery manganese#97"
+        },
+        "load": {
+          "substance": "manganese",
+          "kg": 3.42
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:battery manganese#98",
+          "item": "scrap>lost:battery manganese#98"
+        },
+        "load": {
+          "substance": "manganese",
+          "kg": 0.18000000000000016
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:battery manganese#98",
+          "step": "lost",
+          "port": "scrap>lost:battery manganese#98"
+        },
+        "load": {
+          "substance": "manganese",
+          "kg": 0.18000000000000016
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:battery cobalt (in ore)#99",
+          "item": "ground>mines:battery cobalt (in ore)#99"
+        },
+        "load": {
+          "substance": "cobalt",
+          "kg": 3.6
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:battery cobalt (in ore)#99",
+          "step": "mines",
+          "port": "ground>mines:battery cobalt (in ore)#99"
+        },
+        "load": {
+          "substance": "cobalt",
+          "kg": 3.6
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:rock and ore for the battery cobalt#100",
+          "item": "ground>mines:rock and ore for the battery cobalt#100"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 3088.8
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:rock and ore for the battery cobalt#100",
+          "step": "mines",
+          "port": "ground>mines:rock and ore for the battery cobalt#100"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 3088.8
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>waste:rock and ore for the battery cobalt#101",
+          "item": "mines>waste:rock and ore for the battery cobalt#101"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 3088.8
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>waste:rock and ore for the battery cobalt#101",
+          "step": "waste",
+          "port": "mines>waste:rock and ore for the battery cobalt#101"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 3088.8
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>making:battery cobalt#102",
+          "item": "mines>making:battery cobalt#102"
+        },
+        "load": {
+          "substance": "cobalt",
+          "kg": 3.6
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>making:battery cobalt#102",
+          "step": "making",
+          "port": "mines>making:battery cobalt#102"
+        },
+        "load": {
+          "substance": "cobalt",
+          "kg": 3.6
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:battery cobalt#103",
+          "item": "making>scrap:battery cobalt#103"
+        },
+        "load": {
+          "substance": "cobalt",
+          "kg": 3.6
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:battery cobalt#103",
+          "step": "scrap",
+          "port": "making>scrap:battery cobalt#103"
+        },
+        "load": {
+          "substance": "cobalt",
+          "kg": 3.6
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>recovered:battery cobalt#104",
+          "item": "scrap>recovered:battery cobalt#104"
+        },
+        "load": {
+          "substance": "cobalt",
+          "kg": 3.384
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>recovered:battery cobalt#104",
+          "step": "recovered",
+          "port": "scrap>recovered:battery cobalt#104"
+        },
+        "load": {
+          "substance": "cobalt",
+          "kg": 3.384
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:battery cobalt#105",
+          "item": "scrap>lost:battery cobalt#105"
+        },
+        "load": {
+          "substance": "cobalt",
+          "kg": 0.2160000000000002
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:battery cobalt#105",
+          "step": "lost",
+          "port": "scrap>lost:battery cobalt#105"
+        },
+        "load": {
+          "substance": "cobalt",
+          "kg": 0.2160000000000002
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:battery graphite (in ore)#106",
+          "item": "ground>mines:battery graphite (in ore)#106"
+        },
+        "load": {
+          "substance": "graphite",
+          "kg": 40.5
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:battery graphite (in ore)#106",
+          "step": "mines",
+          "port": "ground>mines:battery graphite (in ore)#106"
+        },
+        "load": {
+          "substance": "graphite",
+          "kg": 40.5
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>mines:rock and ore for the battery graphite#107",
+          "item": "ground>mines:rock and ore for the battery graphite#107"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 313.621621632
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>mines:rock and ore for the battery graphite#107",
+          "step": "mines",
+          "port": "ground>mines:rock and ore for the battery graphite#107"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 313.621621632
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>waste:rock and ore for the battery graphite#108",
+          "item": "mines>waste:rock and ore for the battery graphite#108"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 313.621621632
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>waste:rock and ore for the battery graphite#108",
+          "step": "waste",
+          "port": "mines>waste:rock and ore for the battery graphite#108"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 313.621621632
+        }
+      },
+      {
+        "writes": {
+          "step": "mines",
+          "port": "mines>making:battery graphite#109",
+          "item": "mines>making:battery graphite#109"
+        },
+        "load": {
+          "substance": "graphite",
+          "kg": 40.5
+        }
+      },
+      {
+        "reads": {
+          "item": "mines>making:battery graphite#109",
+          "step": "making",
+          "port": "mines>making:battery graphite#109"
+        },
+        "load": {
+          "substance": "graphite",
+          "kg": 40.5
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:battery graphite#110",
+          "item": "making>scrap:battery graphite#110"
+        },
+        "load": {
+          "substance": "graphite",
+          "kg": 40.5
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:battery graphite#110",
+          "step": "scrap",
+          "port": "making>scrap:battery graphite#110"
+        },
+        "load": {
+          "substance": "graphite",
+          "kg": 40.5
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>lost:battery graphite#112",
+          "item": "scrap>lost:battery graphite#112"
+        },
+        "load": {
+          "substance": "graphite",
+          "kg": 40.5
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>lost:battery graphite#112",
+          "step": "lost",
+          "port": "scrap>lost:battery graphite#112"
+        },
+        "load": {
+          "substance": "graphite",
+          "kg": 40.5
+        }
+      },
+      {
+        "writes": {
+          "step": "suppliers",
+          "port": "suppliers>making:rest of the battery pack#113",
+          "item": "suppliers>making:rest of the battery pack#113"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 156.46999937908384
+        }
+      },
+      {
+        "reads": {
+          "item": "suppliers>making:rest of the battery pack#113",
+          "step": "making",
+          "port": "suppliers>making:rest of the battery pack#113"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 156.46999937908384
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>scrap:rest of the battery pack#114",
+          "item": "making>scrap:rest of the battery pack#114"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 156.46999937908384
+        }
+      },
+      {
+        "reads": {
+          "item": "making>scrap:rest of the battery pack#114",
+          "step": "scrap",
+          "port": "making>scrap:rest of the battery pack#114"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 156.46999937908384
+        }
+      },
+      {
+        "writes": {
+          "step": "scrap",
+          "port": "scrap>unknown:rest of the battery pack#115",
+          "item": "scrap>unknown:rest of the battery pack#115"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 156.46999937908384
+        }
+      },
+      {
+        "reads": {
+          "item": "scrap>unknown:rest of the battery pack#115",
+          "step": "unknown",
+          "port": "scrap>unknown:rest of the battery pack#115"
+        },
+        "load": {
+          "substance": "everything else",
+          "kg": 156.46999937908384
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>making:carbon in the fuels burned in making it (fuel not specified by the source)#116",
+          "item": "ground>making:carbon in the fuels burned in making it (fuel not specified by the source)#116"
+        },
+        "load": {
+          "substance": "carbon in fuels",
+          "kg": 2294.359059209508
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>making:carbon in the fuels burned in making it (fuel not specified by the source)#116",
+          "step": "making",
+          "port": "ground>making:carbon in the fuels burned in making it (fuel not specified by the source)#116"
+        },
+        "load": {
+          "substance": "carbon in fuels",
+          "kg": 2294.359059209508
+        }
+      },
+      {
+        "writes": {
+          "step": "air",
+          "port": "air>making:oxygen#117",
+          "item": "air>making:oxygen#117"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 6118.290824558688
+        }
+      },
+      {
+        "reads": {
+          "item": "air>making:oxygen#117",
+          "step": "making",
+          "port": "air>making:oxygen#117"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 6118.290824558688
+        }
+      },
+      {
+        "writes": {
+          "step": "making",
+          "port": "making>atmosphere:carbon dioxide (CO2-equivalent) from making the car#118",
+          "item": "making>atmosphere:carbon dioxide (CO2-equivalent) from making the car#118"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 8412.649883768196
+        }
+      },
+      {
+        "reads": {
+          "item": "making>atmosphere:carbon dioxide (CO2-equivalent) from making the car#118",
+          "step": "atmosphere",
+          "port": "making>atmosphere:carbon dioxide (CO2-equivalent) from making the car#118"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 8412.649883768196
+        }
+      },
+      {
+        "writes": {
+          "step": "fuel-coal",
+          "port": "fuel-coal>station:coal#119",
+          "item": "fuel-coal>station:coal#119"
+        },
+        "load": {
+          "substance": "coal",
+          "kg": 1705.7801540484534
+        }
+      },
+      {
+        "reads": {
+          "item": "fuel-coal>station:coal#119",
+          "step": "station",
+          "port": "fuel-coal>station:coal#119"
+        },
+        "load": {
+          "substance": "coal",
+          "kg": 1705.7801540484534
+        }
+      },
+      {
+        "writes": {
+          "step": "air",
+          "port": "air>station:oxygen#120",
+          "item": "air>station:oxygen#120"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 3641.90886009961
+        }
+      },
+      {
+        "reads": {
+          "item": "air>station:oxygen#120",
+          "step": "station",
+          "port": "air>station:oxygen#120"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 3641.90886009961
+        }
+      },
+      {
+        "writes": {
+          "step": "station",
+          "port": "station>atmosphere:carbon dioxide#121",
+          "item": "station>atmosphere:carbon dioxide#121"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 4163.263506382979
+        }
+      },
+      {
+        "reads": {
+          "item": "station>atmosphere:carbon dioxide#121",
+          "step": "atmosphere",
+          "port": "station>atmosphere:carbon dioxide#121"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 4163.263506382979
+        }
+      },
+      {
+        "writes": {
+          "step": "station",
+          "port": "station>atmosphere:water vapour#122",
+          "item": "station>atmosphere:water vapour#122"
+        },
+        "load": {
+          "substance": "water vapour",
+          "kg": 690.8409623896235
+        }
+      },
+      {
+        "reads": {
+          "item": "station>atmosphere:water vapour#122",
+          "step": "atmosphere",
+          "port": "station>atmosphere:water vapour#122"
+        },
+        "load": {
+          "substance": "water vapour",
+          "kg": 690.8409623896235
+        }
+      },
+      {
+        "writes": {
+          "step": "station",
+          "port": "station>residue:ash and residue#123",
+          "item": "station>residue:ash and residue#123"
+        },
+        "load": {
+          "substance": "ash and residue",
+          "kg": 493.5845453754605
+        }
+      },
+      {
+        "reads": {
+          "item": "station>residue:ash and residue#123",
+          "step": "residue",
+          "port": "station>residue:ash and residue#123"
+        },
+        "load": {
+          "substance": "ash and residue",
+          "kg": 493.5845453754605
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>fuel-coal:coal (in the ground)#124",
+          "item": "ground>fuel-coal:coal (in the ground)#124"
+        },
+        "load": {
+          "substance": "coal",
+          "kg": 1832.815886573641
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>fuel-coal:coal (in the ground)#124",
+          "step": "fuel-coal",
+          "port": "ground>fuel-coal:coal (in the ground)#124"
+        },
+        "load": {
+          "substance": "coal",
+          "kg": 1832.815886573641
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>fuel-coal:overburden and rejects#125",
+          "item": "ground>fuel-coal:overburden and rejects#125"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 3178.7900532761582
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>fuel-coal:overburden and rejects#125",
+          "step": "fuel-coal",
+          "port": "ground>fuel-coal:overburden and rejects#125"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 3178.7900532761582
+        }
+      },
+      {
+        "writes": {
+          "step": "fuel-coal",
+          "port": "fuel-coal>waste:overburden and rejects#126",
+          "item": "fuel-coal>waste:overburden and rejects#126"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 3178.7900532761582
+        }
+      },
+      {
+        "reads": {
+          "item": "fuel-coal>waste:overburden and rejects#126",
+          "step": "waste",
+          "port": "fuel-coal>waste:overburden and rejects#126"
+        },
+        "load": {
+          "substance": "rock and ore",
+          "kg": 3178.7900532761582
+        }
+      },
+      {
+        "writes": {
+          "step": "air",
+          "port": "air>fuel-coal:oxygen#127",
+          "item": "air>fuel-coal:oxygen#127"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 271.2263703705762
+        }
+      },
+      {
+        "reads": {
+          "item": "air>fuel-coal:oxygen#127",
+          "step": "fuel-coal",
+          "port": "air>fuel-coal:oxygen#127"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 271.2263703705762
+        }
+      },
+      {
+        "writes": {
+          "step": "fuel-coal",
+          "port": "fuel-coal>atmosphere:carbon dioxide#128",
+          "item": "fuel-coal>atmosphere:carbon dioxide#128"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 310.0535716595745
+        }
+      },
+      {
+        "reads": {
+          "item": "fuel-coal>atmosphere:carbon dioxide#128",
+          "step": "atmosphere",
+          "port": "fuel-coal>atmosphere:carbon dioxide#128"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 310.0535716595745
+        }
+      },
+      {
+        "writes": {
+          "step": "fuel-coal",
+          "port": "fuel-coal>atmosphere:water vapour#129",
+          "item": "fuel-coal>atmosphere:water vapour#129"
+        },
+        "load": {
+          "substance": "water vapour",
+          "kg": 51.449471672700916
+        }
+      },
+      {
+        "reads": {
+          "item": "fuel-coal>atmosphere:water vapour#129",
+          "step": "atmosphere",
+          "port": "fuel-coal>atmosphere:water vapour#129"
+        },
+        "load": {
+          "substance": "water vapour",
+          "kg": 51.449471672700916
+        }
+      },
+      {
+        "writes": {
+          "step": "fuel-coal",
+          "port": "fuel-coal>residue:ash and residue#130",
+          "item": "fuel-coal>residue:ash and residue#130"
+        },
+        "load": {
+          "substance": "ash and residue",
+          "kg": 36.75905956348824
+        }
+      },
+      {
+        "reads": {
+          "item": "fuel-coal>residue:ash and residue#130",
+          "step": "residue",
+          "port": "fuel-coal>residue:ash and residue#130"
+        },
+        "load": {
+          "substance": "ash and residue",
+          "kg": 36.75905956348824
+        }
+      },
+      {
+        "writes": {
+          "step": "fuel-gas",
+          "port": "fuel-gas>station:natural gas#131",
+          "item": "fuel-gas>station:natural gas#131"
+        },
+        "load": {
+          "substance": "natural gas",
+          "kg": 1355.8719777562862
+        }
+      },
+      {
+        "reads": {
+          "item": "fuel-gas>station:natural gas#131",
+          "step": "station",
+          "port": "fuel-gas>station:natural gas#131"
+        },
+        "load": {
+          "substance": "natural gas",
+          "kg": 1355.8719777562862
+        }
+      },
+      {
+        "writes": {
+          "step": "air",
+          "port": "air>station:oxygen#132",
+          "item": "air>station:oxygen#132"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 5536.296459574468
+        }
+      },
+      {
+        "reads": {
+          "item": "air>station:oxygen#132",
+          "step": "station",
+          "port": "air>station:oxygen#132"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 5536.296459574468
+        }
+      },
+      {
+        "writes": {
+          "step": "station",
+          "port": "station>atmosphere:carbon dioxide#133",
+          "item": "station>atmosphere:carbon dioxide#133"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 3651.092061702128
+        }
+      },
+      {
+        "reads": {
+          "item": "station>atmosphere:carbon dioxide#133",
+          "step": "atmosphere",
+          "port": "station>atmosphere:carbon dioxide#133"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 3651.092061702128
+        }
+      },
+      {
+        "writes": {
+          "step": "station",
+          "port": "station>atmosphere:water vapour#134",
+          "item": "station>atmosphere:water vapour#134"
+        },
+        "load": {
+          "substance": "water vapour",
+          "kg": 3241.076375628626
+        }
+      },
+      {
+        "reads": {
+          "item": "station>atmosphere:water vapour#134",
+          "step": "atmosphere",
+          "port": "station>atmosphere:water vapour#134"
+        },
+        "load": {
+          "substance": "water vapour",
+          "kg": 3241.076375628626
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>fuel-gas:natural gas (in the ground)#135",
+          "item": "ground>fuel-gas:natural gas (in the ground)#135"
+        },
+        "load": {
+          "substance": "natural gas",
+          "kg": 1695.2064240812379
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>fuel-gas:natural gas (in the ground)#135",
+          "step": "fuel-gas",
+          "port": "ground>fuel-gas:natural gas (in the ground)#135"
+        },
+        "load": {
+          "substance": "natural gas",
+          "kg": 1695.2064240812379
+        }
+      },
+      {
+        "writes": {
+          "step": "air",
+          "port": "air>fuel-gas:oxygen#136",
+          "item": "air>fuel-gas:oxygen#136"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 1385.5704112340425
+        }
+      },
+      {
+        "reads": {
+          "item": "air>fuel-gas:oxygen#136",
+          "step": "fuel-gas",
+          "port": "air>fuel-gas:oxygen#136"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 1385.5704112340425
+        }
+      },
+      {
+        "writes": {
+          "step": "fuel-gas",
+          "port": "fuel-gas>atmosphere:carbon dioxide#137",
+          "item": "fuel-gas>atmosphere:carbon dioxide#137"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 913.7597970638299
+        }
+      },
+      {
+        "reads": {
+          "item": "fuel-gas>atmosphere:carbon dioxide#137",
+          "step": "atmosphere",
+          "port": "fuel-gas>atmosphere:carbon dioxide#137"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 913.7597970638299
+        }
+      },
+      {
+        "writes": {
+          "step": "fuel-gas",
+          "port": "fuel-gas>atmosphere:water vapour#138",
+          "item": "fuel-gas>atmosphere:water vapour#138"
+        },
+        "load": {
+          "substance": "water vapour",
+          "kg": 811.1450604951642
+        }
+      },
+      {
+        "reads": {
+          "item": "fuel-gas>atmosphere:water vapour#138",
+          "step": "atmosphere",
+          "port": "fuel-gas>atmosphere:water vapour#138"
+        },
+        "load": {
+          "substance": "water vapour",
+          "kg": 811.1450604951642
+        }
+      },
+      {
+        "writes": {
+          "step": "fuel-oil",
+          "port": "fuel-oil>station:oil and other fossil fuels#139",
+          "item": "fuel-oil>station:oil and other fossil fuels#139"
+        },
+        "load": {
+          "substance": "crude oil",
+          "kg": 384.6857035674422
+        }
+      },
+      {
+        "reads": {
+          "item": "fuel-oil>station:oil and other fossil fuels#139",
+          "step": "station",
+          "port": "fuel-oil>station:oil and other fossil fuels#139"
+        },
+        "load": {
+          "substance": "crude oil",
+          "kg": 384.6857035674422
+        }
+      },
+      {
+        "writes": {
+          "step": "air",
+          "port": "air>station:oxygen#140",
+          "item": "air>station:oxygen#140"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 1309.4680418866944
+        }
+      },
+      {
+        "reads": {
+          "item": "air>station:oxygen#140",
+          "step": "station",
+          "port": "air>station:oxygen#140"
+        },
+        "load": {
+          "substance": "oxygen",
+          "kg": 1309.4680418866944
+        }
+      },
+      {
+        "writes": {
+          "step": "station",
+          "port": "station>atmosphere:carbon dioxide#141",
+          "item": "station>atmosphere:carbon dioxide#141"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 1215.5120908238296
+        }
+      },
+      {
+        "reads": {
+          "item": "station>atmosphere:carbon dioxide#141",
+          "step": "atmosphere",
+          "port": "station>atmosphere:carbon dioxide#141"
+        },
+        "load": {
+          "substance": "carbon dioxide",
+          "kg": 1215.5120908238296
+        }
+      },
+      {
+        "writes": {
+          "step": "station",
+          "port": "station>atmosphere:water vapour#142",
+          "item": "station>atmosphere:water vapour#142"
+        },
+        "load": {
+          "substance": "water vapour",
+          "kg": 478.6416546303071
+        }
+      },
+      {
+        "reads": {
+          "item": "station>atmosphere:water vapour#142",
+          "step": "atmosphere",
+          "port": "station>atmosphere:water vapour#142"
+        },
+        "load": {
+          "substance": "water vapour",
+          "kg": 478.6416546303071
+        }
+      },
+      {
+        "writes": {
+          "step": "ground",
+          "port": "ground>fuel-oil:oil and other fossil fuels (in the ground)#143",
+          "item": "ground>fuel-oil:oil and other fossil fuels (in the ground)#143"
+        },
+        "load": {
+          "substance": "crude oil",
+          "kg": 384.6857035674422
+        }
+      },
+      {
+        "reads": {
+          "item": "ground>fuel-oil:oil and other fossil fuels (in the ground)#143",
+          "step": "fuel-oil",
+          "port": "ground>fuel-oil:oil and other fossil fuels (in the ground)#143"
+        },
+        "load": {
+          "substance": "crude oil",
+          "kg": 384.6857035674422
+        }
+      },
+      {
+        "writes": {
+          "step": "station",
+          "port": "station>motor:electricity#147",
+          "item": "station>motor:electricity#147"
+        },
+        "load": {
+          "kwh": 55620.00000000001
+        }
+      },
+      {
+        "reads": {
+          "item": "station>motor:electricity#147",
+          "step": "motor",
+          "port": "station>motor:electricity#147"
+        },
+        "load": {
+          "kwh": 55620.00000000001
+        }
+      },
+      {
+        "writes": {
+          "step": "motor",
+          "port": "motor>motion:motion and heat#148",
+          "item": "motor>motion:motion and heat#148"
+        },
+        "load": {
+          "kwh": 55620.00000000001
+        }
+      },
+      {
+        "reads": {
+          "item": "motor>motion:motion and heat#148",
+          "step": "motion",
+          "port": "motor>motion:motion and heat#148"
+        },
+        "load": {
+          "kwh": 55620.00000000001
+        }
+      }
+    ],
+    "totals": {
+      "intake": 73385.45447857915,
+      "intakeBySubstance": [
+        {
+          "substance": "plastics and rubber",
+          "kg": 238.91529642869563
+        },
+        {
+          "substance": "glass",
+          "kg": 32.49187928956881
+        },
+        {
+          "substance": "everything else",
+          "kg": 167.3268998897705
+        },
+        {
+          "substance": "steel and iron",
+          "kg": 758.2782701774671
+        },
+        {
+          "substance": "rock and ore",
+          "kg": 47464.49901596583
+        },
+        {
+          "substance": "aluminium",
+          "kg": 129.84520302187534
+        },
+        {
+          "substance": "copper",
+          "kg": 45.06987265004581
+        },
+        {
+          "substance": "lithium",
+          "kg": 4.05
+        },
+        {
+          "substance": "nickel",
+          "kg": 27.45
+        },
+        {
+          "substance": "manganese",
+          "kg": 3.6
+        },
+        {
+          "substance": "cobalt",
+          "kg": 3.6
+        },
+        {
+          "substance": "graphite",
+          "kg": 40.5
+        },
+        {
+          "substance": "carbon in fuels",
+          "kg": 2294.359059209508
+        },
+        {
+          "substance": "coal",
+          "kg": 1832.815886573641
+        },
+        {
+          "substance": "natural gas",
+          "kg": 1695.2064240812379
+        },
+        {
+          "substance": "crude oil",
+          "kg": 384.6857035674422
+        },
+        {
+          "substance": "oxygen",
+          "kg": 18262.76096772408
+        }
+      ],
+      "recovered": 1064.3659727599727,
+      "lost": 230.29144931836706,
+      "unknown": 156.46999937908384,
+      "carbonDioxide": 18666.33091140054,
+      "rock": 47464.49901596583,
+      "fuelBurned": 3912.708014222321,
+      "electricity": 55620.00000000001
+    }
+  }
+}

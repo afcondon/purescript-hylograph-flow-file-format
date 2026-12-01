@@ -1,0 +1,521 @@
+{
+  "provenance": {
+    "repository": "sverdrup-unfold",
+    "commit": "7dc5212c7a4a0afdcca9b690c3a9a41b75480776",
+    "sourcesChangedSinceCommit": false,
+    "modulesRead": [
+      "Unfold.Energy",
+      "Unfold.Subject"
+    ],
+    "staleModules": []
+  },
+  "module": "Unfold.Energy",
+  "chartTitle": "United States Energy Consumption in 2024: 94.6 Quads",
+  "pageUrl": "https://flowcharts.llnl.gov/commodities/energy",
+  "chartUrl": "https://flowcharts.llnl.gov/sites/flowcharts/files/2026-08/energy-2024-united-states.png",
+  "readOn": "2026-11-24",
+  "footnote": "Source: LLNL July, 2026. Data is based on DOE/EIA SEDS (2026). If this information or a reproduction of it is used, credit must be given to the Lawrence Livermore National Laboratory and the Department of Energy, under whose auspices the work was performed. Distributed electricity represents only retail electricity sales and does not include self-generation. Per the October 2023 methodology update, EIA reports consumption of noncombustible renewable energy for electricity generation (i.e., hydro, wind, geothermal and solar) using the captured energy approach, which applies a constant conversion factor of 3,412 British thermal units per kilowatthour (Btu/kWh), that is, the heat content of electricity. This approach is a change from EIA's old methodology, called the fossil fuel equivalency approach. The efficiency of electricity production is calculated as the total retail electricity delivered divided by the primary energy input into electricity generation. End use efficiency is estimated as 65% for the residential sector, 65% for the commercial sector, 49% for the industrial sector, and 21% for the transportation sector. Totals may not equal sum of components due to independent rounding. LLNL-MI-410527",
+  "titleTotal": 94.6,
+  "ribbons": [
+    {
+      "from": "Solar",
+      "to": "Electricity Generation",
+      "quads": 0.75,
+      "printed": true,
+      "sure": true,
+      "where": "black, just below the yellow ribbon where it drops to the top of the Electricity Generation stack"
+    },
+    {
+      "from": "Solar",
+      "to": "Residential",
+      "quads": 0.26,
+      "printed": true,
+      "where": "black, above the thin yellow line along the top of the Residential stack",
+      "sure": false
+    },
+    {
+      "from": "Solar",
+      "to": "Commercial",
+      "quads": 0.08,
+      "printed": true,
+      "where": "black, above the thin yellow line along the top of the Commercial stack",
+      "sure": false
+    },
+    {
+      "from": "Solar",
+      "to": "Industrial",
+      "quads": 0.02,
+      "printed": true,
+      "where": "black, above the thin yellow line along the top of the Industrial stack",
+      "sure": false
+    },
+    {
+      "from": "Nuclear",
+      "to": "Electricity Generation",
+      "quads": 8.17,
+      "printed": true,
+      "sure": true,
+      "where": "white, inside the red ribbon at the Electricity Generation box"
+    },
+    {
+      "from": "Hydro",
+      "to": "Electricity Generation",
+      "quads": 0.83,
+      "printed": true,
+      "sure": true,
+      "where": "blue, at the right edge of the Hydro box above its ribbon"
+    },
+    {
+      "from": "Hydro",
+      "to": "Commercial",
+      "quads": 0,
+      "printed": false,
+      "sure": true,
+      "where": "a hairline blue line from the Hydro box, under the Electricity Generation box, into the Commercial stack; no number is printed on it"
+    },
+    {
+      "from": "Wind",
+      "to": "Electricity Generation",
+      "quads": 1.54,
+      "printed": true,
+      "sure": true,
+      "where": "purple, at the right edge of the Wind box above its ribbon"
+    },
+    {
+      "from": "Geothermal",
+      "to": "Electricity Generation",
+      "quads": 0.05,
+      "printed": true,
+      "sure": true,
+      "where": "brown, beside the brown line rising to the Electricity Generation stack"
+    },
+    {
+      "from": "Geothermal",
+      "to": "Residential",
+      "quads": 0.04,
+      "printed": true,
+      "where": "brown, beside the brown line where it turns toward the Residential stack",
+      "sure": false
+    },
+    {
+      "from": "Geothermal",
+      "to": "Commercial",
+      "quads": 0.02,
+      "printed": true,
+      "sure": true,
+      "where": "brown, beside the brown line where it dips into the Commercial stack"
+    },
+    {
+      "from": "Natural Gas",
+      "to": "Electricity Generation",
+      "quads": 13.94,
+      "printed": true,
+      "sure": true,
+      "where": "white, inside the blue ribbon at the Electricity Generation box"
+    },
+    {
+      "from": "Natural Gas",
+      "to": "Residential",
+      "quads": 4.58,
+      "printed": true,
+      "sure": true,
+      "where": "blue, below the blue ribbon to Residential"
+    },
+    {
+      "from": "Natural Gas",
+      "to": "Commercial",
+      "quads": 3.46,
+      "printed": true,
+      "sure": true,
+      "where": "blue, below the blue ribbon to Commercial"
+    },
+    {
+      "from": "Natural Gas",
+      "to": "Industrial",
+      "quads": 10.9,
+      "printed": true,
+      "sure": true,
+      "where": "white, inside the blue ribbon at the Industrial box"
+    },
+    {
+      "from": "Natural Gas",
+      "to": "Transportation",
+      "quads": 1.39,
+      "printed": true,
+      "sure": true,
+      "where": "blue, above the blue ribbon where it levels off toward Transportation"
+    },
+    {
+      "from": "Coal",
+      "to": "Electricity Generation",
+      "quads": 7.01,
+      "printed": true,
+      "sure": true,
+      "where": "white, inside the black ribbon at the Electricity Generation box"
+    },
+    {
+      "from": "Coal",
+      "to": "Commercial",
+      "quads": 0.01,
+      "printed": true,
+      "where": "black, beside the hairline black riser under the Commercial natural-gas band",
+      "sure": false
+    },
+    {
+      "from": "Coal",
+      "to": "Industrial",
+      "quads": 0.85,
+      "printed": true,
+      "sure": true,
+      "where": "black, below the black line where it turns into the Industrial stack"
+    },
+    {
+      "from": "Biomass",
+      "to": "Electricity Generation",
+      "quads": 0.32,
+      "printed": true,
+      "sure": true,
+      "where": "light green, beside the thin green riser leaving the Biomass ribbon"
+    },
+    {
+      "from": "Biomass",
+      "to": "Residential",
+      "quads": 0.37,
+      "printed": true,
+      "sure": true,
+      "where": "light green, below the thin green line turning toward Residential"
+    },
+    {
+      "from": "Biomass",
+      "to": "Commercial",
+      "quads": 0.17,
+      "printed": true,
+      "sure": true,
+      "where": "light green, below the thin green line turning toward Commercial"
+    },
+    {
+      "from": "Biomass",
+      "to": "Industrial",
+      "quads": 2.36,
+      "printed": true,
+      "sure": true,
+      "where": "light green, below the green ribbon turning into the Industrial stack"
+    },
+    {
+      "from": "Biomass",
+      "to": "Transportation",
+      "quads": 1.89,
+      "printed": true,
+      "sure": true,
+      "where": "light green, below the green ribbon to Transportation"
+    },
+    {
+      "from": "Petroleum",
+      "to": "Electricity Generation",
+      "quads": 0.17,
+      "printed": true,
+      "sure": true,
+      "where": "dark green, beside the thin dark-green riser leaving the Petroleum box"
+    },
+    {
+      "from": "Petroleum",
+      "to": "Residential",
+      "quads": 0.92,
+      "printed": true,
+      "sure": true,
+      "where": "dark green, below the dark-green band at the Residential box"
+    },
+    {
+      "from": "Petroleum",
+      "to": "Commercial",
+      "quads": 0.8,
+      "printed": true,
+      "sure": true,
+      "where": "dark green, below the dark-green band at the Commercial box"
+    },
+    {
+      "from": "Petroleum",
+      "to": "Industrial",
+      "quads": 8.73,
+      "printed": true,
+      "sure": true,
+      "where": "white, inside the dark-green ribbon at the Industrial box"
+    },
+    {
+      "from": "Petroleum",
+      "to": "Transportation",
+      "quads": 24.97,
+      "printed": true,
+      "sure": true,
+      "where": "white, inside the dark-green ribbon at the Transportation box"
+    },
+    {
+      "from": "Net Electricity Imports",
+      "to": "Electricity Generation",
+      "quads": 0.01,
+      "printed": true,
+      "sure": true,
+      "where": "black, right of the label \"Net Electricity Imports\", beside its thin orange line (which joins the orange ribbon after the box)"
+    },
+    {
+      "from": "Electricity Generation",
+      "to": "Residential",
+      "quads": 5.06,
+      "printed": true,
+      "sure": true,
+      "where": "orange, above the orange branch at the Residential box"
+    },
+    {
+      "from": "Electricity Generation",
+      "to": "Commercial",
+      "quads": 4.95,
+      "printed": true,
+      "sure": true,
+      "where": "orange, above the orange branch at the Commercial box"
+    },
+    {
+      "from": "Electricity Generation",
+      "to": "Industrial",
+      "quads": 3.53,
+      "printed": true,
+      "sure": true,
+      "where": "orange, above the orange branch at the Industrial box"
+    },
+    {
+      "from": "Electricity Generation",
+      "to": "Transportation",
+      "quads": 0.02,
+      "printed": true,
+      "sure": true,
+      "where": "orange, beside the hairline orange line at the top left corner of the Transportation box"
+    },
+    {
+      "from": "Electricity Generation",
+      "to": "Rejected Energy",
+      "quads": 19.21,
+      "printed": true,
+      "sure": true,
+      "where": "black, inside the wide grey ribbon"
+    },
+    {
+      "from": "Residential",
+      "to": "Rejected Energy",
+      "quads": 3.93,
+      "printed": true,
+      "sure": true,
+      "where": "black, right edge of the Residential box, upper"
+    },
+    {
+      "from": "Residential",
+      "to": "Energy Services",
+      "quads": 7.3,
+      "printed": true,
+      "sure": true,
+      "where": "black, right edge of the Residential box, lower"
+    },
+    {
+      "from": "Commercial",
+      "to": "Rejected Energy",
+      "quads": 3.32,
+      "printed": true,
+      "sure": true,
+      "where": "black, right edge of the Commercial box, upper"
+    },
+    {
+      "from": "Commercial",
+      "to": "Energy Services",
+      "quads": 6.17,
+      "printed": true,
+      "sure": true,
+      "where": "black, right edge of the Commercial box, lower"
+    },
+    {
+      "from": "Industrial",
+      "to": "Rejected Energy",
+      "quads": 13.46,
+      "printed": true,
+      "sure": true,
+      "where": "black, right edge of the Industrial box, upper"
+    },
+    {
+      "from": "Industrial",
+      "to": "Energy Services",
+      "quads": 12.93,
+      "printed": true,
+      "sure": true,
+      "where": "black, right edge of the Industrial box, lower"
+    },
+    {
+      "from": "Transportation",
+      "to": "Rejected Energy",
+      "quads": 22.35,
+      "printed": true,
+      "sure": true,
+      "where": "black, right edge of the Transportation box, upper"
+    },
+    {
+      "from": "Transportation",
+      "to": "Energy Services",
+      "quads": 5.94,
+      "printed": true,
+      "sure": true,
+      "where": "black, below the lower right corner of the Transportation box"
+    }
+  ],
+  "boxes": [
+    {
+      "name": "Solar",
+      "quads": 1.1
+    },
+    {
+      "name": "Nuclear",
+      "quads": 8.17
+    },
+    {
+      "name": "Hydro",
+      "quads": 0.83
+    },
+    {
+      "name": "Wind",
+      "quads": 1.54
+    },
+    {
+      "name": "Geothermal",
+      "quads": 0.12
+    },
+    {
+      "name": "Natural Gas",
+      "quads": 34.27
+    },
+    {
+      "name": "Coal",
+      "quads": 7.87
+    },
+    {
+      "name": "Biomass",
+      "quads": 5.11
+    },
+    {
+      "name": "Petroleum",
+      "quads": 35.59
+    },
+    {
+      "name": "Electricity Generation",
+      "quads": 32.77
+    },
+    {
+      "name": "Residential",
+      "quads": 11.23
+    },
+    {
+      "name": "Commercial",
+      "quads": 9.49
+    },
+    {
+      "name": "Industrial",
+      "quads": 26.39
+    },
+    {
+      "name": "Transportation",
+      "quads": 28.29
+    },
+    {
+      "name": "Rejected Energy",
+      "quads": 62.27
+    },
+    {
+      "name": "Energy Services",
+      "quads": 32.34
+    }
+  ],
+  "maps": [
+    {
+      "name": "by fuel kind",
+      "grouping": [
+        {
+          "group": "Renewable",
+          "name": "Renewable",
+          "members": [
+            {
+              "group": "Noncombustible",
+              "name": "Noncombustible",
+              "members": [
+                {
+                  "step": "Solar"
+                },
+                {
+                  "step": "Hydro"
+                },
+                {
+                  "step": "Wind"
+                },
+                {
+                  "step": "Geothermal"
+                }
+              ]
+            },
+            {
+              "step": "Biomass"
+            }
+          ]
+        },
+        {
+          "group": "Fossil",
+          "name": "Fossil",
+          "members": [
+            {
+              "step": "Natural Gas"
+            },
+            {
+              "step": "Coal"
+            },
+            {
+              "step": "Petroleum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "by sector",
+      "grouping": [
+        {
+          "group": "Buildings",
+          "name": "Buildings",
+          "members": [
+            {
+              "step": "Residential"
+            },
+            {
+              "step": "Commercial"
+            }
+          ]
+        },
+        {
+          "group": "Industry and transport",
+          "name": "Industry and transport",
+          "members": [
+            {
+              "step": "Industrial"
+            },
+            {
+              "step": "Transportation"
+            }
+          ]
+        },
+        {
+          "group": "What becomes of it",
+          "name": "What becomes of it",
+          "members": [
+            {
+              "step": "Rejected Energy"
+            },
+            {
+              "step": "Energy Services"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

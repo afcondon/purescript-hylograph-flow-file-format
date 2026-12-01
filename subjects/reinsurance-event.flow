@@ -1,0 +1,129 @@
+flow "One loss event through a small reinsurance programme (the survey's six parties)"
+law conserves money exactly
+
+note "The worked example of docs/kb/research/flow-structures-finance-computation-survey.md: three locations under one event (400, 300 and 300), a deductible of 50 on each, a limit of 800 on the account, a quota share of 30%, a catastrophe layer of 300 in excess of 200 placed 40% with B and 60% with A, and A's retrocession to C of 100 in excess of 100. Every amount is invented."
+note "Written by hand. Each pot of loss is an item holding what flow-engines/clamps found in it (Clamps.Programme.work on Clamps.Illustration.illustration and surveyEvent); each clamp is a step that reads its pots, adds them, applies its term, and writes what the term takes and what it leaves (its ports `taken` and `left`). Each party is a step that keeps the pots it holds. The event supplies the loss from the ground up."
+note "Money is in whole cents, so the law is exact: kept plus ceded equals what came in, at every clamp and every party."
+
+source survey "docs/kb/research/flow-structures-finance-computation-survey.md, the worked example and its hand-worked figures (insured 200, cedant 260, quota share 240, A 100, B 120, C 80)"
+source clamps "flow-engines/clamps, Clamps.Programme.work on Clamps.Illustration.illustration and surveyEvent (25 November 2026; 38 verdicts passed); every pot's amount, to the cent"
+
+quantity money unit units places 2 about "units of the programme's currency (the survey names none), to the cent"
+
+item "ground-up-1" holds 400.00 units from clamps note "The loss at location 1."
+item "ground-up-2" holds 300.00 units from clamps note "The loss at location 2."
+item "ground-up-3" holds 300.00 units from clamps note "The loss at location 3."
+item "deductible-1" holds 50.00 units from clamps
+item "claim-1" holds 350.00 units from clamps
+item "deductible-2" holds 50.00 units from clamps
+item "claim-2" holds 250.00 units from clamps
+item "deductible-3" holds 50.00 units from clamps
+item "claim-3" holds 250.00 units from clamps
+item "over-the-limit" holds 50.00 units from clamps
+item "gross" holds 800.00 units from clamps note "The account's gross loss."
+item "quota-share" holds 240.00 units from clamps
+item "net-of-quota-share" holds 560.00 units from clamps
+item "layer" holds 300.00 units from clamps
+item "cedant-net" holds 260.00 units from clamps
+item "line-of-B" holds 120.00 units from clamps
+item "line-of-A" holds 180.00 units from clamps
+item "retrocession" holds 80.00 units from clamps
+item "net-of-A" holds 100.00 units from clamps
+
+step "the event" supplies 1000.00 units from survey note "The loss from the ground up: 400, 300 and 300."
+step "deductible 50, location 1" note "Deductible 50.00: takes the lesser of the amount and 50."
+step "deductible 50, location 2" note "Deductible 50.00."
+step "deductible 50, location 3" note "Deductible 50.00."
+step "account limit 800" note "Limit 800.00 on the three claims added: takes the excess over 800."
+step "quota share, 30%" note "A share of 3000 in 10000, rounded down to the cent; the one ceding keeps the odd cent."
+step "catastrophe layer, 300 in excess of 200" note "Takes the excess over 200, up to 300."
+step "B's line of the layer, 40%" note "A share of 4000 in 10000; what is left is A's line."
+step "A's retrocession, 100 in excess of 100" note "Takes the excess over 100 of A's line, up to 100."
+step "insured" keeps 200.00 units from survey note "Bears the three deductibles and what is over the account's limit."
+step "cedant" keeps 260.00 units from survey
+step "quota share reinsurer" keeps 240.00 units from survey
+step "reinsurer A" keeps 100.00 units from survey
+step "reinsurer B" keeps 120.00 units from survey
+step "retrocessionaire C" keeps 80.00 units from survey
+
+wire step "the event" -> item "ground-up-1"
+wire step "the event" -> item "ground-up-2"
+wire step "the event" -> item "ground-up-3"
+wire item "ground-up-1" -> step "deductible 50, location 1"
+wire step "deductible 50, location 1" port "taken" -> item "deductible-1"
+wire step "deductible 50, location 1" port "left" -> item "claim-1"
+wire item "ground-up-2" -> step "deductible 50, location 2"
+wire step "deductible 50, location 2" port "taken" -> item "deductible-2"
+wire step "deductible 50, location 2" port "left" -> item "claim-2"
+wire item "ground-up-3" -> step "deductible 50, location 3"
+wire step "deductible 50, location 3" port "taken" -> item "deductible-3"
+wire step "deductible 50, location 3" port "left" -> item "claim-3"
+wire item "claim-1" -> step "account limit 800"
+wire item "claim-2" -> step "account limit 800"
+wire item "claim-3" -> step "account limit 800"
+wire step "account limit 800" port "taken" -> item "over-the-limit"
+wire step "account limit 800" port "left" -> item "gross"
+wire item "gross" -> step "quota share, 30%"
+wire step "quota share, 30%" port "taken" -> item "quota-share"
+wire step "quota share, 30%" port "left" -> item "net-of-quota-share"
+wire item "net-of-quota-share" -> step "catastrophe layer, 300 in excess of 200"
+wire step "catastrophe layer, 300 in excess of 200" port "taken" -> item "layer"
+wire step "catastrophe layer, 300 in excess of 200" port "left" -> item "cedant-net"
+wire item "layer" -> step "B's line of the layer, 40%"
+wire step "B's line of the layer, 40%" port "taken" -> item "line-of-B"
+wire step "B's line of the layer, 40%" port "left" -> item "line-of-A"
+wire item "line-of-A" -> step "A's retrocession, 100 in excess of 100"
+wire step "A's retrocession, 100 in excess of 100" port "taken" -> item "retrocession"
+wire step "A's retrocession, 100 in excess of 100" port "left" -> item "net-of-A"
+wire item "deductible-1" -> step "insured"
+wire item "deductible-2" -> step "insured"
+wire item "deductible-3" -> step "insured"
+wire item "over-the-limit" -> step "insured"
+wire item "cedant-net" -> step "cedant"
+wire item "quota-share" -> step "quota share reinsurer"
+wire item "net-of-A" -> step "reinsurer A"
+wire item "line-of-B" -> step "reinsurer B"
+wire item "retrocession" -> step "retrocessionaire C"
+
+grouping "by party"
+  group "the insured's"
+    step "insured"
+    item "deductible-1"
+    item "deductible-2"
+    item "deductible-3"
+    item "over-the-limit"
+  group "the cedant's"
+    step "cedant"
+    item "cedant-net"
+  group "the quota share reinsurer's"
+    step "quota share reinsurer"
+    item "quota-share"
+  group "reinsurer A's"
+    step "reinsurer A"
+    item "net-of-A"
+  group "reinsurer B's"
+    step "reinsurer B"
+    item "line-of-B"
+  group "retrocessionaire C's"
+    step "retrocessionaire C"
+    item "retrocession"
+
+grouping "by contract"
+  group "the policy" named "the policy: deductibles and the account's limit"
+    step "deductible 50, location 1"
+    step "deductible 50, location 2"
+    step "deductible 50, location 3"
+    step "account limit 800"
+    item "claim-1"
+    item "claim-2"
+    item "claim-3"
+  group "the treaties" named "the treaties: quota share and catastrophe layer"
+    step "quota share, 30%"
+    item "net-of-quota-share"
+    group "the layer" named "the catastrophe layer and its two lines"
+      step "catastrophe layer, 300 in excess of 200"
+      step "B's line of the layer, 40%"
+      item "layer"
+  group "the retrocession"
+    step "A's retrocession, 100 in excess of 100"
+    item "line-of-A"

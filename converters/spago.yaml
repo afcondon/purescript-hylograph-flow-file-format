@@ -1,0 +1,36 @@
+package:
+  name: hylograph-flow-file-subjects
+  description: >
+    The four quantity subjects of the flow file: converters from Lawrence
+    Livermore's energy chart (as sverdrup-unfold transcribed it), the two
+    cars (sverdrup-cars' model), a month of hledger's example journal, and
+    the oracles that hold each file to its source, the reinsurance event's
+    to flow-engines/clamps.
+  dependencies:
+    - argonaut-core
+    - arrays
+    - clamps
+    - codec
+    - codec-argonaut
+    - console
+    - effect
+    - either
+    - exceptions
+    - foldable-traversable
+    - foreign-object
+    - hylograph-flow
+    - hylograph-flow-file
+    - integers
+    - maybe
+    - node-buffer
+    - node-fs
+    - numbers
+    - ordered-collections
+    - prelude
+    - strings
+    - tuples
+  run:
+    main: Subjects.Main
+  test:
+    main: Test.Subjects
+    dependencies: []

@@ -52,6 +52,7 @@ import Data.Array as Array
 import Data.Array.NonEmpty as NonEmptyArray
 import Data.Foldable (foldl, foldMap, product)
 import Data.Int as Int
+import Data.Number as Number
 import Data.Map (Map)
 import Data.Map as Map
 import Data.Maybe (Maybe(..), fromMaybe)
@@ -233,16 +234,17 @@ verdictOf law (Flow f) =
 
 -- | The cuts of a grouping: every one, when there are no more than the
 -- | limit (`complete`), and otherwise a fixed selection: every group open;
--- | each group shut alone; each outermost group open and all else shut; and
--- | every group shut. A cut is the set of groups drawn shut; two sets that
--- | shut the same elements are the same cut, so only sets in which no shut
--- | group is under another are counted.
+-- | each group shut alone; each outermost group open and all else shut;
+-- | every group shut; and as many more drawn at random (from a fixed seed,
+-- | so the same each time) as make up the limit. A cut is the set of groups
+-- | drawn shut; two sets that shut the same elements are the same cut, so
+-- | only sets in which no shut group is under another are counted.
 type Cuts = { count :: Number, complete :: Boolean, cuts :: Array (Set GroupIdentifier) }
 
 cutsOf :: Int -> Array Member -> Cuts
 cutsOf limit forest =
   if total <= Int.toNumber limit then { count: total, complete: true, cuts: everyCut forest }
-  else { count: total, complete: false, cuts: Array.nub ([ Set.empty ] <> alone <> allButOne <> [ outermost ]) }
+  else { count: total, complete: false, cuts: Array.nub (chosen <> drawn) }
   where
   total = countForest forest
   groups = Array.concatMap groupsUnder forest
@@ -254,6 +256,25 @@ cutsOf limit forest =
       | g == open -> Array.concatMap topGroups inner
       | otherwise -> [ g ]
     _ -> []
+  chosen = [ Set.empty ] <> alone <> allButOne <> [ outermost ]
+  drawn = (foldl (\acc _ -> let next = randomCut acc.seed forest in { seed: next.seed, cuts: Array.snoc acc.cuts next.cut }) { seed: 20261201.0, cuts: [] } (Array.replicate (max 0 (limit - Array.length chosen)) unit)).cuts
+
+-- | A cut drawn at random: each group, met from the outside in, shut with
+-- | chance one in three (and then nothing under it is met). Park and
+-- | Miller's generator, exact in a `Number`.
+randomCut :: Number -> Array Member -> { seed :: Number, cut :: Set GroupIdentifier }
+randomCut seed0 forest = foldl visit { seed: seed0, cut: Set.empty } forest
+  where
+  visit acc = case _ of
+    Group g _ inner ->
+      let
+        seed = next acc.seed
+      in
+        if seed / 2147483647.0 < (1.0 / 3.0) then { seed, cut: Set.insert g acc.cut }
+        else foldl visit (acc { seed = seed }) inner
+    _ -> acc
+  next x = let y = 48271.0 * x in y - 2147483647.0 * floor (y / 2147483647.0)
+  floor = Number.floor
 
 countForest :: Array Member -> Number
 countForest forest = product (forest <#> countTree)
