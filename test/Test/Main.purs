@@ -4,6 +4,8 @@ import Prelude
 
 import Data.Array as Array
 import Data.Either (Either(..))
+import Data.Maybe (Maybe(..))
+import Data.String as String
 import Data.Foldable (for_)
 import Data.Set as Set
 import Effect (Effect)
@@ -18,6 +20,7 @@ import Test.Json as Json
 main :: Effect Unit
 main = do
   roundTrip
+  versionAndWords
   Json.main
   Law.main
   log "All passed."
@@ -43,6 +46,42 @@ checkOne label f = do
     Right back -> do
       unless (back == f) (throw (label <> ": read back to a different value\n" <> printed <> "\n" <> show f <> "\n" <> show back))
       unless (Text.print back == printed) (throw (label <> ": the printing is not a fixed point"))
+
+-- | The version line is required, and only version 1 is read; the law is
+-- | said in words for each kind of law.
+versionAndWords :: Effect Unit
+versionAndWords = do
+  let body = "flow \"Two steps\"\nlaw conserves energy within 0.05 quads\n\nquantity energy unit quads places 2\n"
+  let refused text = case Text.parse text of
+        Left e -> Just e
+        Right _ -> Nothing
+  case refused body of
+    Just e | e.line == 1 && String.contains (String.Pattern "flow-file 1") e.message -> pure unit
+    other -> throw ("a file without its version line is refused at line 1: " <> show other)
+  case refused ("flow-file 2\n" <> body) of
+    Just e | String.contains (String.Pattern "version 2") e.message -> pure unit
+    other -> throw ("a file of version 2 is refused, saying so: " <> show other)
+  case refused ("\n\nflow-file 1\n" <> body) of
+    Nothing -> pure unit
+    other -> throw ("blank lines before the version line are allowed: " <> show other)
+  case Text.parse ("flow-file 1\n" <> body) of
+    Left e -> throw ("version 1 is read: " <> e.message)
+    Right file -> do
+      unless (String.take 12 (Text.print file) == "flow-file 1\n") (throw "the printing begins with its version")
+      unless (Text.lawText file == "conserves energy within 0.05 quads") (throw ("lawText: " <> Text.lawText file))
+      let words = Text.lawInWords file
+      unless (words == "At every step and every item, the energy that enters (in quads) equals the energy that leaves or comes to rest there, to within 0.05 quads.") (throw ("lawInWords, within: " <> words))
+  let exactly = "flow-file 1\nflow \"Money\"\nlaw conserves money exactly\n\nquantity money unit EUR places 2\n"
+  case Text.parse exactly of
+    Left e -> throw e.message
+    Right file -> do
+      let words = Text.lawInWords file
+      unless (String.contains (String.Pattern "exactly, to the smallest step of the money (0.01 EUR)") words) (throw ("lawInWords, exactly: " <> words))
+  let nothing = "flow-file 1\nflow \"A build\"\nlaw conserves nothing\n"
+  case Text.parse nothing of
+    Left e -> throw e.message
+    Right file -> unless (String.contains (String.Pattern "Nothing is conserved") (Text.lawInWords file)) (throw "lawInWords, nothing")
+  log "version: a file must begin flow-file 1, and another version is refused by name; the law in words, for each kind"
 
 wanted :: Array String
 wanted =

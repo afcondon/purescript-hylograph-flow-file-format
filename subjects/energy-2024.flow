@@ -1,3 +1,4 @@
+flow-file 1
 flow "US energy consumption, 2024 (Lawrence Livermore's chart)"
 law conserves energy within 0.05 quads
 

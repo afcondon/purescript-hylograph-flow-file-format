@@ -19,7 +19,7 @@ package:
     - foldable-traversable
     - foreign-object
     - hylograph-flow
-    - hylograph-flow-file
+    - hylograph-flow-file-format
     - integers
     - maybe
     - node-buffer

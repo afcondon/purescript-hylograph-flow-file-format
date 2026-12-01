@@ -2,6 +2,7 @@
 -- | parser that reads it back to the same value.
 -- |
 -- | ```
+-- | flow-file 1
 -- | flow "Two steps and a transfer"
 -- | law conserves energy within 0.05 quads
 -- |
@@ -31,7 +32,13 @@
 -- | a unit, written to exactly the places its quantity declares
 -- | (`7.01 quads`), and `from` a source where it has its own.
 -- |
--- | THE ORDER. The title and then the law, so the law is the second thing a
+-- | THE VERSION. The first line names the format and its version,
+-- | `flow-file 1`, so a file says which grammar it was written in and a
+-- | later parser can tell an old file from a new one. This parser reads
+-- | version 1 and refuses any other, and a file without the line, at that
+-- | line.
+-- |
+-- | THE ORDER. The version, the title and then the law, so the law is the second thing a
 -- | reader meets; then notes, sources, quantities, items, steps, wires,
 -- | groupings and the run, a blank line between kinds. The parser takes the
 -- | declarations of each kind in the order written, whatever the kinds'
@@ -42,6 +49,10 @@ module Hylograph.Flow.File.Text
   ( print
   , parse
   , ParseFailure
+  , formatVersion
+  , lawText
+  , lawInWords
+  , amountText
   ) where
 
 import Prelude
@@ -60,6 +71,7 @@ import Data.String.CodeUnits as CodeUnits
 import Data.Traversable (traverse)
 import Hylograph.Flow.File (Connection(..), FlowFile(..), GroupIdentifier(..), ItemDeclaration, ItemIdentifier(..), Law(..), Mark, Measure, Member(..), PortIdentifier(..), Provenance(..), Quantity, QuantityName(..), RunMark, Source, SourceIdentifier(..), StepDeclaration, StepIdentifier(..), UnitName(..), WireDeclaration, derivedInputs, derivedOutputs, markWord, marks)
 import Hylograph.Flow.File.Amount (Amount, Decimal, fromDecimal, written)
+import Hylograph.Flow.File.Amount as Amount
 import Parsing (Parser, fail, runParser, parseErrorMessage, parseErrorPosition, Position(..))
 import Parsing.Combinators (lookAhead, optionMaybe, sepBy1, try)
 import Parsing.String (char, eof, satisfy, satisfyCodePoint, string)
@@ -72,7 +84,7 @@ print :: FlowFile -> String
 print file@(FlowFile f) = String.joinWith "\n" (Array.intercalate [ "" ] (Array.filter (not <<< Array.null) sections)) <> "\n"
   where
   sections =
-    [ [ "flow " <> quoted f.title, "law " <> printLaw file f.law ]
+    [ [ "flow-file " <> show formatVersion, "flow " <> quoted f.title, "law " <> printLaw file f.law ]
     , f.notes <#> \n -> "note " <> quoted n
     , f.sources <#> printSource
     , f.quantities <#> printQuantity
@@ -134,6 +146,35 @@ printLaw file = case _ of
   ConservesExactly qs -> "conserves " <> String.joinWith ", " (NonEmptyArray.toArray qs <#> unQuantity) <> " exactly"
   ConservesWithin ts -> "conserves " <> String.joinWith ", "
     (NonEmptyArray.toArray ts <#> \t -> unQuantity t.quantity <> " within " <> printAmount file t.quantity t.tolerance)
+
+-- | The law as the file writes it: `conserves energy within 0.05 quads`.
+lawText :: FlowFile -> String
+lawText file@(FlowFile f) = printLaw file f.law
+
+-- | What the law means, in a sentence for a reader who does not know the
+-- | format: "At every step and every item, the energy that enters (in
+-- | quads) equals the energy that leaves, or comes to rest there, to within
+-- | 0.05 quads."
+lawInWords :: FlowFile -> String
+lawInWords file@(FlowFile f) = case f.law of
+  ConservesNothing ->
+    "Nothing is conserved: the flow says what each step reads and writes, and the law is that everything read has a writer or is given from outside."
+  ConservesExactly qs ->
+    "At every step and every item, " <> both (NonEmptyArray.toArray qs <#> \q -> balance q) <> ", exactly, to the "
+      <> String.joinWith " and the " (NonEmptyArray.toArray qs <#> \q -> "smallest step of the " <> unQuantity q <> " (" <> printAmount file q (Amount.Amount 1.0) <> ")")
+      <> "."
+  ConservesWithin ts ->
+    "At every step and every item, " <> both (NonEmptyArray.toArray ts <#> \t -> balance t.quantity <> ", to within " <> printAmount file t.quantity t.tolerance) <> "."
+  where
+  balance q = "the " <> unQuantity q <> " that enters (in " <> (unitOf file q).unit <> ") equals the " <> unQuantity q <> " that leaves or comes to rest there"
+  both = case _ of
+    [ one ] -> one
+    many -> String.joinWith "; and " many
+
+-- | An amount of a quantity in its unit, to the places the file declares:
+-- | `7.01 quads`.
+amountText :: FlowFile -> QuantityName -> Amount -> String
+amountText = printAmount
 
 printSource :: Source -> String
 printSource s = clauses
@@ -299,11 +340,28 @@ type Numbered = { number :: Int, indent :: Int, line :: Line }
 
 parse :: String -> Either ParseFailure FlowFile
 parse text = do
-  numbered <- traverse readLine (Array.filter (\l -> String.trim l.content /= "") lines)
+  declarations <- versioned (Array.filter (\l -> String.trim l.content /= "") lines)
+  numbered <- traverse readLine declarations
   assemble numbered
   where
   lines = Array.mapWithIndex (\i content -> { number: i + 1, content: stripReturn content }) (String.split (String.Pattern "\n") text)
   stripReturn s = fromMaybe s (String.stripSuffix (String.Pattern "\r") s)
+
+-- | The version of the format this module prints and reads: the first line
+-- | of every file is `flow-file 1`.
+formatVersion :: Int
+formatVersion = 1
+
+-- | The lines after the version line, where it is the first and names this
+-- | version.
+versioned :: Array { number :: Int, content :: String } -> Either ParseFailure (Array { number :: Int, content :: String })
+versioned given = case Array.uncons given of
+  Nothing -> Left { line: 1, column: 1, message: "an empty file: a flow file begins with flow-file " <> show formatVersion }
+  Just { head, tail } -> case String.stripPrefix (String.Pattern "flow-file ") (String.trim head.content) of
+    Nothing -> Left { line: head.number, column: 1, message: "a flow file begins with its version: flow-file " <> show formatVersion }
+    Just written
+      | String.trim written == show formatVersion -> Right tail
+      | otherwise -> Left { line: head.number, column: 11, message: "version " <> String.trim written <> " of the flow file; this reads version " <> show formatVersion }
 
 readLine :: { number :: Int, content :: String } -> Either ParseFailure Numbered
 readLine l =

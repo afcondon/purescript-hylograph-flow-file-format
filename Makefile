@@ -5,11 +5,11 @@ HLEDGER ?= $(shell command -v hledger 2>/dev/null || echo "nix run nixpkgs\#hled
 .PHONY: build test subjects dump oracle check
 
 build:
-	spago build -p hylograph-flow-file
+	spago build -p hylograph-flow-file-format
 
 # Round trip (400 generated files), JSON, Flow, the law's invariance.
 test:
-	spago test -p hylograph-flow-file
+	spago test -p hylograph-flow-file-format
 
 # Write subjects/*.flow from sources/ (energy, cars, journal; the
 # reinsurance event is written by hand).
