@@ -328,8 +328,14 @@ perturbed s = do
   for_ cases \c -> do
     let found = failing c.file
     unless (found == c.expected) (fail (s.path <> ": changing the " <> c.what <> " by " <> show (delta c.q) <> " fails at " <> show (Array.fromFoldable found) <> ", not " <> show (Array.fromFoldable c.expected)))
+    -- and the file, printed again, differs from the original in that one line
+    let
+      before = String.split (String.Pattern "\n") s.text
+      after = String.split (String.Pattern "\n") (Text.print c.file)
+      differing = Array.length (Array.filter identity (Array.zipWith (/=) before after))
+    unless (Array.length before == Array.length after && differing == 1) (fail (s.path <> ": changing the " <> c.what <> " changes " <> show differing <> " lines of the printed file"))
   let unconserved = Array.length (Array.filter (\c -> not (Array.elem c.q conserved)) cases)
-  log ("  " <> s.path <> ": " <> show (Array.length cases) <> " figures each changed by more than the tolerance; each fails exactly where it is" <> (if unconserved > 0 then " (" <> show unconserved <> " of a quantity the law does not conserve, failing nowhere)" else ""))
+  log ("  " <> s.path <> ": " <> show (Array.length cases) <> " figures each changed by more than the tolerance; each fails exactly where it is, and changes one line of the printed file" <> (if unconserved > 0 then " (" <> show unconserved <> " of a quantity the law does not conserve, failing nowhere)" else ""))
 
 invariant :: Subject -> Effect Unit
 invariant s = do

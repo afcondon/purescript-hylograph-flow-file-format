@@ -30,7 +30,9 @@
 module Hylograph.Flow.File.Law
   ( Tally(..)
   , tallyOf
+  , amountOf
   , tallied
+  , withTallies
   , Facts
   , Balance
   , Total
@@ -61,7 +63,7 @@ import Data.Set as Set
 import Data.Tuple (Tuple(..))
 import Hylograph.Flow (ElementKey(..), Flow(..), ItemId, WireId(..))
 import Hylograph.Flow as Flow
-import Hylograph.Flow.File (FlowFile(..), GroupIdentifier, ItemIdentifier(..), Law(..), Measure, Member(..), Provenance(..), QuantityName, SourceIdentifier, StepIdentifier(..), lawQuantities)
+import Hylograph.Flow.File (FlowFile(..), GroupIdentifier, ItemDeclaration, ItemIdentifier(..), StepDeclaration, Law(..), Measure, Member(..), Provenance(..), QuantityName, SourceIdentifier, StepIdentifier(..), lawQuantities)
 import Hylograph.Flow.File.Amount (Amount, absolute)
 import Hylograph.Flow.File.Amount as Amount
 import Hylograph.Flow.File.Convert (groupId, toFlow, toGrouping)
@@ -92,6 +94,12 @@ amountOf q (Tally m) = fromMaybe Amount.zero (Map.lookup q m)
 -- | What an element declares, added up: what it supplies, what it keeps,
 -- | and whether it is given (an item taken from outside).
 type Facts = { supplied :: Tally, kept :: Tally, given :: Boolean }
+
+-- | The file's flow with each element's declaration and each wire's
+-- | figures added up: what a picture draws, and what `collapse` can merge
+-- | (a `Tally` is a `Semigroup`; a wire's declaration is not).
+withTallies :: FlowFile -> Flow ItemDeclaration StepDeclaration Tally
+withTallies file = Flow.mapPayloads identity identity (\w -> tallyOf w.carried) (toFlow file)
 
 -- | The file's flow with each element's facts and each wire's figures.
 tallied :: FlowFile -> Flow Facts Facts Tally
