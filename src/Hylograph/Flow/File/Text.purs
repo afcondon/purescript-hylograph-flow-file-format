@@ -62,7 +62,7 @@ import Hylograph.Flow.File (Connection(..), FlowFile(..), GroupIdentifier(..), I
 import Hylograph.Flow.File.Amount (Amount, Decimal, fromDecimal, written)
 import Parsing (Parser, fail, runParser, parseErrorMessage, parseErrorPosition, Position(..))
 import Parsing.Combinators (lookAhead, optionMaybe, sepBy1, try)
-import Parsing.String (char, eof, satisfy, string)
+import Parsing.String (char, eof, satisfy, satisfyCodePoint, string)
 
 -- ---------------------------------------------------------------------------
 -- Printing
@@ -366,18 +366,20 @@ notWordChar = (eof <|> void (lookAhead (char ' ')))
 stringLiteral :: Parser String String
 stringLiteral = do
   _ <- char '"'
-  chars <- Array.many (escaped <|> satisfy (\c -> c /= '"' && c /= '\\'))
+  pieces <- Array.many (escaped <|> plain)
   _ <- char '"'
-  pure (CodeUnits.fromCharArray chars)
+  pure (String.joinWith "" pieces)
   where
+  -- by code point, so a character outside the BMP is read whole
+  plain = String.singleton <$> satisfyCodePoint (\c -> c /= String.codePointFromChar '"' && c /= String.codePointFromChar '\\')
   escaped = char '\\' *> do
     c <- satisfy (const true)
     case c of
-      'n' -> pure '\n'
-      't' -> pure '\t'
-      'r' -> pure '\r'
-      '"' -> pure '"'
-      '\\' -> pure '\\'
+      'n' -> pure "\n"
+      't' -> pure "\t"
+      'r' -> pure "\r"
+      '"' -> pure "\""
+      '\\' -> pure "\\"
       _ -> fail ("unknown escape \\" <> CodeUnits.singleton c)
 
 word :: Parser String String
@@ -429,7 +431,7 @@ measureList name = fromMaybe [] <$> optionMaybe (clause name (Array.fromFoldable
 lawParser :: Parser String RawLaw
 lawParser = keyword "conserves" *> (nothing <|> within <|> exactly)
   where
-  nothing = try (string "nothing") $> RawNothing
+  nothing = try (string "nothing" <* eof) $> RawNothing
   within = try do
     ts <- sepBy1 tolerance (try (string "," *> gap))
     pure (RawWithin (Array.fromFoldable ts))

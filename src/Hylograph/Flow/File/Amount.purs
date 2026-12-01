@@ -5,15 +5,15 @@
 -- | "near nought", and a tolerance is a whole number of steps too.
 -- |
 -- | The integer is held in a `Number`, which is exact for every whole number
--- | of up to fifteen digits (below 2^53). The parser refuses more digits than
--- | that, so nothing read from a file is ever rounded.
+-- | up to 2^53 - 1 (`greatest`, sixteen digits). The parser refuses anything
+-- | larger, so nothing read from a file is ever rounded.
 module Hylograph.Flow.File.Amount
   ( Amount(..)
   , steps
   , zero
   , negate
   , absolute
-  , greatestDigits
+  , greatest
   , fromDecimal
   , Decimal
   , toDecimal
@@ -57,9 +57,9 @@ negate (Amount a) = Amount (Prelude.negate a)
 absolute :: Amount -> Amount
 absolute (Amount a) = Amount (if a < 0.0 then Prelude.negate a else a)
 
--- | The most digits an amount may have, all places counted.
-greatestDigits :: Int
-greatestDigits = 15
+-- | The largest amount held exactly, in steps: 2^53 - 1.
+greatest :: Number
+greatest = 9007199254740991.0
 
 -- | A number as written: its sign, the digits before the point, and those
 -- | after it (either may be empty, not both).
@@ -75,10 +75,10 @@ fromDecimal places d
       let
         digits = dropLeadingZeros (d.whole <> d.fraction <> power0 (places - String.length d.fraction))
       in
-        if String.length digits > greatestDigits then Nothing
+        if String.length digits > 16 then Nothing
         else case Number.fromString (if digits == "" then "0" else digits) of
-          Just n -> Just (Amount (if d.negative then Prelude.negate n else n))
-          Nothing -> Nothing
+          Just n | n <= greatest -> Just (Amount (if d.negative then Prelude.negate n else n))
+          _ -> Nothing
 
 -- | An amount as a decimal to `places` places: exactly that many digits
 -- | after the point (none, and no point, for places of nought), at least one
