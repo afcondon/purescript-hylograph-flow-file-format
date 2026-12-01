@@ -5,6 +5,9 @@ module Test.Generate
   ( flowFile
   , cases
   , coverage
+  , allMeasures
+  , wellMade
+  , wellMadeCases
   ) where
 
 import Prelude
@@ -20,7 +23,7 @@ import Data.Traversable (traverse)
 import Hylograph.Flow.File (Connection(..), FlowFile(..), GroupIdentifier(..), ItemIdentifier(..), Law(..), Mark(..), Measure, Member(..), PortIdentifier(..), Provenance(..), Quantity, QuantityName(..), SourceIdentifier(..), StepIdentifier(..), UnitName(..), derivedInputs, derivedOutputs, markWord, marks, unFlowFile)
 import Hylograph.Flow.File.Amount (Amount(..))
 import Random.LCG (mkSeed)
-import Test.QuickCheck.Gen (Gen, chooseInt, elements, evalGen, frequency, oneOf, vectorOf)
+import Test.QuickCheck.Gen (Gen, chooseInt, elements, evalGen, frequency, oneOf, shuffle, vectorOf)
 import Data.Tuple (Tuple(..))
 
 -- | `n` files from a fixed seed, so a failure is the same failure next time.
@@ -28,6 +31,10 @@ cases :: Int -> Array FlowFile
 cases n = evalGen (vectorOf n flowFile) { newSeed: mkSeed 20261201, size: 10 }
 
 infixr 5 NonEmptyArray.cons' as :|
+
+-- | `n` well-made flows from a fixed seed.
+wellMadeCases :: Int -> Array FlowFile
+wellMadeCases n = evalGen (vectorOf n wellMade) { newSeed: mkSeed 1202, size: 10 }
 
 pick :: forall a. a -> Array a -> Gen a
 pick first rest = elements (first :| rest)
@@ -267,3 +274,96 @@ allMeasures :: FlowFile -> Array Measure
 allMeasures file =
   let f = unFlowFile file
   in (f.items >>= \it -> it.holds <> it.supplies <> it.keeps) <> (f.steps >>= \st -> st.supplies <> st.keeps) <> (f.wires >>= _.carries)
+
+-- | A well-made flow that conserves something: identifiers each once,
+-- | every wire between elements that are there, each item written by one
+-- | step at most, each grouping a partition. Its figures are small and
+-- | made up, so most elements do not balance; the law's verdict does not
+-- | matter here, only that no cut changes the totals.
+wellMade :: Gen FlowFile
+wellMade = do
+  quantityCount <- chooseInt 1 2
+  let qs = Array.range 0 (quantityCount - 1) <#> \i -> { name: QuantityName ("q" <> show i), unit: UnitName ("u" <> show i), places: i * 2, about: Nothing }
+  theLaw <- law qs
+  stepCount <- chooseInt 1 8
+  itemCount <- chooseInt 0 10
+  let
+    stepIds = Array.range 0 (stepCount - 1) <#> \i -> "s" <> show i
+    itemIds = if itemCount == 0 then [] else Array.range 0 (itemCount - 1) <#> \i -> "i" <> show i
+  items <- traverse
+    ( \id -> do
+        provenance <- pick Made [ Given ]
+        holds <- small qs
+        supplies <- frequency (Tuple 3.0 (pure []) :| [ Tuple 1.0 (small qs) ])
+        keeps <- frequency (Tuple 3.0 (pure []) :| [ Tuple 1.0 (small qs) ])
+        pure { id: ItemIdentifier id, name: Nothing, count: 1, provenance, holds, supplies, keeps, note: Nothing }
+    )
+    itemIds
+  wires <- Array.concat <$> traverse
+    ( \i -> do
+        written <- chooseInt 0 3
+        writer <- if written == 0 then pure [] else Array.singleton <$> pick' stepIds
+        readerCount <- chooseInt 0 2
+        readers <- Array.nub <$> vectorOf readerCount (pick' stepIds)
+        let item = ItemIdentifier i
+        ws <- traverse (\s -> wireOf (Writes (StepIdentifier s) (PortIdentifier i) item)) writer
+        rs <- traverse (\s -> wireOf (Reads item (StepIdentifier s) (PortIdentifier i))) readers
+        pure (ws <> rs)
+    )
+    itemIds
+  steps <- traverse
+    ( \raw -> do
+        let id = StepIdentifier raw
+        supplies <- frequency (Tuple 2.0 (pure []) :| [ Tuple 1.0 (small qs) ])
+        keeps <- frequency (Tuple 2.0 (pure []) :| [ Tuple 1.0 (small qs) ])
+        pure { id, name: Nothing, inputs: derivedInputs wires id, outputs: derivedOutputs wires id, supplies, keeps, note: Nothing }
+    )
+    stepIds
+  groupingCount <- chooseInt 1 2
+  groupings <- vectorOf groupingCount do
+    order <- shuffle ((MemberStep <<< StepIdentifier <$> stepIds) <> (MemberItem <<< ItemIdentifier <$> itemIds))
+    forest <- partition 0 order
+    pure { name: "grouping", forest: Array.mapWithIndex (\_ m -> m) forest }
+  pure $ FlowFile { title: "well made", law: theLaw, notes: [], sources: [], quantities: qs, items, steps, wires, groupings: numberGroups groupings, run: Nothing }
+  where
+  pick' ids = case Array.uncons ids of
+    Just { head, tail } -> pick head tail
+    Nothing -> pure ""
+  small qs = do
+    n <- chooseInt 0 (Array.length qs)
+    chosen <- shuffle qs
+    traverse (\q -> chooseInt (-50) 500 <#> \a -> { quantity: q.name, amount: Amount (Int.toNumber a), source: Nothing }) (Array.take n chosen)
+  wireOf connection = do
+    own <- chooseInt 0 3
+    carries <- if own == 0 then small' else pure []
+    pure { connection, carries, note: Nothing }
+    where
+    small' = pure [ { quantity: QuantityName "q0", amount: Amount 7.0, source: Nothing } ]
+  -- members cut into nested groups at random; group names filled in later
+  partition depth members
+    | Array.length members <= 1 || depth >= 3 = pure members
+    | otherwise = do
+        pieces <- chooseInt 1 3
+        let size = max 1 (Array.length members / pieces)
+        let chunks = chunksOf size members
+        traverse
+          ( \chunk -> do
+              boxed <- chooseInt 0 2
+              if boxed == 0 && Array.length chunk == 1 then pure chunk
+              else Array.singleton <<< Group (GroupIdentifier "") "" <$> partition (depth + 1) chunk
+          )
+          chunks <#> Array.concat
+  chunksOf n xs = if Array.null xs then [] else Array.cons (Array.take n xs) (chunksOf n (Array.drop n xs))
+  numberGroups gs = Array.mapWithIndex (\gi g -> g { forest = (renumber (show gi) g.forest).forest }) gs
+  renumber prefix forest = Array.foldl
+    ( \acc m -> case m of
+        Group _ _ inner ->
+          let
+            id = prefix <> "." <> show acc.next
+            innerDone = renumber id inner
+          in
+            { next: acc.next + 1, forest: Array.snoc acc.forest (Group (GroupIdentifier id) id innerDone.forest) }
+        other -> acc { forest = Array.snoc acc.forest other }
+    )
+    { next: 0, forest: [] }
+    forest
