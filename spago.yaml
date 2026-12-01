@@ -2,12 +2,9 @@ workspace:
   packageSet:
     registry: 77.13.1
   extraPackages:
-    # The ranked branch of hylograph-flow (and the hylograph-graph it
-    # needs), by path until they are published.
-    hylograph-flow:
-      path: ../purescript-hylograph-flow
-    hylograph-graph:
-      path: ../purescript-hylograph-libs/purescript-hylograph-graph
+    # Newer than package set 77.13.1 has them.
+    hylograph-flow: "0.2.1"
+    hylograph-graph: "0.3.2"
     # The reinsurance evaluator, read and not edited (converters only).
     clamps:
       path: ../flow-engines/clamps

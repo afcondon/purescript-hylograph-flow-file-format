@@ -721,12 +721,8 @@
       "clamps": {
         "path": "../flow-engines/clamps"
       },
-      "hylograph-flow": {
-        "path": "../purescript-hylograph-flow"
-      },
-      "hylograph-graph": {
-        "path": "../purescript-hylograph-libs/purescript-hylograph-graph"
-      }
+      "hylograph-flow": "0.2.1",
+      "hylograph-graph": "0.3.2"
     }
   },
   "packages": {
@@ -1146,8 +1142,9 @@
       ]
     },
     "hylograph-flow": {
-      "type": "local",
-      "path": "../purescript-hylograph-flow",
+      "type": "registry",
+      "version": "0.2.1",
+      "integrity": "sha256-y6AX6+DI0AJcLPAdMObo+9IwmOAHcEWmALOyy20PMFk=",
       "dependencies": [
         "arrays",
         "foldable-traversable",
@@ -1159,8 +1156,9 @@
       ]
     },
     "hylograph-graph": {
-      "type": "local",
-      "path": "../purescript-hylograph-libs/purescript-hylograph-graph",
+      "type": "registry",
+      "version": "0.3.2",
+      "integrity": "sha256-j8zZNmuSzYWxPlHaO7DQaqKb0ehNAQK+nDgTuGXw7p4=",
       "dependencies": [
         "arrays",
         "either",
