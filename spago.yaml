@@ -24,6 +24,7 @@ package:
   dependencies:
     - argonaut-core: ">=7.0.0 <8.0.0"
     - arrays: ">=7.3.0 <8.0.0"
+    - bifunctors: ">=6.1.0 <7.0.0"
     - codec: ">=6.1.0 <7.0.0"
     - codec-argonaut: ">=10.0.0 <11.0.0"
     - control: ">=6.0.0 <7.0.0"
@@ -31,7 +32,6 @@ package:
     - foldable-traversable: ">=6.0.0 <7.0.0"
     - hylograph-flow: ">=0.2.1 <0.3.0"
     - integers: ">=6.0.0 <7.0.0"
-    - lists: ">=7.0.0 <8.0.0"
     - maybe: ">=6.0.0 <7.0.0"
     - numbers: ">=9.0.1 <10.0.0"
     - ordered-collections: ">=3.2.0 <4.0.0"
