@@ -1,0 +1,47 @@
+workspace:
+  packageSet:
+    registry: 77.13.1
+  extraPackages:
+    # The ranked branch of hylograph-flow (and the hylograph-graph it
+    # needs), by path until they are published.
+    hylograph-flow:
+      path: ../purescript-hylograph-flow
+    hylograph-graph:
+      path: ../purescript-hylograph-libs/purescript-hylograph-graph
+    # The reinsurance evaluator, read and not edited (converters only).
+    clamps:
+      path: ../flow-engines/clamps
+
+package:
+  name: hylograph-flow-file
+  description: >
+    The flow file: a canonical text form for a hylograph-flow value that
+    declares its own conservation law, with a parser, a printer, a JSON
+    codec, conversion to and from Flow, and the law check.
+  dependencies:
+    - argonaut-core
+    - arrays
+    - codec
+    - codec-argonaut
+    - control
+    - either
+    - foldable-traversable
+    - hylograph-flow
+    - integers
+    - lists
+    - maybe
+    - numbers
+    - ordered-collections
+    - parsing
+    - prelude
+    - strings
+    - tuples
+  test:
+    main: Test.Main
+    dependencies:
+      - console
+      - effect
+      - exceptions
+      - quickcheck
+      - random
+      - lcg
